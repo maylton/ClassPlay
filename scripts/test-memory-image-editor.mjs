@@ -13,7 +13,11 @@ assert.match(editor, /This is what students will see\./);
 assert.match(editor, /Replace image/);
 assert.match(editor, /Remove/);
 assert.match(editor, /uploadActivityImage/);
-assert.match(editor, /ActivityImage refValue=\{item\.imageUrl\}/);
+assert.match(editor, /<ActivityImage refValue=\{refValue\}/);
+assert.match(editor, /PicturePreview refValue=\{item\.imageUrl/);
+// Decks that also use sentence modes still show, replace and remove pictures.
+assert.match(editor, /\{!canChoosePairMedia && <div className="field field-wide pair-media-field">/);
+assert.match(editor, /Add picture/);
 assert.match(editor, /prompt: candidate\.prompt\.trim\(\) \|\| "Picture"/);
 assert.match(editor, /isGeneratedImagePrompt/);
 
