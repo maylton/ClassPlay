@@ -48,61 +48,6 @@
   font-size: 1rem;
 }
 
-.advanced-maze .maze-cell.portal-cell {
-  z-index: 6;
-  overflow: visible;
-}
-
-.advanced-maze .maze-portal {
-  inset: auto;
-  left: 50%;
-  top: 50%;
-  width: clamp(122px, 10.2vw, 168px);
-  min-height: 58px;
-  transform: translate(-50%, -50%);
-  z-index: 6;
-  pointer-events: none;
-}
-
-.advanced-maze .maze-portal b {
-  width: 100%;
-  min-height: 58px;
-  display: grid;
-  place-items: center;
-  max-width: none;
-  padding: .52rem .7rem;
-  border: 2px solid rgba(115,132,255,.7);
-  border-radius: 14px;
-  background: linear-gradient(180deg, rgba(41,54,130,.98), rgba(25,34,92,.98));
-  box-shadow: 0 7px 18px rgba(0,0,0,.38), 0 0 0 2px rgba(74,108,255,.12);
-  color: #fff;
-  font-size: clamp(.94rem, 1.28vw, 1.16rem);
-  font-weight: 950;
-  line-height: 1.08;
-  overflow-wrap: normal;
-  word-break: normal;
-  hyphens: none;
-  text-wrap: balance;
-  text-align: center;
-  text-shadow: 0 2px 5px rgba(0,0,0,.7);
-}
-
-.advanced-maze .maze-portal.correct b {
-  background: linear-gradient(180deg, rgba(83,125,35,.98), rgba(42,83,31,.98));
-  border-color: rgba(185,237,83,.95);
-  box-shadow: 0 7px 18px rgba(0,0,0,.38), 0 0 22px rgba(185,237,83,.35);
-}
-
-.advanced-maze .maze-portal.disabled b {
-  color: #aeb4d1;
-  background: rgba(26,31,66,.96);
-  border-color: rgba(139,146,184,.38);
-  box-shadow: 0 5px 14px rgba(0,0,0,.28);
-  text-shadow: none;
-  letter-spacing: .07em;
-  font-size: clamp(.78rem, 1.05vw, .96rem);
-}
-
 .maze-actors {
   position: absolute;
   z-index: 7;
@@ -299,17 +244,6 @@
   .advanced-maze {
     --maze-board-width: min(760px, 100%);
   }
-
-  .advanced-maze .maze-portal {
-    width: clamp(106px, 17vw, 142px);
-    min-height: 52px;
-  }
-
-  .advanced-maze .maze-portal b {
-    min-height: 52px;
-    padding: .44rem .56rem;
-    font-size: clamp(.78rem, 2vw, 1rem);
-  }
 }
 
 /* Height-aware layout is the important laptop fallback. Zooming the browser
@@ -373,18 +307,6 @@
   .advanced-maze .maze-board {
     border-width: 5px;
     border-radius: 14px;
-  }
-
-  .advanced-maze .maze-portal {
-    width: clamp(88px, 8vw, 122px);
-    min-height: 48px;
-  }
-
-  .advanced-maze .maze-portal b {
-    min-height: 48px;
-    padding: .38rem .48rem;
-    border-radius: 11px;
-    font-size: clamp(.76rem, 1.4vw, .96rem);
   }
 
   .advanced-maze .maze-dpad {
@@ -484,18 +406,6 @@
     border-width: 2px;
   }
 
-  .advanced-maze .maze-portal {
-    width: 94px;
-    min-height: 46px;
-  }
-
-  .advanced-maze .maze-portal b {
-    min-height: 46px;
-    padding: .32rem .4rem;
-    border-radius: 11px;
-    font-size: .7rem;
-  }
-
   .advanced-maze .maze-dpad {
     width: 146px;
     margin-top: .55rem;
@@ -544,7 +454,6 @@
     animation: none !important;
   }
 }
-
 
 /* ==========================================================================
    Letter-tile labyrinth
@@ -604,35 +513,7 @@
     0 2px 3px rgba(0, 0, 0, .35);
 }
 
-
-
 /* Portals: frosted word plaques. */
-.advanced-maze .maze-portal b {
-  border: 1px solid rgba(255, 255, 255, .85);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, .92);
-  box-shadow: 0 0 0 4px rgba(111, 188, 255, .18), 0 14px 28px -12px rgba(0, 0, 0, .8);
-  color: var(--cp-ink, #1c1a29);
-  font-family: var(--fx-font, inherit);
-  font-weight: 800;
-  letter-spacing: -.01em;
-  text-shadow: none;
-}
-
-.advanced-maze .maze-portal.correct b {
-  border-color: #4fd1a8;
-  background: #dcf7ec;
-  box-shadow: 0 0 0 5px rgba(79, 209, 168, .3), 0 0 30px rgba(79, 209, 168, .45);
-  color: #0f5c44;
-}
-
-.advanced-maze .maze-portal.disabled b {
-  border: 1.5px dashed rgba(255, 255, 255, .3);
-  background: rgba(23, 20, 43, .85);
-  box-shadow: none;
-  color: rgba(255, 255, 255, .45);
-  letter-spacing: .14em;
-}
 
 /* Player: a blinking text cursor on a lime tile. */
 .advanced-maze .maze-player {
@@ -780,7 +661,7 @@
 }
 
 /* Bigger maps: size the board by the height that is actually left after the
-   header, HUD and question (the maze is 15 × 11, so width = height × 15/11),
+   header, HUD and question (the maze is 19 × 15, so width = height × 19/15),
    and let the stage use the full arcade width. */
 .arcade-play-screen .play-canvas:has(.advanced-maze) {
   width: min(1480px, 100%);
@@ -788,11 +669,11 @@
 
 @media (min-width: 700px) {
   .advanced-maze {
-    --maze-board-width: min(1120px, calc((100dvh - 330px) * 1.364), 100%);
+    --maze-board-width: min(1120px, calc((100dvh - 330px) * 1.267), 100%);
   }
 
   .advanced-maze .maze-shell {
-    width: min(100%, calc((100dvh - 330px) * 1.364 + 2.2rem), 1160px);
+    width: min(100%, calc((100dvh - 330px) * 1.267 + 2.2rem), 1160px);
     justify-self: center;
   }
 
@@ -826,4 +707,77 @@
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* Answer chambers: walled rooms with one doorway, built into the maze. The
+   room floor is lit and the answer is written across it; walking through the
+   doorway picks that answer. A wrong room is bricked up with a dashed seal. */
+.advanced-maze .maze-cell.chamber-floor,
+.advanced-maze .maze-cell.chamber-door {
+  background: rgba(111, 188, 255, .1);
+}
+
+.advanced-maze .maze-cell.chamber-door {
+  background: linear-gradient(180deg, rgba(111, 188, 255, .26), rgba(111, 188, 255, .1));
+}
+
+.maze-actors,
+.maze-chambers {
+  inset: 6px;
+}
+
+.maze-chambers {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.maze-chamber {
+  position: absolute;
+  padding: clamp(2px, .35vw, 6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Fills the room; on small boards a long answer overflows evenly onto the walls. */
+.maze-chamber b {
+  flex: none;
+  width: 100%;
+  min-width: min-content;
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: .3rem;
+  border: 2px solid rgba(111, 188, 255, .55);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 0 0 4px rgba(111, 188, 255, .14), 0 12px 24px -12px rgba(0, 0, 0, .8);
+  color: var(--cp-ink, #1c1a29);
+  font-family: var(--fx-font, inherit);
+  font-size: clamp(.8rem, 1.45vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.maze-chamber.correct b {
+  border-color: #4fd1a8;
+  background: #dcf7ec;
+  box-shadow: 0 0 0 5px rgba(79, 209, 168, .3), 0 0 30px rgba(79, 209, 168, .45);
+  color: #0f5c44;
+}
+
+.maze-chamber.locked b {
+  gap: .25rem;
+  border: 1.5px dashed rgba(255, 255, 255, .3);
+  background: rgba(23, 20, 43, .88);
+  box-shadow: none;
+  color: rgba(255, 255, 255, .5);
+  font-size: clamp(.62rem, 1vw, .82rem);
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }

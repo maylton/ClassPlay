@@ -6,8 +6,9 @@ import { useClassroomSettings } from "@/hooks/useClassroomSettings";
 import {
   buildArcadeRounds,
   buildMazeLevel,
-  mazePortalIndex,
+  mazeChamberIndex,
   moveMazePlayer,
+  type MazeChamber,
   type MazeDirection,
   type MazeMonster,
   type MazePosition,
@@ -46,6 +47,24 @@ function mazeActorStyle(
   } as CSSProperties;
 }
 
+function mazeCellClass(cell: string) {
+  if (cell === "#") return "wall";
+  if (/[abc]/.test(cell)) return "chamber-floor";
+  if (/[ABC]/.test(cell)) return "chamber-door";
+  return "path";
+}
+
+/** Places a chamber's answer plaque over its floor tiles. */
+function chamberStyle(chamber: MazeChamber, columns: number, rows: number): CSSProperties {
+  const { x, y, width, height } = chamber.bounds;
+  return {
+    left: `${(x / columns) * 100}%`,
+    top: `${(y / rows) * 100}%`,
+    width: `${(width / columns) * 100}%`,
+    height: `${(height / rows) * 100}%`,
+  };
+}
+
 export function WordMazeGame({ activity, onComplete }: GameProps) {
   const { settings } = useClassroomSettings();
   const items = useMemo(() => getPlayableItemsForMode(activity.items, "word-maze"), [activity.items]);
@@ -70,7 +89,7 @@ export function WordMazeGame({ activity, onComplete }: GameProps) {
   const [lives, setLives] = useState(MAX_LIVES);
   const [locked, setLocked] = useState(false);
   const [feedback, setFeedback] = useState<MazeFeedback>(null);
-  const [disabledPortals, setDisabledPortals] = useState<Set<number>>(() => new Set());
+  const [lockedChambers, setLockedChambers] = useState<Set<number>>(() => new Set());
   const [finished, setFinished] = useState(false);
   const [gameOver, setGameOver] = useState(false);
 
@@ -106,7 +125,7 @@ export function WordMazeGame({ activity, onComplete }: GameProps) {
     setActorEpoch((current) => current + 1);
   }, [level]);
 
-  const loseLife = useCallback((reason: "wrong" | "caught", portalIndex?: number) => {
+  const loseLife = useCallback((reason: "wrong" | "caught", chamberIndex?: number) => {
     if (!level || lockedRef.current || gameOverRef.current || finishedRef.current) return;
     lockedRef.current = true;
     setLocked(true);
@@ -114,10 +133,10 @@ export function WordMazeGame({ activity, onComplete }: GameProps) {
     setFeedback(reason);
     playArcadeTone(settings.soundEnabled, "wrong");
 
-    if (typeof portalIndex === "number") {
-      setDisabledPortals((current) => {
+    if (typeof chamberIndex === "number") {
+      setLockedChambers((current) => {
         const next = new Set(current);
-        next.add(portalIndex);
+        next.add(chamberIndex);
         return next;
       });
       setScore((current) => Math.max(0, current - 25));
@@ -141,14 +160,14 @@ export function WordMazeGame({ activity, onComplete }: GameProps) {
     }, settings.reducedMotion ? 280 : 620);
   }, [level, respawnLevel, settings.reducedMotion, settings.soundEnabled]);
 
-  const enterPortal = useCallback((portalIndex: number) => {
-    if (!round || !level || lockedRef.current || disabledPortals.has(portalIndex)) return;
-    const option = round.options[portalIndex];
+  const enterChamber = useCallback((chamberIndex: number) => {
+    if (!round || !level || lockedRef.current || lockedChambers.has(chamberIndex)) return;
+    const option = round.options[chamberIndex];
     if (!option) return;
     const right = option === round.correctAnswer;
 
     if (!right) {
-      loseLife("wrong", portalIndex);
+      loseLife("wrong", chamberIndex);
       return;
     }
 
@@ -183,19 +202,19 @@ export function WordMazeGame({ activity, onComplete }: GameProps) {
       setPlayer(nextPlayer);
       setMonsters(nextMonsters);
       setActorEpoch((current) => current + 1);
-      setDisabledPortals(new Set());
+      setLockedChambers(new Set());
       setFeedback(null);
       setLocked(false);
       lockedRef.current = false;
     }, settings.reducedMotion ? 320 : 720);
-  }, [combo, correct, disabledPortals, levels, lives, loseLife, onComplete, round, roundIndex, rounds.length, score, settings.reducedMotion, settings.soundEnabled, level]);
+  }, [combo, correct, lockedChambers, levels, lives, loseLife, onComplete, round, roundIndex, rounds.length, score, settings.reducedMotion, settings.soundEnabled, level]);
 
   const move = useCallback((direction: MazeDirection) => {
     if (!round || !level || lockedRef.current || gameOverRef.current || finishedRef.current) return;
     const current = playerRef.current;
     const next = moveMazePlayer(current, direction, level.map);
     setHeroDirection(direction);
-    if (samePosition(next, current)) return;
+    if (samePosition(next, current) || lockedChambers.has(mazeChamberIndex(next, level.chambers))) return;
 
     setHeroMoving(true);
     if (heroStopRef.current !== null) window.clearTimeout(heroStopRef.current);
@@ -210,11 +229,9 @@ export function WordMazeGame({ activity, onComplete }: GameProps) {
       return;
     }
 
-    const portalIndex = mazePortalIndex(next, level.portals);
-    if (portalIndex >= 0 && !disabledPortals.has(portalIndex)) {
-      window.setTimeout(() => enterPortal(portalIndex), 0);
-    }
-  }, [disabledPortals, enterPortal, level, loseLife, round, settings.soundEnabled]);
+    const chamberIndex = mazeChamberIndex(next, level.chambers);
+    if (chamberIndex >= 0) window.setTimeout(() => enterChamber(chamberIndex), 0);
+  }, [lockedChambers, enterChamber, level, loseLife, round, settings.soundEnabled]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -243,7 +260,7 @@ export function WordMazeGame({ activity, onComplete }: GameProps) {
       const nextPrevious: Record<string, MazePosition> = {};
       const nextMonsters = monstersRef.current.map((monster) => {
         const previous = monsterPreviousRef.current[monster.id];
-        const nextPosition = nextCommittedMazeMonsterStep(level.map, monster.position, previous, target, occupied);
+        const nextPosition = nextCommittedMazeMonsterStep(level.monsterMap, monster.position, previous, target, occupied);
         occupied.push(nextPosition);
         if (!samePosition(nextPosition, monster.position)) nextPrevious[monster.id] = { ...monster.position };
         else if (previous) nextPrevious[monster.id] = previous;
@@ -281,7 +298,7 @@ export function WordMazeGame({ activity, onComplete }: GameProps) {
     setLives(MAX_LIVES);
     setLocked(false);
     setFeedback(null);
-    setDisabledPortals(new Set());
+    setLockedChambers(new Set());
     setFinished(false);
     setGameOver(false);
   }
@@ -310,32 +327,27 @@ export function WordMazeGame({ activity, onComplete }: GameProps) {
         <div className="maze-lives"><small>LIVES</small><strong aria-label={`${lives} of ${MAX_LIVES} lives remaining`}>{Array.from({ length: MAX_LIVES }, (_, index) => <AppIcon key={index} name={index < lives ? "heart-fill" : "heart"} />)}</strong></div>
       </div>
 
-      <div className="maze-question"><small>FIND THE CORRECT PORTAL · THREAT: {threatNames.toLocaleUpperCase()}</small><strong>{round.prompt}</strong></div>
+      <div className="maze-question"><small>WALK INTO THE RIGHT ROOM · THREAT: {threatNames.toLocaleUpperCase()}</small><strong>{round.prompt}</strong></div>
 
       <div className="maze-shell">
         <div className="maze-map-label"><span><AppIcon name="map" /> MAP {level.id.split("-").slice(1).join(" ").toLocaleUpperCase()}</span><span>{level.monsters.length} {level.monsters.length === 1 ? "MONSTER" : "MONSTERS"}</span></div>
         <div className="maze-board" style={{ gridTemplateColumns: `repeat(${mazeColumns}, 1fr)` }}>
-          {level.map.flatMap((row, y) => [...row].map((cell, x) => {
-            const portalIndex = level.portals.findIndex((portal) => portal.x === x && portal.y === y);
-            const isPortal = portalIndex >= 0;
-            const portalOption = isPortal ? round.options[portalIndex] : undefined;
-            const portalCorrect = isPortal && feedback === "correct" && portalOption === round.correctAnswer;
-            const portalDisabled = isPortal && disabledPortals.has(portalIndex);
-            return (
-              <div
-                key={`${x}-${y}`}
-                className={`maze-cell ${cell === "#" ? "wall" : "path"} ${isPortal ? "portal-cell" : ""}`}
-                aria-hidden={!isPortal}
-              >
-                {cell !== "#" && !isPortal && <span className="maze-spark" aria-hidden="true" />}
-                {isPortal && (
-                  <div className={`maze-portal ${portalCorrect ? "correct" : ""} ${portalDisabled ? "disabled" : ""}`}>
-                    <b>{portalDisabled ? "LOCKED" : portalOption}</b>
-                  </div>
-                )}
-              </div>
-            );
-          }))}
+          {level.map.flatMap((row, y) => [...row].map((cell, x) => (
+            <div key={`${x}-${y}`} className={`maze-cell ${mazeCellClass(cell)}`} aria-hidden="true" />
+          )))}
+
+          <div className="maze-chambers">
+            {level.chambers.map((chamber, index) => {
+              const option = round.options[index];
+              const isCorrect = feedback === "correct" && option === round.correctAnswer;
+              const isLocked = lockedChambers.has(index);
+              return (
+                <div key={index} className={`maze-chamber ${isCorrect ? "correct" : ""} ${isLocked ? "locked" : ""}`} style={chamberStyle(chamber, mazeColumns, mazeRows)}>
+                  <b>{isLocked ? <><AppIcon name="lock-fill" /> Locked</> : option}</b>
+                </div>
+              );
+            })}
+          </div>
 
           <div className="maze-actors" key={`${roundIndex}-${actorEpoch}`}>
             {monsters.map((monster) => (
@@ -358,7 +370,7 @@ export function WordMazeGame({ activity, onComplete }: GameProps) {
 
         <div className="maze-feedback" aria-live="polite">
           {feedback === "correct" && <span className="correct"><AppIcon name="stars" /> Level clear! New maze incoming.</span>}
-          {feedback === "wrong" && <span className="wrong"><AppIcon name="heartbreak" /> Wrong portal — one life lost. That portal is now locked.</span>}
+          {feedback === "wrong" && <span className="wrong"><AppIcon name="heartbreak" /> Wrong room — one life lost. That room is now locked.</span>}
           {feedback === "caught" && <span className="wrong"><AppIcon name="heartbreak" /> Caught! One life lost — restarting this level.</span>}
         </div>
       </div>

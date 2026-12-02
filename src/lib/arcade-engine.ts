@@ -15,7 +15,13 @@ export type MazeMonsterKind = "crawler" | "spark" | "shade";
 export type MazeTemplate = {
   id: string;
   map: readonly string[];
-  start: MazePosition;
+};
+
+/** A walled room with one doorway; the answer is written inside it. */
+export type MazeChamber = {
+  door: MazePosition;
+  cells: MazePosition[];
+  bounds: { x: number; y: number; width: number; height: number };
 };
 
 export type MazeMonster = {
@@ -26,129 +32,148 @@ export type MazeMonster = {
 
 export type MazeLevel = {
   id: string;
+  /** What the player walks on: corridors plus the chambers in play. */
   map: readonly string[];
+  /** What monsters walk on: corridors only, so they never block a chamber. */
+  monsterMap: readonly string[];
   start: MazePosition;
-  portals: MazePosition[];
+  chambers: MazeChamber[];
   monsters: MazeMonster[];
   monsterIntervalMs: number;
 };
 
 /*
- * Word Maze layouts deliberately favor loops over single corridors. Besides
- * making the chase more interesting, this gives the player a genuine escape
- * route around answer portals instead of forcing them through a wrong answer.
+ * Word Maze layouts (19 × 15). Legend: "#" wall, "." corridor, "S" the hero's
+ * start in the centre, "a"/"b"/"c" the inside of an answer chamber and
+ * "A"/"B"/"C" its single doorway. Monsters start in the four corners. Every
+ * corridor is part of a loop (no dead ends), so the hero can always run
+ * around a monster, and each doorway is a similar walk from the centre.
  */
 export const WORD_MAZE_TEMPLATES: readonly MazeTemplate[] = [
   {
-    id: "crossroads",
+    id: "north-hall",
     map: [
-      "###############",
-      "#.....#.......#",
-      "#.###.#.###.#.#",
-      "#.#.........#.#",
-      "#.#.###.###.#.#",
-      "#.............#",
-      "#.###.#.#.###.#",
-      "#.....#.#.....#",
-      "#.###...###.#.#",
-      "#......S......#",
-      "###############",
+      "###################",
+      "#.....##aaa##.....#",
+      "#.###.##aaa##.###.#",
+      "#.....##aaa##.....#",
+      "#####.###A###.#####",
+      "#####.........#####",
+      "#bbb#.#.#####.#ccc#",
+      "#bbbB...#S..#.Cccc#",
+      "#bbb###.#.#.#.#ccc#",
+      "#####.....#...#####",
+      "#####.###.###.#####",
+      "#...#...#.........#",
+      "#.#.#.#.#####.#.#.#",
+      "#.....#...........#",
+      "###################",
     ],
-    start: { x: 7, y: 9 },
   },
   {
-    id: "upper-ring",
+    id: "south-hall",
     map: [
-      "###############",
-      "#.............#",
-      "#.###.###.###.#",
-      "#...#.....#...#",
-      "###.#.###.#.###",
-      "#.............#",
-      "#.###.#.#.###.#",
-      "#.....#.#.....#",
-      "#.###.....###.#",
-      "#......S......#",
-      "###############",
+      "###################",
+      "#.................#",
+      "#.#.###.###.#####.#",
+      "#.........#.......#",
+      "#####.###.###.#####",
+      "#####...#.....#####",
+      "#bbb#.#.#.#.###ccc#",
+      "#bbbB.#..S#...Cccc#",
+      "#bbb#.#####.#.#ccc#",
+      "#####.........#####",
+      "#####.###A###.#####",
+      "#.....##aaa##.....#",
+      "#.#.#.##aaa##.#.#.#",
+      "#.....##aaa##.....#",
+      "###################",
     ],
-    start: { x: 7, y: 9 },
   },
   {
-    id: "switchback",
+    id: "west-wing",
     map: [
-      "###############",
-      "#.....#.......#",
-      "#.###.#.#####.#",
-      "#.#...........#",
-      "#.#.#####.###.#",
-      "#.............#",
-      "#.#####.#.###.#",
-      "#.......#.....#",
-      "#.###.#####.#.#",
-      "#......S......#",
-      "###############",
+      "###################",
+      "#.....##aaa##.....#",
+      "#.###.##aaa##.#.#.#",
+      "#.....##aaa##...#.#",
+      "#####.###A###.###.#",
+      "#####.........#...#",
+      "#ccc#.#.###.#.#.#.#",
+      "#cccC.#..S....#.#.#",
+      "#ccc#.#.###.#.#.#.#",
+      "#####.........#...#",
+      "#####.###B###.#.###",
+      "#.....##bbb##.....#",
+      "#.###.##bbb##.###.#",
+      "#.....##bbb##.....#",
+      "###################",
     ],
-    start: { x: 7, y: 9 },
   },
   {
-    id: "ziggurat",
+    id: "east-wing",
     map: [
-      "###############",
-      "#.............#",
-      "#.#####.#####.#",
-      "#.....#.#.....#",
-      "#.###.#.#.###.#",
-      "#.............#",
-      "#.#.#######.#.#",
-      "#.#.........#.#",
-      "#.###.###.###.#",
-      "#......S......#",
-      "###############",
+      "###################",
+      "#.....##aaa##.....#",
+      "#.###.##aaa##.#.#.#",
+      "#.....##aaa##.#...#",
+      "#.#.#.###A###.#####",
+      "#...#.......#.#####",
+      "#.#.#######.#.#ccc#",
+      "#...#....S..#.Cccc#",
+      "#.###.#.###.#.#ccc#",
+      "#...#.#.......#####",
+      "###.#.###B###.#####",
+      "#.....##bbb##.....#",
+      "#.###.##bbb##.#.#.#",
+      "#.....##bbb##.....#",
+      "###################",
     ],
-    start: { x: 7, y: 9 },
   },
   {
-    id: "sidewinder",
+    id: "crown",
     map: [
-      "###############",
-      "#.......#.....#",
-      "#.#####.#.###.#",
-      "#.....#.......#",
-      "###.#.#####.#.#",
-      "#.............#",
-      "#.#.#####.###.#",
-      "#.#.....#.....#",
-      "#.###.#.#.###.#",
-      "#......S......#",
-      "###############",
+      "###################",
+      "#.....##aaa##.....#",
+      "#.#.#.##aaa##.###.#",
+      "#.....##aaa##.....#",
+      "#####.###A###.#####",
+      "#####.........#####",
+      "#bbb#.#####.#.#ccc#",
+      "#bbbB.#..S..#.Cccc#",
+      "#bbb#.#.###.#.#ccc#",
+      "#####...#.....#####",
+      "#####.###.###.#####",
+      "#...#.............#",
+      "#.#.###.#########.#",
+      "#.................#",
+      "###################",
     ],
-    start: { x: 7, y: 9 },
   },
   {
-    id: "spiral-gates",
+    id: "cellar",
     map: [
-      "###############",
-      "#.....#.......#",
-      "#.###.#.#####.#",
-      "#.#...#.......#",
-      "#.#.#####.###.#",
-      "#.............#",
-      "#.###.#####.#.#",
-      "#.....#.....#.#",
-      "#.###...###.#.#",
-      "#......S......#",
-      "###############",
+      "###################",
+      "#.........#.......#",
+      "#.###.###.#.#.#.#.#",
+      "#.....#.....#.....#",
+      "#####.#.#.###.#####",
+      "#####...#...#.#####",
+      "#bbb#.#.#.#.#.#ccc#",
+      "#bbbB.#..S#...Cccc#",
+      "#bbb#.#####.###ccc#",
+      "#####.........#####",
+      "#####.###A###.#####",
+      "#.....##aaa##.#...#",
+      "#.#.#.##aaa##.#.#.#",
+      "#.....##aaa##.....#",
+      "###################",
     ],
-    start: { x: 7, y: 9 },
   },
 ] as const;
 
-const DEFAULT_WORD_MAZE_MAP = WORD_MAZE_TEMPLATES[0].map;
-const DEFAULT_WORD_MAZE_PORTALS: readonly MazePosition[] = [
-  { x: 1, y: 1 },
-  { x: 13, y: 1 },
-  { x: 7, y: 4 },
-];
+const CHAMBER_KEYS = ["a", "b", "c"] as const;
+const CORRIDOR = /[.S]/;
 
 function positionKey(position: MazePosition) {
   return `${position.x},${position.y}`;
@@ -156,10 +181,6 @@ function positionKey(position: MazePosition) {
 
 function samePosition(left: MazePosition, right: MazePosition) {
   return left.x === right.x && left.y === right.y;
-}
-
-function manhattan(left: MazePosition, right: MazePosition) {
-  return Math.abs(left.x - right.x) + Math.abs(left.y - right.y);
 }
 
 export function buildArcadeRound(
@@ -197,18 +218,14 @@ export function buildArcadeRounds(
   return shuffle(items, random).map((item) => buildArcadeRound(item, items, optionCount, random));
 }
 
-export function isMazeOpen(position: MazePosition, map: readonly string[] = DEFAULT_WORD_MAZE_MAP) {
+export function isMazeOpen(position: MazePosition, map: readonly string[]) {
   const row = map[position.y];
   if (!row) return false;
   const cell = row[position.x];
   return Boolean(cell && cell !== "#");
 }
 
-export function moveMazePlayer(
-  position: MazePosition,
-  direction: MazeDirection,
-  map: readonly string[] = DEFAULT_WORD_MAZE_MAP,
-): MazePosition {
+export function moveMazePlayer(position: MazePosition, direction: MazeDirection, map: readonly string[]): MazePosition {
   const delta = direction === "up" ? { x: 0, y: -1 }
     : direction === "down" ? { x: 0, y: 1 }
       : direction === "left" ? { x: -1, y: 0 }
@@ -217,120 +234,57 @@ export function moveMazePlayer(
   return isMazeOpen(next, map) ? next : position;
 }
 
-export function mazePortalIndex(position: MazePosition, portals: readonly MazePosition[] = DEFAULT_WORD_MAZE_PORTALS) {
-  return portals.findIndex((portal) => samePosition(portal, position));
+export function mazeStart(map: readonly string[]): MazePosition {
+  for (let y = 0; y < map.length; y += 1) {
+    const x = map[y].indexOf("S");
+    if (x >= 0) return { x, y };
+  }
+  return { x: Math.floor((map[0]?.length ?? 0) / 2), y: Math.floor(map.length / 2) };
 }
 
-function reachableMazePositionsAvoiding(
-  map: readonly string[],
-  start: MazePosition,
-  blocked?: MazePosition,
-) {
-  const directions: MazeDirection[] = ["up", "right", "down", "left"];
-  const blockedKey = blocked ? positionKey(blocked) : null;
-  if (!isMazeOpen(start, map) || positionKey(start) === blockedKey) return [];
+/** The template's chambers, in a/b/c order. */
+export function mazeChambers(map: readonly string[]): MazeChamber[] {
+  return CHAMBER_KEYS.flatMap((key) => {
+    const cells: MazePosition[] = [];
+    let door: MazePosition | null = null;
+    map.forEach((row, y) => [...row].forEach((cell, x) => {
+      if (cell === key) cells.push({ x, y });
+      if (cell === key.toUpperCase()) door = { x, y };
+    }));
+    if (!cells.length || !door) return [];
+    const xs = cells.map((cell) => cell.x);
+    const ys = cells.map((cell) => cell.y);
+    const x = Math.min(...xs);
+    const y = Math.min(...ys);
+    return [{ door, cells, bounds: { x, y, width: Math.max(...xs) - x + 1, height: Math.max(...ys) - y + 1 } }];
+  });
+}
 
+/** Index of the chamber the position is in (doorway included), or -1. */
+export function mazeChamberIndex(position: MazePosition, chambers: readonly MazeChamber[]) {
+  return chambers.findIndex((chamber) => samePosition(chamber.door, position)
+    || chamber.cells.some((cell) => samePosition(cell, position)));
+}
+
+export function reachableMazePositions(map: readonly string[], start: MazePosition) {
+  const directions: MazeDirection[] = ["up", "right", "down", "left"];
+  if (!isMazeOpen(start, map)) return [];
   const queue = [start];
   const seen = new Set([positionKey(start)]);
   const positions = [start];
-
   while (queue.length) {
     const current = queue.shift();
     if (!current) break;
     for (const direction of directions) {
       const next = moveMazePlayer(current, direction, map);
       const key = positionKey(next);
-      if (key === blockedKey || seen.has(key)) continue;
+      if (seen.has(key)) continue;
       seen.add(key);
       positions.push(next);
       queue.push(next);
     }
   }
-
   return positions;
-}
-
-export function reachableMazePositions(map: readonly string[], start: MazePosition) {
-  return reachableMazePositionsAvoiding(map, start);
-}
-
-function openNeighborCount(map: readonly string[], position: MazePosition) {
-  const neighbors: MazePosition[] = [
-    { x: position.x, y: position.y - 1 },
-    { x: position.x + 1, y: position.y },
-    { x: position.x, y: position.y + 1 },
-    { x: position.x - 1, y: position.y },
-  ];
-  return neighbors.filter((neighbor) => isMazeOpen(neighbor, map)).length;
-}
-
-/**
- * A portal is safe only when treating its cell as a wall still leaves every
- * other reachable cell connected to the launch point. This keeps answer
- * choices out of articulation points / mandatory corridors.
- */
-export function isMazePortalSafe(
-  map: readonly string[],
-  start: MazePosition,
-  candidate: MazePosition,
-) {
-  if (samePosition(start, candidate) || !isMazeOpen(candidate, map)) return false;
-  const reachable = reachableMazePositions(map, start);
-  if (!reachable.some((position) => samePosition(position, candidate))) return false;
-  const withoutCandidate = reachableMazePositionsAvoiding(map, start, candidate);
-  return withoutCandidate.length === reachable.length - 1;
-}
-
-function nearestUnusedPortalPosition(
-  map: readonly string[],
-  candidates: readonly MazePosition[],
-  anchor: MazePosition,
-  used: readonly MazePosition[],
-) {
-  const unused = candidates.filter((position) => !used.some((taken) => samePosition(taken, position)));
-  const spread = unused.filter((position) => used.every((taken) => manhattan(taken, position) >= 3));
-  const pool = spread.length ? spread : unused;
-  return pool.slice().sort((left, right) => {
-    const distanceDelta = manhattan(left, anchor) - manhattan(right, anchor);
-    if (distanceDelta) return distanceDelta;
-    return openNeighborCount(map, left) - openNeighborCount(map, right);
-  })[0];
-}
-
-export function mazePortalCandidates(map: readonly string[], start: MazePosition) {
-  const width = map[0]?.length ?? 0;
-  const height = map.length;
-  const centerX = Math.floor(width / 2);
-  const centerY = Math.floor(height / 2);
-  const anchors: MazePosition[] = [
-    { x: 1, y: 1 },
-    { x: width - 2, y: 1 },
-    { x: 1, y: height - 2 },
-    { x: width - 2, y: height - 2 },
-    { x: centerX, y: centerY },
-    { x: 1, y: centerY },
-    { x: width - 2, y: centerY },
-    { x: centerX, y: 1 },
-    { x: centerX, y: height - 2 },
-  ];
-
-  const safe = reachableMazePositions(map, start)
-    .filter((position) => !samePosition(position, start))
-    .filter((position) => manhattan(position, start) >= 4)
-    .filter((position) => isMazePortalSafe(map, start, position));
-
-  // Low-traffic cells are less likely to be crossed accidentally. Fall back
-  // to any non-blocking cell only if a future maze has too few of them.
-  const lowTraffic = safe.filter((position) => openNeighborCount(map, position) <= 2);
-  const pool = lowTraffic.length >= 7 ? lowTraffic : safe;
-  const candidates: MazePosition[] = [];
-
-  for (const anchor of anchors) {
-    const candidate = nearestUnusedPortalPosition(map, pool, anchor, candidates);
-    if (!candidate) continue;
-    candidates.push(candidate);
-  }
-  return candidates;
 }
 
 export function mazeMonsterProfile(levelIndex: number) {
@@ -340,39 +294,29 @@ export function mazeMonsterProfile(levelIndex: number) {
   return { count: 3, intervalMs: Math.max(430, 590 - (levelIndex - 6) * 30), kinds: ["shade", "spark", "crawler"] as MazeMonsterKind[] };
 }
 
-function monsterSpawnPositions(
-  map: readonly string[],
-  start: MazePosition,
-  portals: readonly MazePosition[],
-  count: number,
-) {
-  const blocked = new Set(portals.map(positionKey));
-  blocked.add(positionKey(start));
-  const open = reachableMazePositions(map, start)
-    .filter((position) => !blocked.has(positionKey(position)))
-    .sort((left, right) => manhattan(right, start) - manhattan(left, start));
-
-  const selected: MazePosition[] = [];
-  for (const candidate of open) {
-    const farEnough = selected.every((position) => manhattan(position, candidate) >= 4);
-    if (!farEnough && open.length > count * 2) continue;
-    selected.push(candidate);
-    if (selected.length === count) break;
-  }
-  return selected;
+/** The four corners of the map, in random order. */
+function cornerSpawns(map: readonly string[], random: () => number) {
+  const width = map[0]?.length ?? 0;
+  const height = map.length;
+  const corners = [
+    { x: 1, y: 1 },
+    { x: width - 2, y: 1 },
+    { x: 1, y: height - 2 },
+    { x: width - 2, y: height - 2 },
+  ].filter((corner) => CORRIDOR.test(map[corner.y]?.[corner.x] ?? "#"));
+  return shuffle(corners, random);
 }
 
-export function buildMazeLevel(
-  round: ArcadeRound,
-  levelIndex: number,
-  random: () => number = Math.random,
-): MazeLevel {
+export function buildMazeLevel(round: ArcadeRound, levelIndex: number, random: () => number = Math.random): MazeLevel {
   const template = WORD_MAZE_TEMPLATES[levelIndex % WORD_MAZE_TEMPLATES.length];
-  const candidates = mazePortalCandidates(template.map, template.start);
-  const portals = shuffle(candidates, random).slice(0, Math.min(round.options.length, 3));
+  const allChambers = mazeChambers(template.map);
+  const inPlay = Math.min(round.options.length, allChambers.length);
+  // Chambers without an option are bricked up; monsters see every chamber as wall.
+  const unused = new Set(CHAMBER_KEYS.slice(inPlay).flatMap((key) => [key, key.toUpperCase()]));
+  const map = template.map.map((row) => [...row].map((cell) => (unused.has(cell) ? "#" : cell)).join(""));
+  const monsterMap = template.map.map((row) => [...row].map((cell) => (CORRIDOR.test(cell) ? cell : "#")).join(""));
   const profile = mazeMonsterProfile(levelIndex);
-  const spawns = monsterSpawnPositions(template.map, template.start, portals, profile.count);
-  const monsters = spawns.map((position, index): MazeMonster => ({
+  const monsters = cornerSpawns(template.map, random).slice(0, profile.count).map((position, index): MazeMonster => ({
     id: `monster-${levelIndex}-${index}`,
     kind: profile.kinds[index % profile.kinds.length],
     position,
@@ -380,9 +324,10 @@ export function buildMazeLevel(
 
   return {
     id: `${levelIndex + 1}-${template.id}`,
-    map: template.map,
-    start: template.start,
-    portals,
+    map,
+    monsterMap,
+    start: mazeStart(template.map),
+    chambers: allChambers.slice(0, inPlay),
     monsters,
     monsterIntervalMs: profile.intervalMs,
   };

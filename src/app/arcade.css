@@ -378,39 +378,6 @@
   border-radius: 50%;
   background: rgba(185,237,83,.3);
 }
-.maze-cell.portal-cell::after { display: none; }
-
-.maze-portal {
-  position: absolute;
-  z-index: 3;
-  inset: 4px;
-  display: grid;
-  place-items: center;
-  text-align: center;
-}
-.maze-portal > span {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: #3149ca;
-  font-size: clamp(2rem, 5vw, 4.2rem);
-  filter: drop-shadow(0 0 10px rgba(74,108,255,.65));
-  animation: portal-pulse 1.4s ease-in-out infinite alternate;
-}
-.maze-portal b {
-  position: relative;
-  z-index: 2;
-  max-width: 82px;
-  padding: .2rem;
-  overflow-wrap: anywhere;
-  color: #fff;
-  font-size: clamp(.48rem, 1vw, .72rem);
-  line-height: 1.05;
-  text-shadow: 0 2px 5px #111;
-}
-.maze-portal.correct > span { color: #83c433; }
-.maze-portal.wrong > span { color: #dc4d75; }
 
 .maze-player {
   position: absolute;
@@ -485,7 +452,6 @@
   .space-target.aimed::after { display: none; }
   .space-feedback,
   .maze-feedback { white-space: normal; width: calc(100% - 1rem); text-align: center; }
-  .maze-portal b { font-size: .43rem; max-width: 58px; }
   .arcade-key-help { display: none; }
 }
 
@@ -494,6 +460,5 @@
   .space-target,
   .ship-flame,
   .space-laser,
-  .maze-portal > span,
   .maze-player { animation: none !important; }
 }
