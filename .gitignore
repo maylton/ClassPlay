@@ -5,3 +5,6 @@
 !.env.example
 .DS_Store
 npm-debug.log*
+
+# TypeScript incremental build cache
+*.tsbuildinfo
