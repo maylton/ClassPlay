@@ -393,6 +393,72 @@ body:has(.frost-page) {
 }
 
 /* --------------------------------------------------------------------------
+   Forms
+   -------------------------------------------------------------------------- */
+.fx-form {
+  display: grid;
+  gap: .85rem;
+}
+
+.fx-field {
+  display: grid;
+  gap: .35rem;
+}
+
+.fx-field > span {
+  color: var(--cp-ink-soft);
+  font-weight: 650;
+  font-size: .8rem;
+}
+
+.fx-field :is(input, select, textarea) {
+  width: 100%;
+  min-height: 3rem;
+  padding: .65rem .95rem;
+  border: 1px solid rgba(28, 26, 41, .12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .92);
+  color: var(--cp-ink);
+  font: 500 1rem var(--fx-font);
+}
+
+.fx-field :is(input, select, textarea):focus {
+  border-color: var(--cp-violet);
+  outline: 0;
+  box-shadow: 0 0 0 4px rgba(106, 90, 224, .15);
+}
+
+.fx-or {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  color: var(--cp-ink-soft);
+  font-size: .82rem;
+}
+
+.fx-or::before,
+.fx-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(28, 26, 41, .12);
+}
+
+.fx-notice {
+  padding: .75rem 1rem;
+  border-radius: 14px;
+  background: rgba(106, 90, 224, .1);
+  color: var(--cp-ink);
+  font-size: .92rem;
+  line-height: 1.45;
+}
+
+.fx-notice.is-error {
+  background: rgba(255, 132, 102, .16);
+  color: #9b2f17;
+}
+
+/* --------------------------------------------------------------------------
    Brand
    -------------------------------------------------------------------------- */
 .fx-brand {
