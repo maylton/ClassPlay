@@ -1,8 +1,12 @@
 "use client";
 
+import "@/app/student.css";
+
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { FrostBackdrop } from "@/components/frost/FrostBackdrop";
+import { FxBrand } from "@/components/frost/FxBrand";
 import { AppIcon } from "@/components/AppIcon";
 import {
   completeStudentSignup,
@@ -132,9 +136,9 @@ export function JoinClassClient({
   }
 
   return (
-    <main className="student-class-screen">
+    <main className="frost-page fx-student student-class-screen"><FrostBackdrop />
       <section className="student-class-join-card student-auth-card">
-        <Link href="/" className="student-brand"><b>C</b><span>ClassPlay</span></Link>
+        <FxBrand />
         <span className="student-class-join-icon"><AppIcon name="shield-lock-fill" /></span>
         <span className="eyebrow">Student account</span>
         <h1>{initialCode ? "Join your class securely." : "Welcome back."}</h1>

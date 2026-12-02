@@ -1,7 +1,11 @@
 "use client";
 
+import "@/app/student.css";
+
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { FrostBackdrop } from "@/components/frost/FrostBackdrop";
+import { FxBrand } from "@/components/frost/FxBrand";
 import { AppIcon } from "@/components/AppIcon";
 import { GAME_MODE_CATALOG } from "@/lib/game-catalog";
 import { loadStudentClass, type AssignmentRecord, type ClassMemberRecord } from "@/lib/repositories/classroom-repository";
@@ -34,13 +38,13 @@ export function StudentClassClient({ classroomId }: { classroomId: string }) {
     return a.dueAt.localeCompare(b.dueAt);
   }) ?? [], [data]);
 
-  if (loading) return <main className="student-class-screen"><div className="student-class-empty">Opening class…</div></main>;
-  if (!data) return <main className="student-class-screen"><section className="student-class-join-card"><span className="student-class-join-icon"><AppIcon name="exclamation-triangle" /></span><h1>Class unavailable</h1><p>{error}</p><Link className="button button-primary" href="/student">My classes</Link></section></main>;
+  if (loading) return <main className="frost-page fx-student student-class-screen"><FrostBackdrop /><div className="student-class-empty">Opening class…</div></main>;
+  if (!data) return <main className="frost-page fx-student student-class-screen"><FrostBackdrop /><section className="student-class-join-card"><span className="student-class-join-icon"><AppIcon name="exclamation-triangle" /></span><h1>Class unavailable</h1><p>{error}</p><Link className="button button-primary" href="/student">My classes</Link></section></main>;
 
   return (
-    <main className="student-class-screen student-home-screen">
+    <main className="frost-page fx-student student-class-screen student-home-screen"><FrostBackdrop />
       <section className="student-home-shell">
-        <header className="student-home-header"><Link href="/student" className="student-brand"><b>C</b><span>ClassPlay</span></Link><Link className="button button-soft button-small" href="/class/join"><AppIcon name="plus-lg" /> Join another class</Link></header>
+        <header className="student-home-header"><FxBrand href="/student" label="ClassPlay student home" /><Link className="button button-soft button-small" href="/class/join"><AppIcon name="plus-lg" /> Join another class</Link></header>
         <section className="student-class-hero"><div><span className="eyebrow">{data.classroom.schoolYear} · My class</span><h1>{data.classroom.name}</h1><p>Hi, {data.member.displayName}. Here’s what your teacher has assigned.</p></div><span className="student-class-avatar">{data.member.displayName.slice(0, 1).toUpperCase()}</span></section>
         {error && <div className="student-error">{error}</div>}
         <section className="student-assignment-section"><div className="student-section-heading"><div><span className="eyebrow">Homework</span><h2>{dueAssignments.length} assignments</h2></div></div>

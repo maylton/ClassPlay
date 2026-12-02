@@ -1,8 +1,12 @@
 "use client";
 
+import "@/app/student.css";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { FrostBackdrop } from "@/components/frost/FrostBackdrop";
+import { FxBrand } from "@/components/frost/FxBrand";
 import { AppIcon } from "@/components/AppIcon";
 import { listStudentClassrooms, type StudentClassSummary } from "@/lib/repositories/classroom-repository";
 import { getStudentAuthState, signOutStudent, type StudentProfile } from "@/lib/repositories/student-account-repository";
@@ -35,13 +39,13 @@ export function StudentHomeClient() {
   }
 
   if (!loading && (!signedIn || !profile)) {
-    return <main className="student-class-screen"><section className="student-class-join-card"><span className="student-class-join-icon"><AppIcon name="person-lock" /></span><span className="eyebrow">Student workspace</span><h1>Sign in to your classes.</h1><p>Your ClassPlay student account keeps homework and progress connected across visits.</p>{error && <div className="student-error">{error}</div>}<Link className="button button-primary button-large student-home-login" href="/class/join">Sign in or join a class <AppIcon name="arrow-right" /></Link><Link className="student-class-secondary" href="/community">Browse Community games</Link></section></main>;
+    return <main className="frost-page fx-student student-class-screen"><FrostBackdrop /><section className="student-class-join-card"><span className="student-class-join-icon"><AppIcon name="person-lock" /></span><span className="eyebrow">Student workspace</span><h1>Sign in to your classes.</h1><p>Your ClassPlay student account keeps homework and progress connected across visits.</p>{error && <div className="student-error">{error}</div>}<Link className="button button-primary button-large student-home-login" href="/class/join">Sign in or join a class <AppIcon name="arrow-right" /></Link><Link className="student-class-secondary" href="/community">Browse Community games</Link></section></main>;
   }
 
   return (
-    <main className="student-class-screen student-home-screen">
+    <main className="frost-page fx-student student-class-screen student-home-screen"><FrostBackdrop />
       <section className="student-home-shell">
-        <header className="student-home-header"><Link href="/" className="student-brand"><b>C</b><span>ClassPlay</span></Link><div className="student-home-actions"><Link className="button button-soft button-small" href="/community"><AppIcon name="globe2" /> Community</Link><Link className="button button-soft button-small" href="/class/join"><AppIcon name="plus-lg" /> Join class</Link>{profile && <Link className="button button-soft button-small" href="/account"><AppIcon name="shield-lock" /> My data</Link>}{profile && <button className="student-account-pill" onClick={() => void signOut()} title="Sign out"><span>{profile.username.slice(0, 1).toUpperCase()}</span><b>{profile.username}</b><AppIcon name="box-arrow-right" /></button>}</div></header>
+        <header className="student-home-header"><FxBrand /><div className="student-home-actions"><Link className="button button-soft button-small" href="/community"><AppIcon name="globe2" /> Community</Link><Link className="button button-soft button-small" href="/class/join"><AppIcon name="plus-lg" /> Join class</Link>{profile && <Link className="button button-soft button-small" href="/account"><AppIcon name="shield-lock" /> My data</Link>}{profile && <button className="student-account-pill" onClick={() => void signOut()} title="Sign out"><span>{profile.username.slice(0, 1).toUpperCase()}</span><b>{profile.username}</b><AppIcon name="box-arrow-right" /></button>}</div></header>
         <section className="student-home-hero"><span className="eyebrow">Student workspace</span><h1>My classes</h1><p>Open a class to see homework and practice assigned by your teacher.</p></section>
         {error && <div className="student-error">{error}</div>}
         {loading ? <div className="student-class-empty">Loading your classes…</div> : classes.length ? (

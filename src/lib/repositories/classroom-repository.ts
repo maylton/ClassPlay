@@ -85,6 +85,10 @@ function clientOrThrow() {
 
 async function currentUser() {
   const supabase = clientOrThrow();
+  // A visitor with no session is "not signed in", not an error: getUser() raises
+  // AuthSessionMissingError in that case, which used to surface on /student.
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) return null;
   const { data: { user }, error } = await supabase.auth.getUser();
   if (error) throw error;
   return user;

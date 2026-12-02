@@ -1,0 +1,426 @@
+/* ClassPlay — student area (/student, /student/classes/[id], /class/join,
+   password screens) on the frosted-glass foundation (glass.css).
+   Components keep their classes; this file re-skins them under .fx-student. */
+
+.fx-student {
+  padding: 0 0 4rem;
+  background: transparent !important;
+  color: var(--cp-ink);
+}
+
+.fx-student :is(h1, h2, p) {
+  margin: 0;
+}
+
+.fx-student .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--cp-ink-soft);
+  font-family: var(--fx-font);
+  font-weight: 700;
+  font-size: .76rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.fx-student .eyebrow::before {
+  content: "";
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: var(--cp-lime);
+  box-shadow: 0 0 0 4px rgba(182, 234, 74, .3);
+}
+
+/* Buttons --------------------------------------------------------------------- */
+.fx-student .button {
+  min-height: 3rem;
+  margin: 0;
+  padding: .75rem 1.3rem;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: none;
+  font-family: var(--fx-font);
+  font-weight: 700;
+}
+
+/* The legacy theme sets these with !important, so the skin must too. */
+.fx-student .button-primary {
+  border: 0 !important;
+  background: var(--cp-violet) !important;
+  color: #fff !important;
+  box-shadow: 0 12px 26px -12px rgba(106, 90, 224, .8) !important;
+}
+
+.fx-student .button-primary:hover {
+  background: var(--cp-violet-deep) !important;
+  box-shadow: 0 16px 32px -12px rgba(106, 90, 224, .9) !important;
+}
+
+.fx-student .button-primary:disabled {
+  background: rgba(28, 26, 41, .1) !important;
+  color: rgba(28, 26, 41, .45) !important;
+  box-shadow: none !important;
+}
+
+.fx-student .button-soft {
+  border: 1px solid var(--glass-line);
+  background: rgba(255, 255, 255, .8);
+  color: var(--cp-ink);
+}
+
+.fx-student .button-small {
+  min-height: 2.5rem;
+  padding: .5rem 1rem;
+  font-size: .88rem;
+}
+
+/* ==========================================================================
+   Sign-in / join / password cards
+   ========================================================================== */
+.fx-student .student-class-join-card {
+  display: grid;
+  gap: .85rem;
+  width: min(480px, 100% - 2 * var(--fx-gutter));
+  margin: clamp(2rem, 7vh, 4.5rem) auto 0;
+  padding: clamp(1.5rem, 4vw, 2.4rem);
+  border: 1px solid var(--glass-line);
+  border-radius: 30px;
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  text-align: left;
+}
+
+.fx-student .student-class-join-card > .fx-brand {
+  margin-bottom: .4rem;
+}
+
+.fx-student .student-class-join-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 16px;
+  background: rgba(106, 90, 224, .12);
+  color: var(--cp-violet);
+  font-size: 1.3rem;
+}
+
+.fx-student .student-class-join-card h1 {
+  font-stretch: 108%;
+  font-weight: 850;
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  line-height: 1.04;
+  letter-spacing: -.04em;
+}
+
+.fx-student .student-class-join-card > p {
+  color: var(--cp-ink-soft);
+  line-height: 1.55;
+}
+
+.fx-student .student-class-join-card .button-large {
+  width: 100%;
+}
+
+/* "First time here" / "I have an account" switch. */
+.fx-student .student-auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .2rem;
+  padding: .25rem;
+  border-radius: 999px;
+  background: rgba(28, 26, 41, .06);
+}
+
+.fx-student .student-auth-tabs button {
+  min-height: 2.5rem;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cp-ink-soft);
+  font: 700 .9rem var(--fx-font);
+  cursor: pointer;
+}
+
+.fx-student .student-auth-tabs button.active {
+  background: #fff;
+  color: var(--cp-ink);
+  box-shadow: 0 1px 3px rgba(28, 26, 41, .12);
+}
+
+.fx-student .student-class-join-form {
+  display: grid;
+  gap: .8rem;
+}
+
+.fx-student .student-class-join-form label {
+  display: grid;
+  gap: .35rem;
+}
+
+.fx-student .student-class-join-form label > span {
+  color: var(--cp-ink-soft);
+  font-weight: 650;
+  font-size: .8rem;
+}
+
+.fx-student .student-class-join-form input {
+  width: 100%;
+  min-height: 3rem;
+  padding: .65rem .95rem;
+  border: 1px solid rgba(28, 26, 41, .12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .92);
+  color: var(--cp-ink);
+  font: 500 1rem var(--fx-font);
+}
+
+.fx-student .student-class-join-form input:focus {
+  border-color: var(--cp-violet);
+  outline: 0;
+  box-shadow: 0 0 0 4px rgba(106, 90, 224, .15);
+}
+
+.fx-student .student-error,
+.fx-student .student-auth-message,
+.fx-student .student-auth-callout,
+.fx-student .student-auth-loading {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .75rem 1rem;
+  border: 0;
+  border-radius: 14px;
+  font-size: .92rem;
+  line-height: 1.45;
+}
+
+.fx-student .student-error { background: rgba(255, 132, 102, .16); color: #9b2f17; }
+.fx-student .student-auth-message { background: rgba(79, 209, 168, .18); color: #0f5c44; }
+.fx-student .student-auth-callout { background: rgba(106, 90, 224, .1); color: var(--cp-ink); }
+.fx-student .student-auth-loading { background: rgba(28, 26, 41, .05); color: var(--cp-ink-soft); }
+
+.fx-student .student-signed-in {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .8rem;
+  padding: .8rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .75);
+}
+
+.fx-student .student-signed-in > span {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--cp-violet);
+  color: #fff;
+  font-weight: 800;
+}
+
+.fx-student .student-signed-in small,
+.fx-student .student-signed-in em {
+  display: block;
+  color: var(--cp-ink-soft);
+  font-size: .8rem;
+  font-style: normal;
+}
+
+.fx-student .student-signed-in button,
+.fx-student .student-auth-text-button {
+  margin: 0;
+  border: 0;
+  background: none;
+  color: var(--cp-violet);
+  font: 700 .86rem var(--fx-font);
+  cursor: pointer;
+}
+
+.fx-student .student-class-secondary,
+.fx-student .student-auth-forgot {
+  justify-self: center;
+  color: var(--cp-violet);
+  font-weight: 700;
+  font-size: .92rem;
+  text-decoration: none;
+}
+
+.fx-student .student-auth-forgot {
+  justify-self: end;
+  font-size: .85rem;
+}
+
+.fx-student .student-auth-privacy {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--cp-ink-soft);
+  font-size: .84rem;
+}
+
+/* ==========================================================================
+   Student home and class pages
+   ========================================================================== */
+.fx-student .student-home-shell {
+  display: grid;
+  gap: 1.4rem;
+  width: min(var(--fx-max), 100% - 2 * var(--fx-gutter));
+  max-width: none;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* The header becomes the floating glass bar. */
+.fx-student .student-home-header {
+  position: sticky;
+  top: 12px;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  margin-top: 12px;
+  padding: .55rem .6rem .55rem 1rem;
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+}
+
+.fx-student .student-home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+}
+
+.fx-student .student-account-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.5rem;
+  margin: 0;
+  padding: .25rem .8rem .25rem .25rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cp-ink);
+  color: #fff;
+  font: 700 .88rem var(--fx-font);
+  cursor: pointer;
+}
+
+.fx-student .student-account-pill > span {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--cp-lime);
+  color: var(--cp-ink);
+}
+
+.fx-student .student-home-hero,
+.fx-student .student-class-hero {
+  display: grid;
+  gap: .7rem;
+  padding: clamp(1.6rem, 4vw, 2.8rem);
+  border: 1px solid var(--glass-line);
+  border-radius: 32px;
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  color: var(--cp-ink);
+}
+
+.fx-student .student-home-hero h1,
+.fx-student .student-class-hero h1 {
+  margin: 0;
+  color: var(--cp-ink);
+  font-stretch: 108%;
+  font-weight: 850;
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  line-height: 1.02;
+  letter-spacing: -.045em;
+}
+
+.fx-student .student-home-hero p,
+.fx-student .student-class-hero p {
+  color: var(--cp-ink-soft);
+}
+
+.fx-student .student-class-hero .eyebrow {
+  color: var(--cp-ink-soft);
+}
+
+.fx-student .student-class-avatar {
+  border-radius: 18px;
+  background: rgba(106, 90, 224, .12);
+  color: var(--cp-violet);
+}
+
+.fx-student .student-class-grid {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.fx-student .student-class-card,
+.fx-student .student-assignment-card,
+.fx-student .student-class-empty {
+  border: 1px solid var(--glass-line);
+  border-radius: 26px;
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  color: var(--cp-ink);
+}
+
+.fx-student .student-class-card:hover,
+.fx-student .student-assignment-card:hover {
+  background: rgba(255, 255, 255, .82);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.fx-student .student-class-card > span,
+.fx-student .student-assignment-icon {
+  border-radius: 16px;
+  background: linear-gradient(150deg, #7b6cf0, #b3a9ff);
+  color: #fff;
+}
+
+.fx-student .student-class-card h2,
+.fx-student .student-assignment-copy strong {
+  font-stretch: 106%;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+.fx-student .student-class-card strong {
+  color: var(--cp-violet);
+}
+
+.fx-student .student-class-empty {
+  display: grid;
+  justify-items: center;
+  gap: .6rem;
+  padding: 2.4rem 1.4rem;
+  text-align: center;
+}
+
+.fx-student .student-class-empty p {
+  color: var(--cp-ink-soft);
+}
+
+@media (max-width: 720px) {
+  .fx-student .student-home-header {
+    border-radius: 26px;
+  }
+}
