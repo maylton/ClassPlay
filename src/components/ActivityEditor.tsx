@@ -48,6 +48,16 @@ function isGeneratedImagePrompt(value?: string) {
   return prompt === "picture" || prompt === "image" || /^picture\s+\d+$/.test(prompt) || /^image\s+\d+$/.test(prompt);
 }
 
+/** Short note on the collapsed "More options" button when an item already uses them. */
+function extrasSummary(item: ActivityItem, showsHint: boolean) {
+  const parts: string[] = [];
+  if (showsHint && item.hint) parts.push("hint");
+  const accepted = item.acceptedAnswers?.length ?? 0;
+  if (accepted) parts.push(`${accepted} also accepted`);
+  if (item.gapSentence || item.distractors?.length || item.sentenceParts?.length) parts.push("custom variants");
+  return parts.join(" · ");
+}
+
 export function ActivityEditor({ activityId }: { activityId?: string }) {
   const router = useRouter();
   const [draftId, setDraftId] = useState(activityId ?? createId("activity"));
@@ -242,13 +252,21 @@ export function ActivityEditor({ activityId }: { activityId?: string }) {
 
   return (
     <main className="editor-main smart-editor">
-      <section className="editor-heading">
-        <div><span className="eyebrow">{activityId ? "Smart activity editor" : "Smart activity builder"}</span><h1>{activityId ? "Refine it. Reuse more." : "Add the language. Let ClassPlay choose what fits."}</h1><p>ClassPlay reads the structure of your content, adapts it when possible, and only unlocks game modes that make pedagogical sense.</p>{activityId && <span className={`autosave-status ${saveState}`}>{saveState === "saving" ? "● Saving…" : saveState === "saved" ? "✓ Saved to your library" : saveState === "error" ? "! Autosave issue" : dirty ? "● Unsaved changes" : "✓ Up to date"}</span>}</div>
-        <button className="button button-primary button-large" onClick={() => void submit()} disabled={saveState === "saving"}>Save & play <AppIcon name="arrow-right" /></button>
+      <section className="editor-heading glass">
+        <div>
+          <p className="fx-kicker">{activityId ? "Edit activity" : "New activity"}</p>
+          <h1>{activityId ? (title || "Untitled activity") : "Add the language. ClassPlay picks the games."}</h1>
+          <p>Write your items once. Game modes unlock automatically when the content fits them.</p>
+        </div>
+        <div className="editor-heading-actions">
+          {activityId && <span className={`autosave-status fx-chip ${saveState}`}>{saveState === "saving" ? "Saving…" : saveState === "saved" ? "Saved to your library" : saveState === "error" ? "Autosave issue" : dirty ? "Unsaved changes" : "Up to date"}</span>}
+          <button className="fx-btn fx-btn-primary" onClick={() => void submit()} disabled={saveState === "saving"}>Save & play <AppIcon name="arrow-right" /></button>
+        </div>
       </section>
-      {error && <div className="alert-error">{error}</div>}
+      {error && <div className="alert-error editor-error" role="alert"><AppIcon name="exclamation-triangle" /> {error}</div>}
 
       <div className="editor-layout">
+        <div className="editor-side">
         <section className="editor-panel">
           <div className="panel-heading"><span>1</span><div><h2>Activity details</h2><p>Help yourself find this set later.</p></div></div>
           <div className="form-grid">
@@ -299,17 +317,13 @@ export function ActivityEditor({ activityId }: { activityId?: string }) {
           </div>
           {availableVariants.length > 0 && <div className="smart-ready-summary"><span><AppIcon name="lightning-charge" /></span><div><strong>{recommendedVariants.length ? `${recommendedVariants.length} recommended ${recommendedVariants.length === 1 ? "mode" : "modes"} found.` : `${availableVariants.length} compatible ${availableVariants.length === 1 ? "mode" : "modes"} found.`}</strong><p>Unavailable modes stay dimmed so students only get activities that fit the language you created.</p></div></div>}
         </section>
+        </div>
 
         <section className="editor-panel editor-content-panel smart-content-panel">
           <div className="panel-heading"><span>3</span><div><h2>Add your language</h2><p>{contentFirst ? "Start with the relationship you want students to learn. Game modes will unlock automatically." : "Only fields useful to your selected modes are emphasized."}</p></div></div>
 
           {contentFirst && <div className="smart-ready-summary"><span><AppIcon name="stars" /></span><div><strong>Content first, games second.</strong><p>Add at least two clear items. A definition and term, a situation and response, a sentence with a target, or a full example are enough for ClassPlay to start recommending modes.</p></div></div>}
 
-          <div className="smart-field-legend">
-            <span><b>Required</b> Content you provide</span>
-            <span><b>Generated</b> Variants ClassPlay derives</span>
-            <span><b>Advanced</b> Optional manual control</span>
-          </div>
           <div className="item-list">
             {items.map((item, index) => {
               const gapPreview = deriveGapSentence(item);
@@ -339,18 +353,25 @@ export function ActivityEditor({ activityId }: { activityId?: string }) {
 
                     {showExample && <label className="field field-wide"><span>{needs.sentence ? "Full sentence" : "Full sentence / example (optional)"}</span><input value={item.example ?? ""} onChange={(event) => updateItem(index, { example: event.target.value })} placeholder="She wakes up at 6:30 every day." />{needs.sentence && <small className="field-help">This sentence can power Gap Fill, Sentence Builder and smart Matching transformations.</small>}</label>}
 
-                    {needs.hint && <label className="field"><span>Hint (optional)</span><input value={item.hint ?? ""} onChange={(event) => updateItem(index, { hint: event.target.value })} placeholder="Short clue" /></label>}
+                  </div>
 
-                    <label className="field field-wide"><span>Also accept <em>(optional, separate with |)</em></span><input value={listFieldValue(item.acceptedAnswers)} onChange={(event) => updateItem(index, { acceptedAnswers: parseListField(event.target.value) })} placeholder="do not | don’t" /><small className="field-help">Other correct answers. They count in typing games and are never shown as wrong options.</small></label>
+                  <div className="item-extras">
+                    <button type="button" className="smart-advanced-toggle" aria-expanded={advanced} onClick={() => toggleAdvanced(item.id)}>
+                      <AppIcon name={advanced ? "chevron-up" : "sliders"} /> {advanced ? "Fewer options" : "More options"}
+                      {!advanced && extrasSummary(item, needs.hint) && <small>{extrasSummary(item, needs.hint)}</small>}
+                    </button>
+                    {advanced && <div className="item-extras-fields">
+                      {needs.hint && <label className="field"><span>Hint (optional)</span><input value={item.hint ?? ""} onChange={(event) => updateItem(index, { hint: event.target.value })} placeholder="Short clue" /></label>}
+                      <label className="field field-wide"><span>Also accept <em>(optional, separate with |)</em></span><input value={listFieldValue(item.acceptedAnswers)} onChange={(event) => updateItem(index, { acceptedAnswers: parseListField(event.target.value) })} placeholder="do not | don’t" /><small className="field-help">Other correct answers. They count in typing games and are never shown as wrong options.</small></label>
+                    </div>}
                   </div>
 
                   {(needs.gap || needs.builder) && <div className="generated-variants">
-                    <div className="generated-heading"><span><AppIcon name="stars" /></span><div><strong>Generated variants</strong><small>Built from the content above. You can override them only if needed.</small></div></div>
+                    <div className="generated-heading"><AppIcon name="stars" /><strong>Generated for you</strong><small>Adjust them in More options.</small></div>
                     <div className="generated-grid">
                       {needs.gap && <div className={`generated-card ${gapPreview ? "ready" : "waiting"}`}><small>GAP FILL</small><strong>{gapPreview || "Choose a target that appears in the full sentence."}</strong></div>}
                       {needs.builder && <div className={`generated-card ${chunksPreview.length > 1 ? "ready" : "waiting"}`}><small>SENTENCE BUILDER</small><div className="generated-chunks">{chunksPreview.length > 1 ? chunksPreview.map((part, partIndex) => <span key={`${part}-${partIndex}`}>{part}</span>) : <em>Add a full sentence to generate words.</em>}</div></div>}
                     </div>
-                    <button type="button" className="smart-advanced-toggle" onClick={() => toggleAdvanced(item.id)}><AppIcon name={advanced ? "chevron-up" : "sliders"} /> {advanced ? "Hide advanced controls" : "Customize generated data"}</button>
                     {advanced && <div className="smart-advanced-fields">
                       {needs.gap && <><label className="field field-wide"><span>Custom gap sentence</span><input value={item.gapSentence ?? ""} onChange={(event) => updateItem(index, { gapSentence: event.target.value })} placeholder={gapPreview || "She _____ at 6:30 every day."} /><small className="field-help">Leave empty to keep automatic generation. Use _____ for the blank.</small></label><label className="field field-wide"><span>Extra gap distractors <em>(separate with |)</em></span><input value={listFieldValue(item.distractors)} onChange={(event) => updateItem(index, { distractors: parseListField(event.target.value) })} placeholder="wake up | waking up | woke up" /></label></>}
                       {needs.builder && <label className="field field-wide"><span>Custom sentence chunks <em>(separate with |)</em></span><input value={listFieldValue(item.sentenceParts)} onChange={(event) => updateItem(index, { sentenceParts: parseListField(event.target.value) })} placeholder={chunksPreview.join(" | ")} /><small className="field-help">Leave empty to let ClassPlay split the sentence automatically. The game itself uses individual words.</small></label>}
@@ -364,7 +385,7 @@ export function ActivityEditor({ activityId }: { activityId?: string }) {
           </div>
           {modeErrors.length > 0 && <div className="smart-mode-requirements"><strong><AppIcon name="info-circle" /> Review selected modes</strong>{modeErrors.map((message) => <span key={message}>{message}</span>)}</div>}
           {qualityWarnings.length > 0 && <div className="smart-mode-requirements quality-check"><strong><AppIcon name="clipboard-check" /> Quality check</strong>{qualityWarnings.map((warning) => <span key={warning.message}>{warning.message}</span>)}<small>Suggestions only — you can still save.</small></div>}
-          <button className="button button-soft add-item-button" onClick={() => changed(() => setItems((current) => [...current, emptyItem(current.length + 1)]))}><AppIcon name="plus-lg" /> Add another item</button>
+          <button className="fx-btn fx-btn-glass add-item-button" onClick={() => changed(() => setItems((current) => [...current, emptyItem(current.length + 1)]))}><AppIcon name="plus-lg" /> Add another item</button>
         </section>
       </div>
     </main>

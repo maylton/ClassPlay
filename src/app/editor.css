@@ -1,0 +1,511 @@
+/* ClassPlay — activity editor (/create, /edit/[id])
+   Built on the frosted-glass foundation in glass.css. The editor component
+   keeps its existing classes; this file lays them out on glass and overrides
+   the Classroom Studio rules (which use !important) only where needed. */
+
+.frost-page .smart-editor {
+  width: min(var(--fx-max), 100% - 2 * var(--fx-gutter));
+  max-width: none;
+  margin: clamp(1.4rem, 3vw, 2.2rem) auto 0;
+  padding: 0 0 5rem;
+  font-family: var(--fx-font);
+}
+
+.frost-page .smart-editor :is(h1, h2, h3, p) {
+  margin: 0;
+}
+
+/* Heading ------------------------------------------------------------------ */
+.frost-page .editor-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1.5rem;
+  margin-bottom: 1.2rem;
+  padding: clamp(1.4rem, 3.5vw, 2.4rem);
+  border-radius: 30px;
+}
+
+.frost-page .editor-heading > div:first-child {
+  display: grid;
+  gap: .7rem;
+}
+
+.frost-page .editor-heading .fx-kicker {
+  font-size: .76rem;
+}
+
+.frost-page .editor-heading h1 {
+  font-stretch: 108%;
+  font-weight: 850;
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: -.04em;
+}
+
+.frost-page .editor-heading p:not(.fx-kicker) {
+  max-width: 40rem;
+  color: var(--cp-ink-soft);
+  line-height: 1.55;
+}
+
+.frost-page .editor-heading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .6rem;
+}
+
+.frost-page .autosave-status {
+  margin: 0;
+}
+
+.frost-page .autosave-status.saving { color: var(--cp-violet); }
+.frost-page .autosave-status.error { color: #b33b22; }
+
+.frost-page .editor-error {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: 1rem;
+  padding: .9rem 1.1rem;
+  border: 0;
+  border-radius: 18px;
+  background: rgba(255, 132, 102, .16);
+  color: #9b2f17;
+  font-weight: 600;
+}
+
+/* Layout: settings column + items ------------------------------------------ */
+.frost-page .smart-editor .editor-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 400px) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.1rem;
+}
+
+.frost-page .editor-side {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.frost-page .smart-editor .editor-panel {
+  padding: clamp(1.1rem, 2.4vw, 1.6rem);
+  border: 1px solid var(--glass-line);
+  border-radius: 28px;
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+}
+
+.frost-page .smart-editor .panel-heading {
+  margin-bottom: 1.1rem;
+}
+
+.frost-page .smart-editor .panel-heading > span {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 12px !important;
+  background: var(--cp-violet);
+  box-shadow: none !important;
+  color: #fff;
+  font-weight: 800;
+}
+
+.frost-page .smart-editor .panel-heading h2 {
+  font-stretch: 106%;
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -.025em;
+}
+
+.frost-page .smart-editor .panel-heading p {
+  margin-top: .2rem;
+  color: var(--cp-ink-soft);
+  font-size: .88rem;
+  line-height: 1.45;
+}
+
+/* In the narrow column the details form is a single column. */
+.frost-page .editor-side .form-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+/* Fields -------------------------------------------------------------------- */
+.frost-page .smart-editor .field > span {
+  color: var(--cp-ink-soft);
+  font-weight: 650;
+  font-size: .78rem;
+  letter-spacing: .01em;
+}
+
+.frost-page .smart-editor .field input,
+.frost-page .smart-editor .field textarea,
+.frost-page .smart-editor .field select {
+  min-height: 2.8rem;
+  padding: .6rem .85rem;
+  border: 1px solid rgba(28, 26, 41, .1) !important;
+  border-radius: 14px !important;
+  background: rgba(255, 255, 255, .92) !important;
+  color: var(--cp-ink);
+  font: 500 .98rem var(--fx-font);
+}
+
+.frost-page .smart-editor .field input:focus,
+.frost-page .smart-editor .field textarea:focus,
+.frost-page .smart-editor .field select:focus {
+  border-color: var(--cp-violet) !important;
+  box-shadow: 0 0 0 4px rgba(106, 90, 224, .15) !important;
+  outline: 0;
+}
+
+.frost-page .smart-editor .field-help {
+  color: var(--cp-ink-soft);
+  font-size: .76rem;
+  line-height: 1.4;
+}
+
+.frost-page .smart-editor .editor-check {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .88rem;
+}
+
+.frost-page .smart-editor .editor-check input {
+  min-height: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--cp-violet);
+}
+
+/* Game compatibility ------------------------------------------------------- */
+.frost-page .smart-modes-panel .game-picker-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: .45rem;
+}
+
+.frost-page .smart-modes-panel .game-picker {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem;
+  padding: .55rem .7rem .55rem .55rem;
+  border: 1px solid rgba(28, 26, 41, .07) !important;
+  border-radius: 18px !important;
+  background: rgba(255, 255, 255, .7) !important;
+  box-shadow: none !important;
+  font-family: var(--fx-font);
+  text-align: left;
+}
+
+.frost-page .smart-modes-panel .game-picker > b {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 12px;
+  background: rgba(106, 90, 224, .1);
+  color: var(--cp-violet);
+  font-size: 1.05rem;
+}
+
+.frost-page .smart-modes-panel .game-picker strong {
+  font-weight: 750;
+  font-size: .95rem;
+}
+
+.frost-page .smart-modes-panel .game-picker small {
+  color: var(--cp-ink-soft);
+  font-size: .78rem;
+}
+
+.frost-page .smart-modes-panel .game-picker > i {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: rgba(28, 26, 41, .06);
+  font-size: .85rem;
+}
+
+.frost-page .smart-modes-panel .game-picker.selected {
+  border-color: rgba(106, 90, 224, .45) !important;
+  background: rgba(106, 90, 224, .08) !important;
+}
+
+.frost-page .smart-modes-panel .game-picker.selected > b,
+.frost-page .smart-modes-panel .game-picker.selected > i {
+  background: var(--cp-violet);
+  color: #fff;
+}
+
+.frost-page .smart-modes-panel .game-picker.compatible {
+  border-color: rgba(79, 209, 168, .55) !important;
+}
+
+.frost-page .game-picker-state {
+  margin-top: .2rem;
+  padding: .1rem .5rem;
+  border-radius: 999px;
+  background: rgba(28, 26, 41, .06);
+  color: var(--cp-ink-soft);
+  font-family: var(--fx-font);
+  font-style: normal;
+  font-weight: 650;
+  font-size: .68rem;
+}
+
+.frost-page .game-picker-state.ready {
+  background: rgba(79, 209, 168, .22);
+  color: #0f6b4e;
+}
+
+.frost-page .smart-ready-summary {
+  margin-top: .9rem;
+  padding: .8rem .9rem;
+  border: 0;
+  border-radius: 18px;
+  background: rgba(182, 234, 74, .18);
+  box-shadow: none;
+}
+
+.frost-page .smart-ready-summary > span {
+  border-radius: 12px;
+  background: var(--cp-lime);
+  color: var(--cp-ink);
+}
+
+/* Items ---------------------------------------------------------------------- */
+.frost-page .smart-editor .item-list {
+  display: grid;
+  gap: .8rem;
+}
+
+.frost-page .smart-editor .smart-item-editor {
+  padding: 1.1rem 3.2rem 1rem 3.6rem;
+  border: 1px solid rgba(28, 26, 41, .06) !important;
+  border-radius: 24px !important;
+  background: rgba(255, 255, 255, .82) !important;
+  box-shadow: 0 1px 2px rgba(28, 26, 41, .04) !important;
+}
+
+.frost-page .smart-editor .item-number {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 10px !important;
+  background: rgba(106, 90, 224, .12) !important;
+  color: var(--cp-violet) !important;
+  font-weight: 800;
+}
+
+.frost-page .smart-editor .remove-item {
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(28, 26, 41, .05);
+  color: var(--cp-ink-soft);
+}
+
+.frost-page .smart-editor .remove-item:hover {
+  background: rgba(255, 132, 102, .2);
+  color: #b33b22;
+}
+
+/* More options (hint, also accept, custom variants). */
+.frost-page .item-extras {
+  margin-top: .7rem;
+}
+
+.frost-page .smart-advanced-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin: 0;
+  padding: .35rem .75rem;
+  border: 1px solid rgba(28, 26, 41, .08);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .7);
+  color: var(--cp-ink);
+  font: 650 .82rem var(--fx-font);
+  cursor: pointer;
+}
+
+.frost-page .smart-advanced-toggle small {
+  padding-left: .45rem;
+  border-left: 1px solid rgba(28, 26, 41, .12);
+  color: var(--cp-violet);
+  font-weight: 650;
+}
+
+.frost-page .item-extras-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: .7rem;
+  margin-top: .7rem;
+}
+
+.frost-page .item-extras-fields > .field-wide:only-child {
+  grid-column: 1 / -1;
+}
+
+/* Generated preview: a compact strip. */
+.frost-page .generated-variants {
+  margin-top: .8rem;
+  padding: .75rem .85rem;
+  border: 0;
+  border-radius: 18px;
+  background: rgba(106, 90, 224, .06);
+  box-shadow: none;
+}
+
+.frost-page .generated-heading {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin-bottom: .55rem;
+  color: var(--cp-violet);
+}
+
+.frost-page .generated-heading strong {
+  color: var(--cp-ink);
+  font-size: .82rem;
+}
+
+.frost-page .generated-heading small {
+  color: var(--cp-ink-soft);
+  font-size: .76rem;
+}
+
+.frost-page .generated-grid {
+  gap: .5rem;
+}
+
+.frost-page .generated-card {
+  padding: .55rem .7rem;
+  border: 0 !important;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .85) !important;
+  box-shadow: none !important;
+}
+
+.frost-page .generated-card small {
+  color: var(--cp-violet);
+  font-weight: 700;
+  font-size: .64rem;
+  letter-spacing: .12em;
+}
+
+.frost-page .generated-card strong {
+  font-weight: 650;
+  font-size: .92rem;
+}
+
+.frost-page .generated-chunks span {
+  border: 0;
+  border-radius: 8px;
+  background: rgba(106, 90, 224, .1);
+}
+
+.frost-page .smart-advanced-fields {
+  margin-top: .7rem;
+}
+
+.frost-page .smart-mode-requirements {
+  margin-top: .9rem;
+  border: 0;
+  border-radius: 18px;
+  background: rgba(255, 207, 85, .2);
+}
+
+.frost-page .smart-mode-requirements.quality-check {
+  background: rgba(111, 188, 255, .16);
+}
+
+.frost-page .add-item-button {
+  margin-top: 1rem;
+}
+
+/* Image pairs (Memory): a compact Text / Image switch per item. */
+.frost-page .smart-editor .pair-media-field {
+  display: grid !important;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: .5rem .7rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.frost-page .pair-media-toggle {
+  display: inline-flex;
+  gap: .2rem;
+  padding: .2rem;
+  border-radius: 999px;
+  background: rgba(28, 26, 41, .06);
+}
+
+.frost-page .pair-media-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 0;
+  padding: .35rem .8rem;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent;
+  font: 650 .82rem var(--fx-font);
+}
+
+.frost-page .pair-media-choice small {
+  display: none;
+}
+
+.frost-page .pair-media-choice b {
+  font-size: .82rem;
+}
+
+.frost-page .pair-media-choice.active {
+  background: #fff !important;
+  color: var(--cp-violet);
+  box-shadow: 0 1px 3px rgba(28, 26, 41, .12) !important;
+}
+
+.frost-page .pair-media-field > :nth-child(n + 3) {
+  grid-column: 1 / -1;
+}
+
+.frost-page .pair-media-preview {
+  border: 0;
+  border-radius: 18px;
+  background: rgba(106, 90, 224, .06);
+}
+
+/* Responsive ------------------------------------------------------------------ */
+@media (max-width: 1000px) {
+  .frost-page .smart-editor .editor-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+@media (max-width: 720px) {
+  .frost-page .editor-heading {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 26px;
+  }
+
+  .frost-page .editor-heading-actions {
+    justify-content: flex-start;
+  }
+
+  .frost-page .smart-editor .smart-item-editor {
+    padding: 3rem 1rem 1rem;
+  }
+
+  .frost-page .item-extras-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
