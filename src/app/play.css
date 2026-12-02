@@ -1,0 +1,704 @@
+/* ClassPlay — game hub and classic game skin
+   Built on the frosted-glass foundation in glass.css.
+
+   - `.hub`        the mode picker (teacher /play and student /practice).
+   - `.frost-play` the play screen for Classic modes. Arcade modes keep their
+                   own worlds (arcade.css and friends) until they get their pass.
+
+   The classic game components are not changed: this file only re-skins their
+   existing classes. Selectors are prefixed with `.frost-play` and use
+   !important only where studio.css already does. Projector readability comes
+   first: game surfaces are near-opaque white, text is large and dark. */
+
+/* ==========================================================================
+   Hub (mode picker)
+   ========================================================================== */
+.hub {
+  padding-bottom: 5rem;
+}
+
+.hub :is(h1, h2, h3, p) {
+  margin: 0;
+}
+
+.hub > :not(.frost-backdrop):not(.fx-nav) {
+  width: min(var(--fx-max), 100% - 2 * var(--fx-gutter));
+  margin-inline: auto;
+}
+
+.hub-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.frost-page .icon-settings-button {
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid var(--glass-line) !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, .75) !important;
+  box-shadow: none !important;
+  color: var(--cp-ink);
+}
+
+.frost-page .settings-popover {
+  border: 1px solid var(--glass-line) !important;
+  border-radius: 22px !important;
+  background: rgba(255, 255, 255, .96) !important;
+  box-shadow: var(--glass-shadow-hover) !important;
+  backdrop-filter: var(--glass-blur);
+  font-family: var(--fx-font);
+}
+
+/* Hero ------------------------------------------------------------------- */
+.hub-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-top: clamp(1.4rem, 3vw, 2.4rem);
+  padding: clamp(1.6rem, 4vw, 3rem);
+  border-radius: 32px;
+}
+
+.hub-hero-copy {
+  display: grid;
+  gap: .9rem;
+}
+
+.hub-hero h1 {
+  font-stretch: 108%;
+  font-weight: 850;
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+
+.hub-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+}
+
+.hub-actions {
+  display: grid;
+  gap: .6rem;
+}
+
+.hub-action,
+.hub-hero-note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .9rem;
+  padding: .8rem .9rem;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .7);
+  border: 1px solid var(--glass-line);
+  color: var(--cp-ink);
+  text-decoration: none;
+  transition: background .2s ease, transform .25s var(--fx-ease);
+}
+
+a.hub-action:hover {
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+.hub-action .fx-tile,
+.hub-hero-note .fx-tile {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 16px;
+  font-size: 1.25rem;
+}
+
+.hub-action > span:nth-child(2),
+.hub-hero-note > div {
+  display: grid;
+  gap: .15rem;
+  min-width: 0;
+}
+
+.hub-action small,
+.hub-hero-note span {
+  color: var(--cp-ink-soft);
+  font-size: .88rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.hub-hero-note {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.hub-action-buttons {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.hub-action-buttons .fx-menu-list {
+  bottom: auto;
+  top: calc(100% + .4rem);
+}
+
+.hub-error {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .8rem 1rem;
+  border-radius: 16px;
+  background: rgba(255, 132, 102, .16);
+  color: #9b2f17;
+  font-weight: 600;
+}
+
+/* Mode groups ------------------------------------------------------------ */
+.hub-group {
+  display: grid;
+  gap: 1rem;
+  padding-top: clamp(2rem, 4vw, 2.8rem);
+}
+
+.hub-group h2 {
+  font-stretch: 108%;
+  font-weight: 850;
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  letter-spacing: -.035em;
+}
+
+.hub-group > p {
+  margin-top: -.5rem;
+  color: var(--cp-ink-soft);
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.hub-variant {
+  grid-template-columns: auto minmax(0, 1fr) !important;
+  align-items: start !important;
+}
+
+.hub-variant > .fx-btn {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.hub-mode,
+.hub-variant {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  margin: 0;
+  padding: .8rem 1.1rem .8rem .8rem;
+  border-radius: 26px;
+  color: var(--cp-ink);
+  font-family: var(--fx-font);
+  text-align: left;
+  text-decoration: none;
+}
+
+.hub-mode {
+  cursor: pointer;
+  transition: transform .3s var(--fx-ease), box-shadow .3s var(--fx-ease), background .2s ease;
+}
+
+.hub-mode:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, .8);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+/* The tile carries the game's tone: tinted gradient, deep-shade icon. */
+.hub-mode .fx-tile,
+.hub-variant .fx-tile {
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 18px;
+  background: linear-gradient(150deg, var(--tone), var(--tone-2));
+  border: 0;
+  color: var(--cp-ink);
+  font-size: 1.5rem;
+}
+
+.hub-mode .fx-tile i,
+.hub-variant .fx-tile i {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .85);
+  color: var(--tone-deep);
+  font-size: 1.15rem;
+}
+
+.hub-mode-copy {
+  display: grid;
+  gap: .15rem;
+  min-width: 0;
+}
+
+.hub-mode-copy strong {
+  font-stretch: 106%;
+  font-weight: 800;
+  font-size: 1.12rem;
+  letter-spacing: -.02em;
+}
+
+.hub-mode-copy small {
+  color: var(--cp-ink-soft);
+  font-size: .88rem;
+  line-height: 1.4;
+}
+
+.hub-mode-go {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  background: var(--cp-ink);
+  color: #fff;
+  font-size: .85rem;
+  opacity: .9;
+  transition: transform .3s var(--fx-ease), background .2s ease;
+}
+
+.hub-mode:hover .hub-mode-go {
+  background: var(--cp-violet);
+  transform: scale(1.08);
+}
+
+.hub-variants-empty {
+  padding-top: 2rem;
+  color: var(--cp-ink-soft);
+}
+
+.hub-variants-empty a {
+  color: var(--cp-violet);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Play screen shell (Classic modes)
+   ========================================================================== */
+.frost-play {
+  background: transparent !important;
+}
+
+.frost-play .play-header {
+  position: sticky;
+  top: 12px;
+  z-index: 40;
+  width: min(var(--fx-max), 100% - 2 * var(--fx-gutter));
+  height: auto;
+  min-height: 60px;
+  margin: 12px auto 0;
+  padding: .45rem .55rem .45rem .9rem;
+  border: 1px solid var(--glass-line) !important;
+  border-radius: 999px;
+  background: var(--glass) !important;
+  box-shadow: var(--glass-shadow) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  color: var(--cp-ink);
+}
+
+.frost-play .play-brand {
+  gap: .6rem;
+  padding: 0;
+  color: var(--cp-ink);
+  font-family: var(--fx-font);
+}
+
+.frost-play .play-brand b {
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 12px;
+  background: var(--cp-violet) !important;
+  box-shadow: 0 8px 18px -8px rgba(106, 90, 224, .9) !important;
+  font-family: var(--fx-font);
+  font-stretch: 112%;
+}
+
+.frost-play .play-brand span {
+  font-stretch: 108%;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -.02em;
+}
+
+.frost-play .play-title small {
+  color: var(--cp-violet) !important;
+  font-weight: 700;
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.frost-play .play-title strong {
+  color: var(--cp-ink);
+  font-stretch: 106%;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+.frost-play .play-header .button-soft {
+  margin: 0;
+  min-height: 2.6rem;
+  padding: .55rem 1rem;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--cp-ink) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  font-family: var(--fx-font);
+}
+
+.frost-play .play-canvas {
+  padding: clamp(1.4rem, 3vw, 2.4rem) var(--fx-gutter) 4rem;
+}
+
+/* Main game surface: near-opaque for projector contrast. */
+.frost-play .game-stage {
+  padding: clamp(1.25rem, 3vw, 2.2rem);
+  background: rgba(255, 255, 255, .82) !important;
+  border: 1px solid var(--glass-line) !important;
+  border-radius: 32px;
+  box-shadow: var(--glass-shadow) !important;
+  backdrop-filter: var(--glass-blur);
+  font-family: var(--fx-font);
+}
+
+.frost-play .game-progress-label {
+  color: var(--cp-ink-soft);
+  font-weight: 650;
+  font-size: .85rem;
+}
+
+.frost-play .game-progress {
+  height: 8px;
+  background: rgba(106, 90, 224, .12) !important;
+}
+
+.frost-play .game-progress span {
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--cp-violet), #8f84ff) !important;
+}
+
+.frost-play .game-question small {
+  color: var(--cp-violet) !important;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.frost-play .game-question h2,
+.frost-play .completion-card h2,
+.frost-play .empty-game h2 {
+  font-family: var(--fx-font);
+  font-stretch: 108%;
+  font-weight: 850;
+  letter-spacing: -.04em;
+}
+
+.frost-play .question-icon {
+  width: 3.6rem;
+  height: 3.6rem;
+  border: 1px solid var(--glass-line) !important;
+  border-radius: 18px;
+  background: linear-gradient(150deg, rgba(106, 90, 224, .14), rgba(111, 188, 255, .18)) !important;
+  color: var(--cp-violet);
+}
+
+/* Prompt, flashcard and answer boxes: solid white sheets. */
+.frost-play .sentence-prompt,
+.frost-play .big-flashcard,
+.frost-play .completion-card {
+  border: 1px solid rgba(28, 26, 41, .06) !important;
+  border-radius: 26px !important;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(28, 26, 41, .05), 0 16px 36px -22px rgba(55, 40, 150, .4) !important;
+  font-family: var(--fx-font);
+}
+
+.frost-play .sentence-prompt {
+  font-stretch: 104%;
+  letter-spacing: -.02em;
+}
+
+/* Multiple choice ---------------------------------------------------------- */
+.frost-play .choice-grid button {
+  border: 1px solid rgba(28, 26, 41, .07) !important;
+  border-radius: 20px !important;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(28, 26, 41, .05), 0 10px 24px -18px rgba(55, 40, 150, .45) !important;
+  font-family: var(--fx-font);
+  transition: transform .25s var(--fx-ease), box-shadow .25s var(--fx-ease), background .2s ease;
+}
+
+.frost-play .choice-grid button > span {
+  border-radius: 12px;
+  font-weight: 800;
+}
+
+.frost-play .choice-grid button:nth-child(4n+1) > span { background: rgba(111, 188, 255, .22) !important; color: #1b68b5; }
+.frost-play .choice-grid button:nth-child(4n+2) > span { background: rgba(182, 234, 74, .3) !important; color: #4f7d00; }
+.frost-play .choice-grid button:nth-child(4n+3) > span { background: rgba(255, 132, 102, .2) !important; color: #c23f22; }
+.frost-play .choice-grid button:nth-child(4n+4) > span { background: rgba(106, 90, 224, .16) !important; color: #4b3cc4; }
+
+.frost-play .choice-grid button:hover:not(.dimmed):not(.correct):not(.wrong) {
+  transform: translateY(-3px);
+  border-color: rgba(106, 90, 224, .35) !important;
+  box-shadow: 0 2px 4px rgba(28, 26, 41, .06), 0 18px 34px -20px rgba(55, 40, 150, .55) !important;
+}
+
+.frost-play .choice-grid button.correct {
+  background: #dcf7ec !important;
+  border-color: var(--cp-mint) !important;
+  color: #0f5c44 !important;
+}
+
+.frost-play .choice-grid button.wrong {
+  background: #ffe6df !important;
+  border-color: var(--cp-coral) !important;
+  color: #8f2e1e !important;
+}
+
+.frost-play .feedback-message {
+  border-radius: 999px;
+  font-family: var(--fx-font);
+  font-weight: 700;
+}
+
+.frost-play .feedback-message.correct {
+  background: #dcf7ec !important;
+  color: #0f5c44 !important;
+}
+
+.frost-play .feedback-message.wrong {
+  background: #ffe6df !important;
+  color: #8f2e1e !important;
+}
+
+/* Flashcards --------------------------------------------------------------- */
+.frost-play .big-flashcard.flipped {
+  background: linear-gradient(160deg, #fff, #eefbf5);
+}
+
+.frost-play .tts-button {
+  border: 1px solid var(--glass-line);
+  border-radius: 50%;
+  background: rgba(106, 90, 224, .1);
+  color: var(--cp-violet);
+}
+
+/* Memory ------------------------------------------------------------------- */
+.frost-play .memory-card {
+  border-radius: 20px !important;
+  background: linear-gradient(150deg, #7b6cf0, #a99fff) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 14px 26px -16px rgba(55, 40, 150, .7) !important;
+}
+
+.frost-play .memory-back-number {
+  font-family: var(--fx-font);
+  font-stretch: 110%;
+  font-weight: 850;
+  color: #fff;
+}
+
+.frost-play .memory-card .memory-front {
+  border: 1px solid rgba(28, 26, 41, .06) !important;
+  border-radius: 20px;
+  background: #fff;
+  font-family: var(--fx-font);
+}
+
+.frost-play .memory-card.matched .memory-front {
+  background: #dcf7ec;
+  border-color: var(--cp-mint) !important;
+}
+
+.frost-play .memory-back-toggle {
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  background: rgba(106, 90, 224, .08);
+}
+
+.frost-play .memory-back-toggle button {
+  border-radius: 999px;
+  font-family: var(--fx-font);
+}
+
+/* Matching and Sentence Builder ------------------------------------------- */
+.frost-play .matching-column button,
+.frost-play .builder-pool button,
+.frost-play .sortable-token {
+  border: 1px solid rgba(28, 26, 41, .07) !important;
+  border-radius: 16px !important;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(28, 26, 41, .05), 0 8px 18px -14px rgba(55, 40, 150, .45) !important;
+  font-family: var(--fx-font);
+}
+
+.frost-play .matching-column button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: rgba(106, 90, 224, .35) !important;
+}
+
+.frost-play .matching-column button.selected {
+  background: rgba(106, 90, 224, .12);
+  border-color: var(--cp-violet) !important;
+  box-shadow: 0 0 0 3px rgba(106, 90, 224, .18) !important;
+}
+
+.frost-play .matching-column button:disabled {
+  background: #dcf7ec;
+  border-color: var(--cp-mint) !important;
+  color: #0f5c44;
+}
+
+.frost-play .builder-answer {
+  border: 2px dashed rgba(106, 90, 224, .28) !important;
+  border-radius: 24px !important;
+  background: rgba(255, 255, 255, .6) !important;
+  box-shadow: none !important;
+}
+
+.frost-play .sortable-token .drag-handle {
+  background: rgba(106, 90, 224, .08);
+  color: var(--cp-violet);
+}
+
+.frost-play .sortable-token .token-text {
+  font-family: var(--fx-font);
+}
+
+/* Buttons inside games ------------------------------------------------------ */
+.frost-play .play-canvas .button {
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  font-family: var(--fx-font);
+  font-weight: 700;
+}
+
+.frost-play .play-canvas .button-primary {
+  background: var(--cp-violet) !important;
+  color: #fff !important;
+  box-shadow: 0 12px 26px -12px rgba(106, 90, 224, .8) !important;
+}
+
+.frost-play .play-canvas .button-primary:disabled {
+  background: rgba(28, 26, 41, .08) !important;
+  color: rgba(28, 26, 41, .45) !important;
+  box-shadow: none !important;
+  opacity: 1;
+}
+
+.frost-play .builder-check {
+  margin: 1.4rem auto 0;
+}
+
+.frost-play .play-canvas .button-soft {
+  background: rgba(255, 255, 255, .85) !important;
+  color: var(--cp-ink) !important;
+  border: 1px solid var(--glass-line) !important;
+}
+
+.frost-play .play-canvas .button-success {
+  background: var(--cp-mint) !important;
+  color: var(--cp-ink) !important;
+}
+
+/* Completion --------------------------------------------------------------- */
+.frost-play .completion-card {
+  background: rgba(255, 255, 255, .9);
+  backdrop-filter: var(--glass-blur);
+}
+
+.frost-play .completion-burst {
+  display: grid;
+  place-items: center;
+  width: 4.6rem;
+  height: 4.6rem;
+  margin: 0 auto 1rem;
+  font-size: 2rem;
+  border-radius: 22px;
+  background: linear-gradient(150deg, var(--cp-lime), #dbf7a2);
+  color: #3f6600;
+}
+
+.frost-play .completion-stats div {
+  border-radius: 18px;
+  background: rgba(106, 90, 224, .08) !important;
+}
+
+.frost-play .completion-stats div:nth-child(2) { background: rgba(111, 188, 255, .16) !important; }
+.frost-play .completion-stats div:nth-child(3) { background: rgba(182, 234, 74, .22) !important; }
+
+.frost-play .completion-stats b {
+  font-family: var(--fx-font);
+  font-stretch: 108%;
+  font-weight: 850;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 900px) {
+  .hub-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .hub-hero {
+    border-radius: 28px;
+  }
+
+  .hub-nav-actions .fx-btn-glass {
+    display: none;
+  }
+
+  .hub-action {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .hub-action > :last-child {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .hub-action > i:last-child {
+    display: none;
+  }
+
+  .frost-play .play-header {
+    top: 8px;
+    margin-top: 8px;
+    padding-left: .55rem;
+  }
+
+  .frost-play .play-brand span,
+  .frost-play .play-title {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-mode,
+  .hub-mode-go,
+  .hub-action,
+  .frost-play .choice-grid button {
+    transition: none;
+  }
+}

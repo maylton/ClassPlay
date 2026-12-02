@@ -13,8 +13,12 @@ import {
 import { compatibleVariants, enableCompatibleMode } from "@/lib/activity-intelligence";
 import { getDerivedArcadeReadiness } from "@/lib/derived-arcade";
 import { GAME_MODE_CATALOG, isArcadeMode } from "@/lib/game-catalog";
+import { gameTone } from "@/lib/landing-games";
 import type { ActivitySet, GameType } from "@/lib/types";
+import "@/app/play.css";
 import { AppIcon } from "./AppIcon";
+import { FrostBackdrop } from "./frost/FrostBackdrop";
+import { FxBrand } from "./frost/FxBrand";
 import { GAME_COMPONENTS } from "./games/game-registry";
 import { LeaderboardModerationPanel } from "./leaderboard/LeaderboardModerationPanel";
 import { PracticeLeaderboard } from "./leaderboard/PracticeLeaderboard";
@@ -132,11 +136,14 @@ export function GameHub({ activityId, practice = false }: { activityId: string; 
     const GameComponent = GAME_COMPONENTS[mode];
     const common = { activity, onComplete: (score: number, correct: number, total: number) => complete(mode, score, correct, total) };
     const gameKey = `${mode}-${runKey}`;
+    // Classic modes wear the frosted identity; Arcade worlds keep their own art for now.
+    const frosted = !isArcadeMode(mode);
     return (
-      <main className={`play-screen ${isArcadeMode(mode) ? "arcade-play-screen" : ""} ${practice ? "student-practice-play" : ""}`}>
+      <main className={`play-screen ${isArcadeMode(mode) ? "arcade-play-screen" : ""} ${practice ? "student-practice-play" : ""} ${frosted ? "frost-page frost-play" : ""}`}>
+        {frosted && <FrostBackdrop />}
         <header className="play-header">
           {practice ? <Link className="play-brand" href="/"><b>C</b><span>ClassPlay</span></Link> : <button className="play-brand" onClick={() => setMode(null)}><b>C</b><span>ClassPlay</span></button>}
-          <div className="play-title"><small>{practice ? "Student practice" : activity.topic}</small><strong>{activity.title}</strong></div>
+          <div className="play-title"><small>{practice ? "Student practice" : GAME_MODE_CATALOG[mode].name}</small><strong>{activity.title}</strong></div>
           <div className="play-header-actions"><SettingsPanel compact /><button className="button button-soft button-small" onClick={() => { setPracticeCompletion(null); setMode(null); }}><AppIcon name="arrow-left" /> Game modes</button></div>
         </header>
         <section className="play-canvas"><GameComponent key={gameKey} {...common} /></section>
@@ -164,71 +171,159 @@ export function GameHub({ activityId, practice = false }: { activityId: string; 
   const derivedModeCount = derivedArcade.modes.filter((game) => !activity.enabledGames.includes(game)).length;
   const teacherModeCount = activity.enabledGames.length + derivedModeCount + (liveReady ? 1 : 0) + (wildcardReady ? 1 : 0);
   const practiceModeCount = activity.enabledGames.length + derivedModeCount;
+  const shared = activity.visibility === "unlisted";
+
+  function play(game: GameType) {
+    setPracticeCompletion(null);
+    setMode(game);
+  }
 
   function modeCard(game: GameType) {
     const info = GAME_MODE_CATALOG[game];
-    return <button key={game} className={`mode-card ${info.colorClass}`} onClick={() => { setPracticeCompletion(null); setMode(game); }}><span className="mode-icon"><AppIcon name={info.icon} /></span><span><strong>{info.name}</strong><small>{info.pickerDescription}</small></span><i><AppIcon name="arrow-right" /></i></button>;
+    return (
+      <button key={game} className={`hub-mode glass fx-tone-${gameTone(game)}`} onClick={() => play(game)}>
+        <span className="fx-tile"><AppIcon name={info.icon} /></span>
+        <span className="hub-mode-copy"><strong>{info.name}</strong><small>{info.pickerDescription}</small></span>
+        <AppIcon name="play-fill" className="hub-mode-go" />
+      </button>
+    );
   }
+
+  function liveCard(href: string, id: "dynamite" | "wildcard-grid", name: string, icon: string, blurb: string) {
+    return (
+      <Link key={id} href={href} className={`hub-mode glass fx-tone-${gameTone(id)}`}>
+        <span className="fx-tile"><AppIcon name={icon} /></span>
+        <span className="hub-mode-copy"><strong>{name}</strong><small>{blurb}</small></span>
+        <AppIcon name="broadcast" className="hub-mode-go" />
+      </Link>
+    );
+  }
+
+  const modeSections = (
+    <>
+      {enabledCoreGames.length > 0 && (
+        <section className="hub-group" aria-labelledby="hub-classic">
+          <h2 id="hub-classic">Classics</h2>
+          <div className="hub-grid">{enabledCoreGames.map(modeCard)}</div>
+        </section>
+      )}
+      {availableArcadeGames.length > 0 && (
+        <section className="hub-group" aria-labelledby="hub-arcade">
+          <h2 id="hub-arcade">Arcade</h2>
+          <div className="hub-grid">{availableArcadeGames.map(modeCard)}</div>
+        </section>
+      )}
+    </>
+  );
 
   if (practice) {
     return (
-      <main className="mode-screen practice-mode-screen">
-        <header className="mode-header"><Link className="play-brand" href="/"><b>C</b><span>ClassPlay</span></Link><div className="mode-header-actions"><span className="practice-link-badge"><AppIcon name="link-45deg" /> Practice link</span><SettingsPanel compact /></div></header>
-        <section className="mode-hero practice-hero">
-          <span className="eyebrow">Choose your challenge</span>
-          <h1>{activity.title}</h1>
-          <p>{activity.description}</p>
-          <div className="mode-meta"><span>{activity.grade}</span><span>{activity.level}</span><span>{activity.items.length} items</span></div>
-          <div className="practice-hero-note"><AppIcon name="trophy" /><div><b>Play for the Top 10</b><span>Finish a game, enter your name, and see how your score compares with other players.</span></div></div>
+      <main className="hub frost-page">
+        <FrostBackdrop />
+        <nav className="fx-nav hub-nav" aria-label="Practice">
+          <FxBrand />
+          <div className="hub-nav-actions"><span className="fx-chip"><AppIcon name="link-45deg" /> Practice link</span><SettingsPanel compact /></div>
+        </nav>
+        <section className="hub-hero glass">
+          <div className="hub-hero-copy">
+            <p className="fx-kicker">Choose your challenge</p>
+            <h1>{activity.title}</h1>
+            <div className="hub-meta"><span className="fx-chip">{activity.level}</span><span className="fx-chip">{activity.items.length} items</span><span className="fx-chip">{practiceModeCount} games</span></div>
+          </div>
+          <div className="hub-hero-note"><span className="fx-tile fx-tone-sun"><AppIcon name="trophy" /></span><div><strong>Play for the Top 10</strong><span>Finish a game, enter your name and see how your score compares.</span></div></div>
         </section>
-        <section className="mode-picker">
-          <div className="mode-picker-heading"><div><small>CHOOSE A MODE</small><h2>What do you want to practise?</h2></div><span>{practiceModeCount} games available</span></div>
-          {enabledCoreGames.length > 0 && <div className="mode-grid">{enabledCoreGames.map(modeCard)}</div>}
-          {availableArcadeGames.length > 0 && <section className="arcade-mode-section"><div className="arcade-mode-heading"><div><small>CLASSPLAY ARCADE</small><h3>Move more. Play louder.</h3></div><span><AppIcon name="controller" /></span></div><div className="mode-grid arcade-mode-grid">{availableArcadeGames.map(modeCard)}</div></section>}
-        </section>
+        {modeSections}
       </main>
     );
   }
 
   return (
-    <main className="mode-screen">
-      <header className="mode-header"><Link className="play-brand" href="/dashboard"><b>C</b><span>ClassPlay</span></Link><div className="mode-header-actions"><SettingsPanel compact /><Link href={`/edit/${activity.id}`} className="button button-soft button-small">Edit</Link><Link href="/dashboard" className="button button-soft button-small"><AppIcon name="arrow-left" /> Library</Link></div></header>
-      <section className="mode-hero">
-        <span className="eyebrow">Ready to play</span>
-        <h1>{activity.title}</h1>
-        <p>{activity.description}</p>
-        <div className="mode-meta"><span>{activity.grade}</span><span>{activity.level}</span><span>{activity.items.length} items</span></div>
-        {error && <div className="alert-error practice-share-error">{error}</div>}
-        <div className="teacher-play-actions">
-          {liveReady ? <div className="connected-cta"><div><b><AppIcon name="wifi" /> Connected Classroom</b><span>Run live modes on the projector; student phones are available when a mode uses or supports them.</span></div><Link href={`/host/new?activity=${encodeURIComponent(activity.id)}`} className="button button-primary">Start live room <AppIcon name="arrow-right" /></Link></div> : <div className="connected-cta"><div><b><AppIcon name="wifi-off" /> Connected Classroom needs question-ready content</b><span>Add at least two prompt + answer pairs or two usable Gap Fill sentences before hosting live.</span></div><Link href={`/edit/${activity.id}`} className="button button-primary">Prepare live content <AppIcon name="arrow-right" /></Link></div>}
-          <div className={`practice-share-cta ${activity.visibility === "unlisted" ? "shared" : ""}`}>
-            <div><b><AppIcon name="send" /> Student practice link</b><span>{activity.visibility === "unlisted" ? "Anyone with the link can practise and join each game's Top 10." : "Create an unlisted link students can use for independent practice."}</span>{shareMessage && <small className="practice-share-message">{shareMessage}</small>}</div>
-            <div className="practice-share-actions">
-              <button className="button button-primary" disabled={sharing} onClick={() => void sharePracticeLink()}>{sharing ? "Working…" : <>{activity.visibility === "unlisted" ? "Copy link" : "Create link"} <AppIcon name="link-45deg" /></>}</button>
-              {activity.visibility === "unlisted" && <button className="button button-soft" disabled={sharing} onClick={() => setModerating(true)}><AppIcon name="shield-check" /> Moderate scores</button>}
-              {activity.visibility === "unlisted" && <button className="button button-soft" disabled={sharing} onClick={() => void stopSharingPractice()}>Turn off</button>}
-            </div>
+    <main className="hub frost-page">
+      <FrostBackdrop />
+      <nav className="fx-nav hub-nav" aria-label="Activity">
+        <FxBrand href="/dashboard" label="ClassPlay dashboard" />
+        <div className="hub-nav-actions">
+          <SettingsPanel compact />
+          <Link href={`/edit/${activity.id}`} className="fx-btn fx-btn-glass fx-btn-sm"><AppIcon name="pencil" /> Edit</Link>
+          <Link href="/dashboard" className="fx-btn fx-btn-dark fx-btn-sm"><AppIcon name="arrow-left" /> Library</Link>
+        </div>
+      </nav>
+
+      <section className="hub-hero glass">
+        <div className="hub-hero-copy">
+          <p className="fx-kicker">Ready to play</p>
+          <h1>{activity.title}</h1>
+          <div className="hub-meta"><span className="fx-chip">{activity.level}</span><span className="fx-chip">{activity.items.length} items</span><span className="fx-chip">{teacherModeCount} modes</span></div>
+        </div>
+        <div className="hub-actions">
+          {liveReady ? (
+            <Link href={`/host/new?activity=${encodeURIComponent(activity.id)}`} className="hub-action">
+              <span className="fx-tile fx-tone-violet"><AppIcon name="broadcast" /></span>
+              <span><strong>Start a live room</strong><small>Students join on their phones with a code.</small></span>
+              <AppIcon name="arrow-right" />
+            </Link>
+          ) : (
+            <Link href={`/edit/${activity.id}`} className="hub-action">
+              <span className="fx-tile fx-tone-violet"><AppIcon name="wifi-off" /></span>
+              <span><strong>Live needs more content</strong><small>Add two prompt + answer pairs or two Gap Fill sentences.</small></span>
+              <AppIcon name="arrow-right" />
+            </Link>
+          )}
+          <div className="hub-action">
+            <span className="fx-tile fx-tone-mint"><AppIcon name="send" /></span>
+            <span>
+              <strong>{shared ? "Practice link is on" : "Student practice link"}</strong>
+              <small>{shareMessage || (shared ? "Anyone with the link can practise and join the Top 10." : "An unlisted link for independent practice.")}</small>
+            </span>
+            <span className="hub-action-buttons">
+              <button className="fx-btn fx-btn-dark fx-btn-sm" disabled={sharing} onClick={() => void sharePracticeLink()}>{sharing ? "Working…" : shared ? "Copy" : "Create"}</button>
+              {shared && (
+                <details className="fx-menu">
+                  <summary className="fx-icon-btn" aria-label="Practice link options" title="More"><AppIcon name="three-dots" /></summary>
+                  <div className="fx-menu-list">
+                    <button type="button" disabled={sharing} onClick={() => setModerating(true)}><AppIcon name="shield-check" /> Moderate scores</button>
+                    <button type="button" className="is-danger" disabled={sharing} onClick={() => void stopSharingPractice()}><AppIcon name="x-circle" /> Turn off link</button>
+                  </div>
+                </details>
+              )}
+            </span>
           </div>
         </div>
+        {error && <div className="hub-error" role="alert"><AppIcon name="exclamation-triangle" /> {error}</div>}
       </section>
-      <section className="mode-picker">
-        <div className="mode-picker-heading"><div><small>CHOOSE A MODE</small><h2>How do you want to practise?</h2></div><span>{teacherModeCount} modes available</span></div>
-        {enabledCoreGames.length > 0 && <div className="mode-grid">{enabledCoreGames.map(modeCard)}</div>}
-        {availableArcadeGames.length > 0 && <section className="arcade-mode-section"><div className="arcade-mode-heading"><div><small>CLASSPLAY ARCADE</small><h3>Move more. Play louder.</h3></div><span><AppIcon name="controller" /></span></div><div className="mode-grid arcade-mode-grid">{availableArcadeGames.map(modeCard)}</div></section>}
-        {liveReady && <section className="arcade-mode-section"><div className="arcade-mode-heading"><div><small>CLASSPLAY LIVE</small><h3>Party modes for the whole room.</h3></div><span><AppIcon name="wifi" /></span></div><div className="mode-grid arcade-mode-grid"><Link href={`/host/new?activity=${encodeURIComponent(activity.id)}&mode=dynamite`} className="mode-card pink"><span className="mode-icon"><AppIcon name="fire" /></span><span><strong>Dynamite</strong><small>LIVE ONLY · Pass it before it blows!</small></span><i><AppIcon name="arrow-right" /></i></Link>{wildcardReady && <Link href={`/host/new?activity=${encodeURIComponent(activity.id)}&mode=wildcard-grid`} className="mode-card green"><span className="mode-icon"><AppIcon name="grid-3x3-gap-fill" /></span><span><strong>Wildcard Grid</strong><small>LIVE ONLY · Pick a tile. Answer. Expect a twist.</small></span><i><AppIcon name="arrow-right" /></i></Link>}</div></section>}
 
-        <section className="compatible-variants-panel">
-          <div className="compatible-variants-heading">
-            <div><small>SMART VARIANTS</small><h2>{variants.length ? "Your content can do more." : "Want to unlock more ways to play?"}</h2><p>{variants.length ? "ClassPlay found other game modes that can use the content you already created. Add them without retyping anything." : "Edit this activity and add richer source content. ClassPlay will detect new compatible modes automatically."}</p></div>
-            <span className="smart-engine-mark"><AppIcon name="stars" /></span>
+      {modeSections}
+
+      {liveReady && (
+        <section className="hub-group" aria-labelledby="hub-live">
+          <h2 id="hub-live">Live only</h2>
+          <div className="hub-grid">
+            {liveCard(`/host/new?activity=${encodeURIComponent(activity.id)}&mode=dynamite`, "dynamite", "Dynamite", "fire", "Pass it before it blows!")}
+            {wildcardReady && liveCard(`/host/new?activity=${encodeURIComponent(activity.id)}&mode=wildcard-grid`, "wildcard-grid", "Wildcard Grid", "grid-3x3-gap-fill", "Pick a tile. Answer. Expect a twist.")}
           </div>
-          {variants.length > 0 ? <div className="compatible-variant-grid">{variants.map((variant) => {
-            const info = GAME_MODE_CATALOG[variant.mode];
-            const arcade = isArcadeMode(variant.mode);
-            return <article className={`compatible-variant-card ${info.colorClass} ${arcade ? "arcade-variant" : ""}`} key={variant.mode}><span className="variant-icon"><AppIcon name={info.icon} /></span><div><small>{arcade ? "ARCADE READY" : "READY TO GENERATE"}</small><strong>{info.name}</strong><p>{variant.reason}</p>{variant.generated.length > 0 && <span className="generated-note"><AppIcon name="lightning-charge" /> Generates {variant.generated.join(" + ")}</span>}</div><button className="button button-dark button-small" disabled={addingMode === variant.mode} onClick={() => void addVariant(variant.mode)}>{addingMode === variant.mode ? "Adding…" : <>Add mode <AppIcon name="plus-lg" /></>}</button></article>;
-          })}</div> : <Link href={`/edit/${activity.id}`} className="button button-soft">Edit content to unlock variants <AppIcon name="arrow-right" /></Link>}
         </section>
-      </section>
+      )}
+
+      {variants.length > 0 ? (
+        <section className="hub-group hub-variants" aria-labelledby="hub-variants">
+          <h2 id="hub-variants">Unlock more games</h2>
+          <p>Your content already fits these modes. Add them without retyping anything.</p>
+          <div className="hub-grid">
+            {variants.map((variant) => {
+              const info = GAME_MODE_CATALOG[variant.mode];
+              return (
+                <article className={`hub-variant glass fx-tone-${gameTone(variant.mode)}`} key={variant.mode}>
+                  <span className="fx-tile"><AppIcon name={info.icon} /></span>
+                  <span className="hub-mode-copy"><strong>{info.name}</strong><small>{variant.reason}</small></span>
+                  <button className="fx-btn fx-btn-glass fx-btn-sm" disabled={addingMode === variant.mode} onClick={() => void addVariant(variant.mode)}>{addingMode === variant.mode ? "Adding…" : <><AppIcon name="plus-lg" /> Add</>}</button>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ) : (
+        <p className="hub-variants-empty">Want more ways to play? <Link href={`/edit/${activity.id}`}>Add richer content</Link> and ClassPlay will detect new compatible modes.</p>
+      )}
       {moderating && <LeaderboardModerationPanel activityId={activity.id} onClose={() => setModerating(false)} />}
     </main>
   );

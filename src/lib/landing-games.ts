@@ -79,3 +79,8 @@ export const SHELF_FAMILIES: { id: ShelfFamily | "all"; label: string }[] = [
   { id: "arcade", label: "Arcade" },
   { id: "live", label: "Live only" },
 ];
+
+/** The tone a game wears everywhere (landing shelf, mode picker, variants). */
+export function gameTone(id: string): ShelfInk {
+  return SHELF_DETAILS[id]?.ink ?? "violet";
+}
