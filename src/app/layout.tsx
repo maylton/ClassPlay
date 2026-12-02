@@ -14,8 +14,6 @@ import "./space-blaster-rocket.css";
 import "./boss-battle.css";
 import "./ignis-boss.css";
 import "./bubble-burst.css";
-// Grammar Runner is paused for now. Keep its stylesheet in the repository for a future revisit.
-// import "./grammar-runner.css";
 import "./phrase-forge.css";
 import "./tower-stack.css";
 import "./tower-stack-polish.css";
@@ -29,7 +27,6 @@ import "./wildcard-grid.css";
 import "./leaderboard.css";
 import "./classes.css";
 import "./student-auth.css";
-import "./public-entry.css";
 import "./account.css";
 
 export const metadata: Metadata = {

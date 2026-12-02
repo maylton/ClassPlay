@@ -316,17 +316,11 @@ body:has(.frost-page) {
   font-weight: 700;
 }
 
-.frost-page .button-primary,
-.frost-page .button-dark {
+.frost-page .button-primary {
   border: 0 !important;
   background: var(--cp-violet) !important;
   color: #fff !important;
   box-shadow: 0 12px 26px -12px rgba(106, 90, 224, .8) !important;
-}
-
-.frost-page .button-dark {
-  background: var(--cp-ink) !important;
-  box-shadow: none !important;
 }
 
 .frost-page .button-primary:hover {

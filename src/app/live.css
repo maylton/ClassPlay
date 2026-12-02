@@ -268,7 +268,7 @@
   font-family: var(--fx-font);
 }
 
-.frost-page :is(.student-join-card, .student-question-card, .student-result-card, .student-waiting-card) {
+.frost-page :is(.student-join-card, .student-question-card, .student-result-card) {
   border: 1px solid var(--glass-line) !important;
   border-radius: 28px !important;
   background: rgba(255, 255, 255, .82) !important;

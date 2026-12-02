@@ -65,11 +65,6 @@ function profileForVoice(voice: SpeechSynthesisVoice | null): EnglishVoiceProfil
   };
 }
 
-export function getEnglishVoiceProfile(lang: string = DEFAULT_LANGUAGE) {
-  const synth = synthesis();
-  return synth ? profileForVoice(bestVoice(synth.getVoices(), lang)) : null;
-}
-
 export async function prepareEnglishVoice(timeoutMs = 1200, lang: string = DEFAULT_LANGUAGE): Promise<EnglishVoiceProfile | null> {
   const synth = synthesis();
   if (!synth) return null;

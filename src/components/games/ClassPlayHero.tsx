@@ -49,7 +49,6 @@ export function drawClassPlayHero(
   ctx.save();
   ctx.translate(x, y - bounce);
 
-  // Ground shadow.
   ctx.fillStyle = "rgba(0, 0, 0, .35)";
   ctx.beginPath();
   ctx.ellipse(0, size * .44 + bounce, size * .28, size * .09, 0, 0, Math.PI * 2);
@@ -57,7 +56,7 @@ export function drawClassPlayHero(
 
   if (direction === "left") ctx.scale(-1, 1);
 
-  // 1. Cape behind the body (side and front views).
+  // Cape behind the body (side and front views).
   if (direction !== "up") {
     ctx.fillStyle = colors.cape;
     ctx.beginPath();
@@ -75,7 +74,7 @@ export function drawClassPlayHero(
     ctx.fill();
   }
 
-  // 2. Legs and trainers.
+  // Legs and trainers.
   ctx.lineCap = "round";
   ctx.lineWidth = size * .11;
   if (!isVertical) {
@@ -115,7 +114,7 @@ export function drawClassPlayHero(
     ctx.fill();
   }
 
-  // 3. Shirt with the "C" emblem.
+  // Shirt with the "C" emblem.
   ctx.fillStyle = colors.shirt;
   roundRect(ctx, -size * .21, -size * .10, size * .42, size * .32, size * .09);
   ctx.fillStyle = "#ffffff";
@@ -145,7 +144,7 @@ export function drawClassPlayHero(
     ctx.restore();
   }
 
-  // 4. Cape over the back when facing away, with the "C" on it.
+  // Cape over the back when facing away, with the "C" on it.
   if (direction === "up") {
     ctx.fillStyle = colors.cape;
     ctx.beginPath();
@@ -162,7 +161,7 @@ export function drawClassPlayHero(
     ctx.fillText("C", 0, size * .12);
   }
 
-  // 5. Arms.
+  // Arms.
   ctx.strokeStyle = colors.skin;
   ctx.lineWidth = size * .09;
   if (!isVertical) {
@@ -186,7 +185,7 @@ export function drawClassPlayHero(
     ctx.stroke();
   }
 
-  // 6. Head, hair, mask, eyes and smile.
+  // Head, hair, mask, eyes and smile.
   const headY = -size * .27;
   const headR = size * .22;
   ctx.fillStyle = colors.skin;

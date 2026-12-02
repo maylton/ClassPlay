@@ -1,107 +1,5 @@
 /* ClassPlay leaderboards — persistent practice + temporary live final ranking. */
 
-.teacher-play-actions {
-  display: grid;
-  gap: .85rem;
-  margin-top: 1.15rem;
-}
-
-.practice-share-cta,
-.practice-hero-note {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 1.1rem;
-  border: 1px solid rgba(106, 90, 224, .2);
-  border-radius: 18px;
-  background: rgba(255,255,255,.82);
-  box-shadow: 0 10px 28px rgba(45, 38, 106, .08);
-}
-
-.practice-share-cta.shared {
-  border-color: rgba(185, 237, 83, .75);
-  box-shadow: 0 10px 28px rgba(102, 141, 35, .1);
-}
-
-.practice-share-cta > div:first-child,
-.practice-hero-note > div {
-  min-width: 0;
-  display: grid;
-  gap: .2rem;
-}
-
-.practice-share-cta b,
-.practice-hero-note b {
-  display: inline-flex;
-  align-items: center;
-  gap: .45rem;
-  color: #232323;
-  font-size: .92rem;
-}
-
-.practice-share-cta span,
-.practice-hero-note span {
-  color: #68677b;
-  font-size: .82rem;
-  line-height: 1.4;
-}
-
-.practice-share-message {
-  max-width: 100%;
-  margin-top: .25rem;
-  color: #4e42c5;
-  font-weight: 800;
-  overflow-wrap: anywhere;
-}
-
-.practice-share-actions {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-}
-
-.practice-share-error {
-  margin-top: 1rem;
-}
-
-.practice-mode-screen .mode-header {
-  background: rgba(106,90,224,.98);
-}
-
-.practice-link-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  padding: .48rem .72rem;
-  border-radius: 999px;
-  background: rgba(255,255,255,.14);
-  color: #fff;
-  font-size: .72rem;
-  font-weight: 900;
-  letter-spacing: .04em;
-}
-
-.practice-hero-note {
-  max-width: 760px;
-  justify-content: flex-start;
-  margin-top: 1.2rem;
-  background: #f2f0ff;
-}
-
-.practice-hero-note > i,
-.practice-hero-note > svg,
-.practice-hero-note > span:first-child {
-  flex: 0 0 auto;
-}
-
-.practice-hero-note > .bi,
-.practice-hero-note > i {
-  color: #6a5ae0;
-  font-size: 1.35rem;
-}
-
 .student-practice-play {
   position: relative;
 }
@@ -387,18 +285,11 @@
 }
 
 @media (max-width: 700px) {
-  .practice-share-cta,
-  .practice-hero-note {
-    align-items: stretch;
-    flex-direction: column;
-  }
 
-  .practice-share-actions,
   .practice-result-actions {
     width: 100%;
   }
 
-  .practice-share-actions .button,
   .practice-result-actions .button {
     flex: 1 1 auto;
   }

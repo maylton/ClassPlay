@@ -17,8 +17,7 @@ import { TypingRushGame } from "./TypingRushGame";
 import { WordHuntGame } from "./WordHuntGame";
 import { WordMazeGame } from "./WordMazeGame";
 
-// Grammar Runner is intentionally paused. Keep a no-op registry slot so older
-// persisted references remain safe while the actual implementation stays archived.
+// Grammar Runner is paused; the slot keeps saved references to it harmless.
 const PausedGrammarRunner = () => null;
 
 export const GAME_COMPONENTS: Record<GameType, ComponentType<GameProps>> = {

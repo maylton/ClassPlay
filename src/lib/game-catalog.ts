@@ -53,8 +53,6 @@ export const DERIVED_ARCADE_MODE_ORDER = [
   "echo-chain",
 ] as const satisfies readonly GameType[];
 
-export type DerivedArcadeMode = (typeof DERIVED_ARCADE_MODE_ORDER)[number];
-
 /** All local/practice Arcade experiences, including authorable Arcade modes. */
 export const ARCADE_MODE_ORDER = [
   "space-blaster",
@@ -81,8 +79,4 @@ export function playsOnNightStage(mode: GameType) {
 
 export function isArcadeMode(mode: GameType) {
   return (ARCADE_MODE_ORDER as readonly GameType[]).includes(mode);
-}
-
-export function isDerivedArcadeMode(mode: GameType): mode is DerivedArcadeMode {
-  return (DERIVED_ARCADE_MODE_ORDER as readonly GameType[]).includes(mode);
 }

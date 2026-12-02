@@ -1,5 +1,3 @@
-.mode-card.tower { --mode-bg:#4567f2; --mode-fg:#fff; --mode-shadow:#243997; }
-.compatible-variant-card.tower { --variant-accent:#4567f2; }
 .tower-stack { --tower-blue:#4567f2; --tower-cyan:#66e0ff; --tower-yellow:#ffd166; --tower-mint:#72efc5; --tower-coral:#ff7b72; }
 .tower-hud { grid-template-columns:repeat(4,minmax(0,1fr)); }
 .tower-hud>div:nth-child(2) strong{color:var(--tower-yellow)}.tower-hud>div:nth-child(3) strong{color:var(--tower-cyan)}.tower-hud>div:nth-child(4) strong{color:var(--tower-mint)}

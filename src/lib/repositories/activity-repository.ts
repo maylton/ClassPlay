@@ -176,7 +176,7 @@ async function persistCloudActivity(activity: ActivitySet, sourceLocalId?: strin
         accepted_answers: item.acceptedAnswers ?? [],
       })),
       games: smartGames,
-      // Single source of truth for the practice leaderboard's derived-mode rules (5.7).
+      // Single source of truth for the practice leaderboard's derived-mode rules.
       derived_modes: getDerivedArcadeReadiness({ items: activity.items }).modes,
     },
   });

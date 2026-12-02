@@ -161,8 +161,3 @@ export function speedBonus(responseMs: number, maxBonus = 100, fullBonusUntilMs 
   const range = Math.max(1, zeroBonusAtMs - fullBonusUntilMs);
   return Math.round(maxBonus * (1 - (elapsed - fullBonusUntilMs) / range));
 }
-
-export function scoreFor(correct: boolean, streak: number) {
-  if (!correct) return 0;
-  return 100 + Math.min(streak, 5) * 20;
-}

@@ -162,7 +162,6 @@
   margin-bottom: 22px;
 }
 
-.class-icon,
 .student-class-card > span,
 .student-assignment-icon,
 .assignment-card-icon {
@@ -243,7 +242,6 @@
   color: #232323;
 }
 
-.class-open-link,
 .student-class-card > strong {
   display: flex;
   align-items: center;
@@ -626,25 +624,6 @@
   font-size: .84rem;
 }
 
-.student-session-note {
-  display: flex;
-  gap: 9px;
-  align-items: flex-start;
-  margin-top: 18px;
-  padding: 12px;
-  border-radius: 14px;
-  background: #f5f4ff;
-  color: #716b7e;
-  text-align: left;
-  font-size: .79rem;
-  line-height: 1.4;
-}
-
-.student-session-note i {
-  color: #5c4bd8;
-  font-size: 1rem;
-}
-
 .student-class-secondary {
   display: inline-block;
   margin-top: 17px;
@@ -717,20 +696,6 @@
 .student-assignment-icon {
   width: 54px;
   height: 54px;
-}
-
-.student-assignment-icon.mode-mint { background: #e4f8d5; color: #467214; }
-.student-assignment-icon.mode-violet { background: #e8e5fa; color: #5c4bd8; }
-.student-assignment-icon.mode-blue { background: #e1f0ff; color: #106cc8; }
-.student-assignment-icon.mode-orange { background: #ffe9da; color: #b95c18; }
-.student-assignment-icon.mode-pink { background: #ffe3ec; color: #b83868; }
-.student-assignment-icon.mode-yellow { background: #fff3c8; color: #8e6c00; }
-.student-assignment-icon.mode-space { background: #e7e0ff; color: #5138c5; }
-.student-assignment-icon.mode-maze { background: #e0f6ed; color: #21745a; }
-
-.assignment-mode-screen .mode-hero,
-.assignment-hero {
-  padding-bottom: 22px;
 }
 
 .assignment-limit-card {
@@ -870,7 +835,7 @@
   .student-class-card { transition: none; }
 }
 
-/* Removed students and late submissions (remediation phase 2) */
+/* Removed students and late submissions */
 .class-removed-members {
   margin-top: 14px;
   padding: 10px 12px;

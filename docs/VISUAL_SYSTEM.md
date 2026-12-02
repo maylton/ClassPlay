@@ -1,14 +1,15 @@
 # ClassPlay visual system
 
-ClassPlay is moving from the **Classroom Studio** language to **Frosted words**: light frosted-glass panels over a fixed layer of huge greetings in the languages ClassPlay supports. The glass blurs the product's own raw material instead of generic gradient blobs.
+ClassPlay uses **Frosted words**: light frosted-glass panels over a fixed layer of huge greetings in the languages ClassPlay supports. The glass blurs the product's own raw material instead of generic gradient blobs.
 
-## Frosted words (rolling out)
+## Frosted words
 
-Screens already on the new identity: landing (`/`), teacher library (`/dashboard`) and Community (`/community`).
+Every screen uses it: landing, library, editor, Community, game hub and games, homework, classes, student area, sign-in, account and live rooms.
 
 - `glass.css` — shared foundation, loaded globally after `studio.css`: `:root` tokens (`--cp-*`, `--glass-*`, `--fx-*`), the `.frost-page` host, `.frost-backdrop`, `.glass` panels, `.fx-btn*`, `.fx-icon-btn`, `.fx-menu`, `.fx-chip`, `.fx-brand`, `.fx-nav`, card tones (`.fx-tone-*`) and cover content (`.fx-cover-words`).
-- Page layout lives next to it by responsibility: `landing.css`, `library.css`, `community.css`.
-- Components: `components/frost/FrostBackdrop`, `PublicNav`, `FxBrand`, `WordCover`. Card tone and cover words come from `lib/card-cover.ts`.
+- Page layout lives next to it by responsibility: `landing.css`, `library.css`, `community.css`, `editor.css`, `play.css` (hub, play shell, light and night stages), `auth.css`, `account.css`, `student.css`, `workspace.css` (classes), `live.css`, plus one file per game world.
+- Components: `components/frost/FrostBackdrop`, `PublicNav`, `FxBrand`, `WordCover`. Card tone and cover words come from `lib/card-cover.ts`; each game's tone from `gameTone()` in `lib/landing-games.ts`.
+- Games play on the light stage unless their world is set at night: `NIGHT_STAGE_MODES` in `lib/game-catalog.ts` lists those (they get `.frost-night`).
 
 Rules:
 
@@ -18,7 +19,9 @@ Rules:
 - Card covers show what is inside the activity (its first words via `WordCover`), not an abstract icon.
 - Keep cards short: cover, title, one meta line, one primary action, secondary actions as icon buttons or an overflow menu.
 
-## Classroom Studio (legacy) — style architecture
+## Base layers
+
+Older structural styles still load first and the frosted files override them.
 
 Visual code for screens not yet migrated has three explicit layers, loaded in this order from `src/app/layout.tsx`:
 
