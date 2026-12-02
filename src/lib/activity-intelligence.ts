@@ -405,11 +405,32 @@ export function validateEnabledModes(items: ActivityItem[], enabledGames: readon
     .map((entry) => `${GAME_MODE_CATALOG[entry.mode].name}: ${entry.reason}`);
 }
 
-export function prepareActivityForSave(activity: ActivitySet): ActivitySet {
-  const items = normalizeItemsForModes(activity.items, activity.enabledGames).filter((item) => {
-    const hasText = Boolean(clean(item.prompt) || clean(item.answer) || canonicalSentence(item));
-    return hasText;
+/** Items without any text are drafts: they are never saved. */
+export function hasItemContent(item: ActivityItem) {
+  return Boolean(clean(item.prompt) || clean(item.answer) || canonicalSentence(item));
+}
+
+/**
+ * Applies a saved copy of the items without losing blank items the teacher has
+ * just added (saving skips blank items). Items are matched by id; an item whose
+ * id the server replaced takes the next unmatched saved item, in order.
+ */
+export function mergeSavedItems(local: ActivityItem[], saved: ActivityItem[]) {
+  const savedById = new Map(saved.map((item) => [item.id, item]));
+  const localIds = new Set(local.map((item) => item.id));
+  const renamed = saved.filter((item) => !localIds.has(item.id));
+  const merged = local.flatMap((item) => {
+    const match = savedById.get(item.id);
+    if (match) return [match];
+    if (!hasItemContent(item)) return [item];
+    const replacement = renamed.shift();
+    return replacement ? [replacement] : [];
   });
+  return [...merged, ...renamed];
+}
+
+export function prepareActivityForSave(activity: ActivitySet): ActivitySet {
+  const items = normalizeItemsForModes(activity.items, activity.enabledGames).filter(hasItemContent);
   const enabledGames = compatibleEnabledGames(items, activity.enabledGames);
   return { ...activity, items, enabledGames, updatedAt: new Date().toISOString() };
 }

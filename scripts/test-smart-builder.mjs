@@ -144,4 +144,15 @@ const reportedMatches = intelligence.getPlayableItemsForMode(reportedItems, "mat
 assert.equal(reportedMatches[0].prompt, "“I am tired.”");
 assert.equal(reportedMatches[0].answer, "She said that she was tired.");
 
+// Autosave must not drop a blank item the teacher has just added (saving skips
+// blank items), and must not shift the saved copy onto the wrong item.
+const draftItem = (id, prompt = "", answer = "") => ({ id, prompt, answer, example: "", gapSentence: "", distractors: [], sentenceParts: [], acceptedAnswers: [] });
+const localItems = [draftItem("a", "go", "went"), draftItem("b"), draftItem("c", "see", "saw"), draftItem("d")];
+const savedItems = [draftItem("a", "go", "went"), draftItem("c", "see", "saw")];
+assert.deepEqual(intelligence.mergeSavedItems(localItems, savedItems).map((item) => item.id), ["a", "b", "c", "d"]);
+// A local id the server replaced takes the next unmatched saved item in order.
+const renamedSave = [draftItem("a", "go", "went"), draftItem("uuid-c", "see", "saw")];
+assert.deepEqual(intelligence.mergeSavedItems(localItems, renamedSave).map((item) => item.id), ["a", "b", "uuid-c", "d"]);
+assert.equal(intelligence.hasItemContent(draftItem("x")), false);
+
 console.log("ClassPlay Smart Activity Builder regression tests passed.");

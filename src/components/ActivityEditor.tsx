@@ -8,6 +8,7 @@ import {
   analyzeGameModes,
   deriveGapSentence,
   deriveSentenceParts,
+  mergeSavedItems,
   materializeItemsForMode,
   prepareActivityForSave,
   selectedModeNeeds,
@@ -179,7 +180,7 @@ export function ActivityEditor({ activityId }: { activityId?: string }) {
         // Edits typed while the request was in flight are newer than the saved copy:
         // keep them (and stay dirty) so the next autosave sends them.
         if (revision !== revisionRef.current) { setSaveState("idle"); return; }
-        setItems(saved.items);
+        setItems((current) => mergeSavedItems(current, saved.items));
         setPairMediaModes({});
         setEnabledGames(saved.enabledGames);
         setSaveState("saved");
@@ -267,7 +268,7 @@ export function ActivityEditor({ activityId }: { activityId?: string }) {
     setSaveState("saving"); setError("");
     try {
       const saved = await saveActivity(activityDraft);
-      setDraftId(saved.id); setItems(saved.items); setPairMediaModes({}); setEnabledGames(saved.enabledGames); setSaveState("saved"); setDirty(false);
+      setDraftId(saved.id); setItems((current) => mergeSavedItems(current, saved.items)); setPairMediaModes({}); setEnabledGames(saved.enabledGames); setSaveState("saved"); setDirty(false);
       router.push(`/play/${saved.id}`);
     } catch (cause) {
       setSaveState("error");
