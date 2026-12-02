@@ -150,7 +150,8 @@ export function unlockSpeech() {
   speechUnlocked = true;
   const primer = new SpeechSynthesisUtterance(" ");
   primer.volume = 0;
-  speakNow(synth, primer);
+  // Spoken right away, never deferred: it only counts inside the gesture.
+  synth.speak(primer);
 }
 
 /** The error code of the last failed utterance ("not-allowed", "network", …). */
@@ -164,17 +165,32 @@ export function cancelEnglishSpeech() {
   if (synth) cancelSynthesis(synth);
 }
 
+const RETRYABLE_ERRORS = new Set(["interrupted", "canceled", "synthesis-failed", "audio-busy", "network", "synthesis-unavailable"]);
+
+/**
+ * Speaks one phrase (the listen buttons). If the chosen voice fails, it is
+ * tried once more with the browser's default voice for the language, as
+ * Chrome's online voices sometimes fail silently.
+ */
 export function speakEnglish(text: string, lang: string = DEFAULT_LANGUAGE) {
   const synth = synthesis();
   const clean = text.trim();
   if (!synth || !clean) return false;
-  speechUnlocked = true;
   cancelEnglishSpeech();
-  speakNow(synth, makeUtterance(clean, bestVoice(synth.getVoices(), lang), 0.9, lang));
+  unlockSpeech();
+  const runId = speechRunId;
+  const speak = (voice: SpeechSynthesisVoice | null, retried: boolean) => {
+    const utterance = makeUtterance(clean, voice, 0.9, lang);
+    utterance.addEventListener("error", (event) => {
+      lastSpeechError = event.error;
+      if (retried || runId !== speechRunId || event.error === "not-allowed" || !RETRYABLE_ERRORS.has(event.error)) return;
+      speak(null, true);
+    });
+    speakNow(synth, utterance);
+  };
+  speak(bestVoice(synth.getVoices(), lang), false);
   return true;
 }
-
-const RETRYABLE_ERRORS = new Set(["interrupted", "canceled", "synthesis-failed", "audio-busy", "network", "synthesis-unavailable"]);
 
 /**
  * Speaks one segment. A segment that fails is tried once more with the

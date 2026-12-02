@@ -20,7 +20,14 @@ function fakeSynth(behaviour) {
     addEventListener() {}, removeEventListener() {},
     resume() { this.paused = false; },
     cancel() { this.speaking = false; this.current?.dispatchEvent(Object.assign(new Event("error"), { error: "interrupted" })); this.current = null; },
+    // Like iOS Safari: until something is spoken inside a user gesture,
+    // speech started outside one is refused.
+    requireGesture: false, gesture: false, unlocked: false,
     speak(u) {
+      if (this.requireGesture && !this.unlocked) {
+        if (this.gesture) this.unlocked = true;
+        else { setTimeout(() => u.dispatchEvent(Object.assign(new Event("error"), { error: "not-allowed" })), 5); this.spoken.push({ text: u.text, voice: null, outcome: "not-allowed" }); return; }
+      }
       if (!u.text.trim()) return;
       this.current = u;
       const outcome = behaviour(u, this.spoken.length);
@@ -48,6 +55,18 @@ async function loadTts() {
 }
 
 const realSetTimeout = setTimeout;
+async function setup(behaviour) {
+  const synth = fakeSynth(behaviour);
+  globalThis.SpeechSynthesisUtterance = FakeUtterance;
+  globalThis.window = {
+    speechSynthesis: synth,
+    setTimeout: (fn, ms) => realSetTimeout(fn, ms / 50),
+    clearTimeout, setInterval: (fn, ms) => setInterval(fn, ms / 50), clearInterval,
+  };
+  return { synth, tts: await loadTts() };
+}
+const settle = () => new Promise((resolve) => realSetTimeout(resolve, 60));
+
 async function run(behaviour, texts = ["She said hello.", "He felt sick."]) {
   const synth = fakeSynth(behaviour);
   globalThis.SpeechSynthesisUtterance = FakeUtterance;
@@ -86,4 +105,25 @@ async function run(behaviour, texts = ["She said hello.", "He felt sick."]) {
   assert.equal(spoken, false, "a voice that keeps failing gives up after one retry");
 }
 
-console.log("tts: 5 scenarios passed");
+// Listen buttons (speakEnglish).
+{
+  const { synth, tts } = await setup((u) => (u.voice?.name === "Google US English" ? "interrupted" : "ok"));
+  tts.speakEnglish("wake up"); await settle();
+  assert.ok(synth.spoken.some((entry) => entry.outcome === "ok" && entry.voice === null), "a failing online voice is retried with the default voice");
+}
+{
+  const { synth, tts } = await setup(() => "ok");
+  synth.requireGesture = true;
+  synth.speaking = true; // the card's automatic read-aloud is still playing
+  synth.gesture = true; tts.speakEnglish("wake up"); synth.gesture = false;
+  await settle();
+  assert.ok(synth.spoken.some((entry) => entry.text === "wake up" && entry.outcome === "ok"), "a tap during read-aloud still speaks on iOS");
+}
+{
+  const { synth, tts } = await setup(() => "ok");
+  tts.speakEnglish("first"); tts.speakEnglish("second"); await settle();
+  assert.equal(synth.spoken.filter((entry) => entry.text === "first").length, 1, "the interrupted phrase is not replayed");
+  assert.equal(synth.spoken.at(-1).text, "second", "the newer tap is what plays");
+}
+
+console.log("tts: 8 scenarios passed");
