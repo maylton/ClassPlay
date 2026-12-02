@@ -1,0 +1,4132 @@
+[
+ {
+  "title": "Verb To Be — Am, Is, Are",
+  "payload": {
+   "id": "fdadeb05-84ff-451e-bcba-9ff281aa6565",
+   "source_local_id": null,
+   "title": "Verb To Be — Am, Is, Are",
+   "description": "Introduce people, places and feelings with am, is and are.",
+   "subject": "English",
+   "topic": "Verb to be · Present (am, is, are)",
+   "cefr_level": "A1",
+   "grade": "6th grade",
+   "kind": "grammar",
+   "visibility": "private",
+   "target_language": "en",
+   "strict_accents": false,
+   "created_at": "2026-12-02T10:04:24.145Z",
+   "items": [
+    {
+     "id": "0a0daeba-e1da-4ec0-b223-75b6ef7b5df1",
+     "prompt": "I · a student",
+     "answer": "am a student",
+     "hint": null,
+     "image_url": null,
+     "example": "I am a student at Santos Dumont School.",
+     "gap_sentence": "I _____ at Santos Dumont School.",
+     "distractors": [
+      "is a student",
+      "are a student",
+      "be a student"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "5c20543b-a8c6-415f-b9f8-456b044460f6",
+     "prompt": "My mother · a nurse",
+     "answer": "is a nurse",
+     "hint": null,
+     "image_url": null,
+     "example": "My mother is a nurse at the city hospital.",
+     "gap_sentence": "My mother _____ at the city hospital.",
+     "distractors": [
+      "are a nurse",
+      "am a nurse",
+      "be a nurse"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "cbb0836e-a6ce-42de-8656-a807fd6aba1e",
+     "prompt": "We · classmates",
+     "answer": "are classmates",
+     "hint": null,
+     "image_url": null,
+     "example": "We are classmates this year.",
+     "gap_sentence": "We _____ this year.",
+     "distractors": [
+      "is classmates",
+      "am classmates",
+      "be classmates"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "ca0030c5-7917-4d93-a97a-1818c068f00f",
+     "prompt": "You · very kind",
+     "answer": "are very kind",
+     "hint": null,
+     "image_url": null,
+     "example": "You are very kind to everyone.",
+     "gap_sentence": "You _____ to everyone.",
+     "distractors": [
+      "is very kind",
+      "am very kind",
+      "be very kind"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "10c6d957-957f-46f6-b4fb-97ae84f26077",
+     "prompt": "The dog · in the garden",
+     "answer": "is in the garden",
+     "hint": null,
+     "image_url": null,
+     "example": "The dog is in the garden right now.",
+     "gap_sentence": "The dog _____ right now.",
+     "distractors": [
+      "are in the garden",
+      "am in the garden",
+      "be in the garden"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "359f10fe-44bd-4472-8f88-717c02863927",
+     "prompt": "My friends · at the park",
+     "answer": "are at the park",
+     "hint": null,
+     "image_url": null,
+     "example": "My friends are at the park after school.",
+     "gap_sentence": "My friends _____ after school.",
+     "distractors": [
+      "is at the park",
+      "am at the park",
+      "be at the park"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "044bf93c-8e46-4081-bbf5-9cf9b57ee527",
+     "prompt": "I · twelve years old",
+     "answer": "am twelve years old",
+     "hint": null,
+     "image_url": null,
+     "example": "I am twelve years old.",
+     "gap_sentence": "I _____.",
+     "distractors": [
+      "have twelve years",
+      "is twelve years old",
+      "are twelve years old"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "397062cd-6202-4c4e-b6c4-2d89a238eafe",
+     "prompt": "It · cold today",
+     "answer": "is cold today",
+     "hint": null,
+     "image_url": null,
+     "example": "It is cold today, so wear a jacket.",
+     "gap_sentence": "It _____, so wear a jacket.",
+     "distractors": [
+      "are cold today",
+      "am cold today",
+      "be cold today"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "679edce3-eff2-479c-ae64-27aa4521281b",
+     "prompt": "They · from Argentina",
+     "answer": "are from Argentina",
+     "hint": null,
+     "image_url": null,
+     "example": "They are from Argentina, but they live in Brazil.",
+     "gap_sentence": "They _____, but they live in Brazil.",
+     "distractors": [
+      "is from Argentina",
+      "am from Argentina",
+      "be from Argentina"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "f29b9629-aff5-4090-9a4a-0b6159e58f8c",
+     "prompt": "She · my best friend",
+     "answer": "is my best friend",
+     "hint": null,
+     "image_url": null,
+     "example": "She is my best friend.",
+     "gap_sentence": "She _____.",
+     "distractors": [
+      "are my best friend",
+      "am my best friend",
+      "be my best friend"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "a3198f44-ea76-43dc-87fe-209ac5d2c2dc",
+     "prompt": "The books · on the desk",
+     "answer": "are on the desk",
+     "hint": null,
+     "image_url": null,
+     "example": "The books are on the desk.",
+     "gap_sentence": "The books _____.",
+     "distractors": [
+      "is on the desk",
+      "am on the desk",
+      "be on the desk"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "6e238d04-281f-44d8-b09e-5a8f6e047009",
+     "prompt": "I · hungry",
+     "answer": "am hungry",
+     "hint": null,
+     "image_url": null,
+     "example": "I am hungry, can we eat now?",
+     "gap_sentence": "I _____, can we eat now?",
+     "distractors": [
+      "have hungry",
+      "is hungry",
+      "are hungry"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "a43e333d-49b9-4f39-9ac2-c7228c535b6f",
+     "prompt": "My brother · tall",
+     "answer": "is tall",
+     "hint": null,
+     "image_url": null,
+     "example": "My brother is tall and very fast.",
+     "gap_sentence": "My brother _____ and very fast.",
+     "distractors": [
+      "are tall",
+      "am tall",
+      "has tall"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "ebd5639d-54d4-4109-a607-e558690fb81a",
+     "prompt": "You and Ana · late",
+     "answer": "are late",
+     "hint": null,
+     "image_url": null,
+     "example": "You and Ana are late again!",
+     "gap_sentence": "You and Ana _____ again!",
+     "distractors": [
+      "is late",
+      "am late",
+      "be late"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "813f95a8-9b46-4404-ad0e-b01e3d9a5144",
+     "prompt": "Our school · big",
+     "answer": "is big",
+     "hint": null,
+     "image_url": null,
+     "example": "Our school is big and modern.",
+     "gap_sentence": "Our school _____ and modern.",
+     "distractors": [
+      "are big",
+      "am big",
+      "be big"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "a3a9552e-7573-4c9c-8b98-cca1af54ac7e",
+     "prompt": "We · happy",
+     "answer": "are happy",
+     "hint": null,
+     "image_url": null,
+     "example": "We are happy because it's Friday.",
+     "gap_sentence": "We _____ because it's Friday.",
+     "distractors": [
+      "is happy",
+      "am happy",
+      "be happy"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    }
+   ],
+   "games": [
+    "flashcards",
+    "memory",
+    "matching",
+    "sentence-builder",
+    "gap-fill",
+    "quiz",
+    "space-blaster",
+    "word-maze"
+   ],
+   "derived_modes": [
+    "boss-battle",
+    "bubble-burst",
+    "phrase-forge",
+    "tower-stack",
+    "word-hunt",
+    "typing-rush",
+    "echo-chain"
+   ]
+  }
+ },
+ {
+  "title": "Verb To Be — Negatives & Questions",
+  "payload": {
+   "id": "c43f086d-0d8e-4a59-9a16-823f91acdae8",
+   "source_local_id": null,
+   "title": "Verb To Be — Negatives & Questions",
+   "description": "Say what is not true and ask questions with am, is and are.",
+   "subject": "English",
+   "topic": "Verb to be · Negatives and questions",
+   "cefr_level": "A1",
+   "grade": "6th grade",
+   "kind": "grammar",
+   "visibility": "private",
+   "target_language": "en",
+   "strict_accents": false,
+   "created_at": "2026-12-02T10:04:24.163Z",
+   "items": [
+    {
+     "id": "4fe23dfb-8818-447f-bdbe-9f66516ad98d",
+     "prompt": "I · not tired (✗)",
+     "answer": "am not tired",
+     "hint": null,
+     "image_url": null,
+     "example": "I am not tired, I can keep studying.",
+     "gap_sentence": "I _____, I can keep studying.",
+     "distractors": [
+      "amn't tired",
+      "isn't tired",
+      "not am tired"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "802802ff-8e65-46d4-ac4c-5e2e00d87176",
+     "prompt": "She · not at home (✗)",
+     "answer": "isn't at home",
+     "hint": null,
+     "image_url": null,
+     "example": "She isn't at home, she's at school.",
+     "gap_sentence": "She _____, she's at school.",
+     "distractors": [
+      "aren't at home",
+      "not is at home",
+      "don't at home"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "8e56343f-f586-4afc-8e06-d27520617be8",
+     "prompt": "They · not ready (✗)",
+     "answer": "aren't ready",
+     "hint": null,
+     "image_url": null,
+     "example": "They aren't ready for the test yet.",
+     "gap_sentence": "They _____ for the test yet.",
+     "distractors": [
+      "isn't ready",
+      "not are ready",
+      "don't ready"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "50e1a0b0-37d7-4814-9f15-49119cc40fbd",
+     "prompt": "The movie · not boring (✗)",
+     "answer": "isn't boring",
+     "hint": null,
+     "image_url": null,
+     "example": "The movie isn't boring, it's really fun.",
+     "gap_sentence": "The movie _____, it's really fun.",
+     "distractors": [
+      "aren't boring",
+      "doesn't boring",
+      "not boring is"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "149d8933-2f46-4fc5-9a99-134c7006731f",
+     "prompt": "We · not in the same group (✗)",
+     "answer": "aren't in the same group",
+     "hint": null,
+     "image_url": null,
+     "example": "We aren't in the same group this time.",
+     "gap_sentence": "We _____ this time.",
+     "distractors": [
+      "isn't in the same group",
+      "don't in the same group",
+      "not are in the same group"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "5175c156-c7f7-47b8-ba6a-320c6d270600",
+     "prompt": "you · ready? (?)",
+     "answer": "Are you ready",
+     "hint": null,
+     "image_url": null,
+     "example": "Are you ready for the trip?",
+     "gap_sentence": "_____ for the trip?",
+     "distractors": [
+      "Is you ready",
+      "You are ready",
+      "Do you ready"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "373aa355-dd62-4d1d-8cd8-673f29d36f54",
+     "prompt": "she · your sister? (?)",
+     "answer": "Is she your sister",
+     "hint": null,
+     "image_url": null,
+     "example": "Is she your sister or your cousin?",
+     "gap_sentence": "_____ or your cousin?",
+     "distractors": [
+      "Are she your sister",
+      "She is your sister",
+      "Does she your sister"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "2bb36b09-09b7-49a5-bc8c-5f7adabe6d6c",
+     "prompt": "they · at the library? (?)",
+     "answer": "Are they at the library",
+     "hint": null,
+     "image_url": null,
+     "example": "Are they at the library now?",
+     "gap_sentence": "_____ now?",
+     "distractors": [
+      "Is they at the library",
+      "They are at the library",
+      "Do they at the library"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "54e2998b-b69f-4b70-86f6-9caf523f5b78",
+     "prompt": "it · expensive? (?)",
+     "answer": "Is it expensive",
+     "hint": null,
+     "image_url": null,
+     "example": "Is it expensive to visit the museum?",
+     "gap_sentence": "_____ to visit the museum?",
+     "distractors": [
+      "Are it expensive",
+      "It is expensive",
+      "Does it expensive"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "375ee530-e42a-4ef9-94ee-aec0cb30b623",
+     "prompt": "I · late? (?)",
+     "answer": "Am I late",
+     "hint": null,
+     "image_url": null,
+     "example": "Am I late for the meeting?",
+     "gap_sentence": "_____ for the meeting?",
+     "distractors": [
+      "Is I late",
+      "I am late",
+      "Are I late"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "da50f048-7090-45a5-8845-e01507ca596d",
+     "prompt": "Is he Brazilian? (✓)",
+     "answer": "Yes, he is",
+     "hint": null,
+     "image_url": null,
+     "example": "Is he Brazilian? Yes, he is.",
+     "gap_sentence": "Is he Brazilian? _____.",
+     "distractors": [
+      "Yes, he's",
+      "Yes, he are",
+      "Yes, he does"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "799323d6-3a3e-4b11-9140-d32bb0ba3ded",
+     "prompt": "Are you hungry? (✗)",
+     "answer": "No, I'm not",
+     "hint": null,
+     "image_url": null,
+     "example": "Are you hungry? No, I'm not.",
+     "gap_sentence": "Are you hungry? _____.",
+     "distractors": [
+      "No, I amn't",
+      "No, I don't",
+      "No, I isn't"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "bdca774a-f752-42e3-91fe-f8ab705df78f",
+     "prompt": "Are they your friends? (✓)",
+     "answer": "Yes, they are",
+     "hint": null,
+     "image_url": null,
+     "example": "Are they your friends? Yes, they are.",
+     "gap_sentence": "Are they your friends? _____.",
+     "distractors": [
+      "Yes, they're",
+      "Yes, they is",
+      "Yes, they do"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "bd52b53e-c78e-4271-a4b3-c4b4fca8f8f7",
+     "prompt": "Is it raining? (✗)",
+     "answer": "No, it isn't",
+     "hint": null,
+     "image_url": null,
+     "example": "Is it raining? No, it isn't.",
+     "gap_sentence": "Is it raining? _____.",
+     "distractors": [
+      "No, it aren't",
+      "No, it doesn't",
+      "No, it not"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "77188442-2236-4e5f-8035-1685f862e9ac",
+     "prompt": "where · the bathroom?",
+     "answer": "Where is the bathroom",
+     "hint": null,
+     "image_url": null,
+     "example": "Excuse me. Where is the bathroom?",
+     "gap_sentence": "Excuse me. _____?",
+     "distractors": [
+      "Where are the bathroom",
+      "Where the bathroom is",
+      "Where does the bathroom"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "023a8277-53bb-4465-a770-9eeeb02d5603",
+     "prompt": "how old · you?",
+     "answer": "How old are you",
+     "hint": null,
+     "image_url": null,
+     "example": "How old are you, Pedro?",
+     "gap_sentence": "_____, Pedro?",
+     "distractors": [
+      "How old is you",
+      "How many years you have",
+      "How old you are"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    }
+   ],
+   "games": [
+    "flashcards",
+    "memory",
+    "matching",
+    "sentence-builder",
+    "gap-fill",
+    "quiz",
+    "space-blaster",
+    "word-maze"
+   ],
+   "derived_modes": [
+    "boss-battle",
+    "bubble-burst",
+    "phrase-forge",
+    "tower-stack",
+    "word-hunt",
+    "typing-rush",
+    "echo-chain"
+   ]
+  }
+ },
+ {
+  "title": "Was / Were — The Past of To Be",
+  "payload": {
+   "id": "9d30b583-72a5-4209-944d-bbd91f43a860",
+   "source_local_id": null,
+   "title": "Was / Were — The Past of To Be",
+   "description": "Talk about yesterday, last week and when you were a child with was, were, wasn't and weren't.",
+   "subject": "English",
+   "topic": "Verb to be · Past (was, were)",
+   "cefr_level": "A1–A2",
+   "grade": "7th grade",
+   "kind": "grammar",
+   "visibility": "private",
+   "target_language": "en",
+   "strict_accents": false,
+   "created_at": "2026-12-02T10:04:24.179Z",
+   "items": [
+    {
+     "id": "866ebe09-d4e5-4f7c-a286-7fde296a1648",
+     "prompt": "I · tired · last night",
+     "answer": "was tired",
+     "hint": null,
+     "image_url": null,
+     "example": "I was tired last night, so I went to bed early.",
+     "gap_sentence": "I _____ last night, so I went to bed early.",
+     "distractors": [
+      "were tired",
+      "am tired",
+      "be tired"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "6b1cd16b-0352-4023-bc33-1cec2297b84b",
+     "prompt": "My grandparents · teachers · in 1990",
+     "answer": "were teachers",
+     "hint": null,
+     "image_url": null,
+     "example": "My grandparents were teachers in 1990.",
+     "gap_sentence": "My grandparents _____ in 1990.",
+     "distractors": [
+      "was teachers",
+      "are teachers",
+      "be teachers"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "4551f9c0-d836-4b77-814f-fc2f071385d2",
+     "prompt": "The test · easy · yesterday",
+     "answer": "was easy",
+     "hint": null,
+     "image_url": null,
+     "example": "The test was easy yesterday.",
+     "gap_sentence": "The test _____ yesterday.",
+     "distractors": [
+      "were easy",
+      "is easy",
+      "did easy"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "afaa7095-24b2-40d6-ac6f-d08a952ef6c1",
+     "prompt": "We · at the beach · last Sunday",
+     "answer": "were at the beach",
+     "hint": null,
+     "image_url": null,
+     "example": "We were at the beach last Sunday.",
+     "gap_sentence": "We _____ last Sunday.",
+     "distractors": [
+      "was at the beach",
+      "are at the beach",
+      "went at the beach"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "cd7abdd0-2c62-47b2-a6e1-694b66873d2a",
+     "prompt": "You · very quiet · in class today",
+     "answer": "were very quiet",
+     "hint": null,
+     "image_url": null,
+     "example": "You were very quiet in class today.",
+     "gap_sentence": "You _____ in class today.",
+     "distractors": [
+      "was very quiet",
+      "are very quiet",
+      "did very quiet"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "b06ecc8e-7c2d-4157-8df6-7db3e76a1217",
+     "prompt": "It · sunny · yesterday",
+     "answer": "was sunny",
+     "hint": null,
+     "image_url": null,
+     "example": "It was sunny yesterday, but today it's raining.",
+     "gap_sentence": "It _____ yesterday, but today it's raining.",
+     "distractors": [
+      "were sunny",
+      "is sunny",
+      "had sunny"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "fdf7a02e-ae4e-43cc-b228-381ab9f4c3a0",
+     "prompt": "The shops · closed · on Sunday (✗ open)",
+     "answer": "were closed",
+     "hint": null,
+     "image_url": null,
+     "example": "The shops were closed on Sunday.",
+     "gap_sentence": "The shops _____ on Sunday.",
+     "distractors": [
+      "was closed",
+      "are closed",
+      "did closed"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "cf907efa-1ac5-49c5-ba08-e8c1b83820ec",
+     "prompt": "My phone · not in my bag (✗)",
+     "answer": "wasn't in my bag",
+     "hint": null,
+     "image_url": null,
+     "example": "My phone wasn't in my bag, it was on the table.",
+     "gap_sentence": "My phone _____, it was on the table.",
+     "distractors": [
+      "weren't in my bag",
+      "didn't in my bag",
+      "not was in my bag"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "4a6dce92-0be9-40c5-b283-9075f361f158",
+     "prompt": "They · not at the party (✗)",
+     "answer": "weren't at the party",
+     "hint": null,
+     "image_url": null,
+     "example": "They weren't at the party last night.",
+     "gap_sentence": "They _____ last night.",
+     "distractors": [
+      "wasn't at the party",
+      "didn't at the party",
+      "not were at the party"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "2ef4cba0-70bd-4a4e-878a-52e970f4a348",
+     "prompt": "The movie · not good (✗)",
+     "answer": "wasn't good",
+     "hint": null,
+     "image_url": null,
+     "example": "The movie wasn't good, it was too long.",
+     "gap_sentence": "The movie _____, it was too long.",
+     "distractors": [
+      "weren't good",
+      "didn't good",
+      "not was good"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "b6bc1e0c-a3a7-418e-b56b-e2fcd16dc8f7",
+     "prompt": "you · at school yesterday? (?)",
+     "answer": "Were you at school",
+     "hint": null,
+     "image_url": null,
+     "example": "Were you at school yesterday?",
+     "gap_sentence": "_____ yesterday?",
+     "distractors": [
+      "Was you at school",
+      "Did you at school",
+      "You were at school"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "a3b5c77e-2228-4d0b-b78f-149007b4e8de",
+     "prompt": "she · happy with the result? (?)",
+     "answer": "Was she happy",
+     "hint": null,
+     "image_url": null,
+     "example": "Was she happy with the result?",
+     "gap_sentence": "_____ with the result?",
+     "distractors": [
+      "Were she happy",
+      "Did she happy",
+      "She was happy"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "16fd7519-329e-41af-8c4c-12d00bb3ea4c",
+     "prompt": "Was it hot? (✓)",
+     "answer": "Yes, it was",
+     "hint": null,
+     "image_url": null,
+     "example": "Was it hot in Rio? Yes, it was.",
+     "gap_sentence": "Was it hot in Rio? _____.",
+     "distractors": [
+      "Yes, it were",
+      "Yes, it did",
+      "Yes, it is"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "133e63cd-a807-4f35-ada7-7d960a8c5e25",
+     "prompt": "Were they late? (✗)",
+     "answer": "No, they weren't",
+     "hint": null,
+     "image_url": null,
+     "example": "Were they late? No, they weren't.",
+     "gap_sentence": "Were they late? _____.",
+     "distractors": [
+      "No, they wasn't",
+      "No, they didn't",
+      "No, they aren't"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "7c0e419b-7013-4df9-af65-0861eaf3e89b",
+     "prompt": "where · you · last night?",
+     "answer": "Where were you",
+     "hint": null,
+     "image_url": null,
+     "example": "Where were you last night?",
+     "gap_sentence": "_____ last night?",
+     "distractors": [
+      "Where was you",
+      "Where did you",
+      "Where you were"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "f9084ee4-e7ca-4d71-b640-c262cbd398b5",
+     "prompt": "When I · a child · scared of the dark",
+     "answer": "was scared of the dark",
+     "hint": null,
+     "image_url": null,
+     "example": "When I was a child, I was scared of the dark.",
+     "gap_sentence": "When I was a child, I _____.",
+     "distractors": [
+      "were scared of the dark",
+      "am scared of the dark",
+      "had scared of the dark"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    }
+   ],
+   "games": [
+    "flashcards",
+    "memory",
+    "matching",
+    "sentence-builder",
+    "gap-fill",
+    "quiz",
+    "space-blaster",
+    "word-maze"
+   ],
+   "derived_modes": [
+    "boss-battle",
+    "bubble-burst",
+    "phrase-forge",
+    "tower-stack",
+    "word-hunt",
+    "typing-rush",
+    "echo-chain"
+   ]
+  }
+ },
+ {
+  "title": "There Was / There Were",
+  "payload": {
+   "id": "6eb7da0d-8747-4b1f-b2f9-1e15810597ed",
+   "source_local_id": null,
+   "title": "There Was / There Were",
+   "description": "Describe how places looked in the past with there was, there were, there wasn't and there weren't.",
+   "subject": "English",
+   "topic": "There was · There were · Places in the past",
+   "cefr_level": "A2",
+   "grade": "7th grade",
+   "kind": "grammar",
+   "visibility": "private",
+   "target_language": "en",
+   "strict_accents": false,
+   "created_at": "2026-12-02T10:04:24.192Z",
+   "items": [
+    {
+     "id": "04d40b7d-188b-4202-8d34-1b734ecd0b99",
+     "prompt": "old town · a cinema",
+     "answer": "There was a cinema",
+     "hint": null,
+     "image_url": null,
+     "example": "There was a cinema in the old town.",
+     "gap_sentence": "_____ in the old town.",
+     "distractors": [
+      "There were a cinema",
+      "There is a cinema",
+      "It had a cinema"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "382607dc-c9b9-4f95-9285-81021427f298",
+     "prompt": "the party · lots of people",
+     "answer": "There were lots of people",
+     "hint": null,
+     "image_url": null,
+     "example": "There were lots of people at the party.",
+     "gap_sentence": "_____ at the party.",
+     "distractors": [
+      "There was lots of people",
+      "There are lots of people",
+      "Had lots of people"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "5a75e88c-a205-4e77-b1d6-4e12b63ce596",
+     "prompt": "the fridge · no milk (✗)",
+     "answer": "There wasn't any milk",
+     "hint": null,
+     "image_url": null,
+     "example": "There wasn't any milk in the fridge this morning.",
+     "gap_sentence": "_____ in the fridge this morning.",
+     "distractors": [
+      "There weren't any milk",
+      "There wasn't no milk",
+      "Didn't have any milk"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "4df897e7-4b5f-471a-a9d0-3797c341748c",
+     "prompt": "the class · twenty students",
+     "answer": "There were twenty students",
+     "hint": null,
+     "image_url": null,
+     "example": "There were twenty students in the class yesterday.",
+     "gap_sentence": "_____ in the class yesterday.",
+     "distractors": [
+      "There was twenty students",
+      "There are twenty students",
+      "It had twenty students"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "7470fbc0-959c-409c-98e0-05b1ace5670c",
+     "prompt": "the road · an accident",
+     "answer": "There was an accident",
+     "hint": null,
+     "image_url": null,
+     "example": "There was an accident on the main road last night.",
+     "gap_sentence": "_____ on the main road last night.",
+     "distractors": [
+      "There were an accident",
+      "There is an accident",
+      "Had an accident"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "7068c0aa-f2ac-4c9f-b535-5aa94722019a",
+     "prompt": "the zoo · no elephants (✗)",
+     "answer": "There weren't any elephants",
+     "hint": null,
+     "image_url": null,
+     "example": "There weren't any elephants at the zoo.",
+     "gap_sentence": "_____ at the zoo.",
+     "distractors": [
+      "There wasn't any elephants",
+      "There weren't no elephants",
+      "Didn't have any elephants"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "a40b68cb-e10c-4dc7-935e-9e64c6a90602",
+     "prompt": "the test · two difficult questions",
+     "answer": "There were two difficult questions",
+     "hint": null,
+     "image_url": null,
+     "example": "There were two difficult questions on the test.",
+     "gap_sentence": "_____ on the test.",
+     "distractors": [
+      "There was two difficult questions",
+      "There are two difficult questions",
+      "It had two difficult questions"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "fed11f3c-c3a5-446f-be56-ccaa6ef5b4ae",
+     "prompt": "my grandparents' house · a big garden",
+     "answer": "There was a big garden",
+     "hint": null,
+     "image_url": null,
+     "example": "There was a big garden at my grandparents' house.",
+     "gap_sentence": "_____ at my grandparents' house.",
+     "distractors": [
+      "There were a big garden",
+      "There is a big garden",
+      "It was a big garden"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "854ad94c-6f83-4b3c-9ac7-14b16cb9bf5c",
+     "prompt": "the bus · no free seats (✗)",
+     "answer": "There weren't any free seats",
+     "hint": null,
+     "image_url": null,
+     "example": "There weren't any free seats on the bus.",
+     "gap_sentence": "_____ on the bus.",
+     "distractors": [
+      "There wasn't any free seats",
+      "There weren't no free seats",
+      "Didn't have any free seats"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "91f44208-36a0-4db6-9abd-f1332307547b",
+     "prompt": "the street · no light (✗)",
+     "answer": "There wasn't any light",
+     "hint": null,
+     "image_url": null,
+     "example": "There wasn't any light in the street during the storm.",
+     "gap_sentence": "_____ in the street during the storm.",
+     "distractors": [
+      "There weren't any light",
+      "There wasn't no light",
+      "Didn't have any light"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "bd4aba1a-9909-4ef6-a635-646ddff94e55",
+     "prompt": "the box · old photos",
+     "answer": "There were some old photos",
+     "hint": null,
+     "image_url": null,
+     "example": "There were some old photos in the box.",
+     "gap_sentence": "_____ in the box.",
+     "distractors": [
+      "There was some old photos",
+      "There are some old photos",
+      "Had some old photos"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "4a5324c3-b47c-497b-9bf5-7285e9b30519",
+     "prompt": "the beach · a strong wind",
+     "answer": "There was a strong wind",
+     "hint": null,
+     "image_url": null,
+     "example": "There was a strong wind at the beach.",
+     "gap_sentence": "_____ at the beach.",
+     "distractors": [
+      "There were a strong wind",
+      "There is a strong wind",
+      "Had a strong wind"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "36655d5b-12ad-444d-a204-8d1191d1d391",
+     "prompt": "the party · music? (?)",
+     "answer": "Was there any music",
+     "hint": null,
+     "image_url": null,
+     "example": "Was there any music at the party?",
+     "gap_sentence": "_____ at the party?",
+     "distractors": [
+      "Were there any music",
+      "There was any music",
+      "Had any music"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "0a180fdf-59f6-4e80-88d8-f572be70a1c6",
+     "prompt": "the museum · many visitors? (?)",
+     "answer": "Were there many visitors",
+     "hint": null,
+     "image_url": null,
+     "example": "Were there many visitors at the museum?",
+     "gap_sentence": "_____ at the museum?",
+     "distractors": [
+      "Was there many visitors",
+      "There were many visitors",
+      "Had many visitors"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "5849ba4d-3473-47c2-805b-8808e0f5952a",
+     "prompt": "Was there a problem? (✗)",
+     "answer": "No, there wasn't",
+     "hint": null,
+     "image_url": null,
+     "example": "Was there a problem with the computer? No, there wasn't.",
+     "gap_sentence": "Was there a problem with the computer? _____.",
+     "distractors": [
+      "No, there weren't",
+      "No, it wasn't",
+      "No, there didn't"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "9de4bae2-c43b-49d3-b5c7-55c22e2748b4",
+     "prompt": "Were there any tickets? (✓)",
+     "answer": "Yes, there were",
+     "hint": null,
+     "image_url": null,
+     "example": "Were there any tickets left? Yes, there were.",
+     "gap_sentence": "Were there any tickets left? _____.",
+     "distractors": [
+      "Yes, there was",
+      "Yes, they were",
+      "Yes, there did"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    }
+   ],
+   "games": [
+    "flashcards",
+    "memory",
+    "matching",
+    "sentence-builder",
+    "gap-fill",
+    "quiz",
+    "space-blaster",
+    "word-maze"
+   ],
+   "derived_modes": [
+    "boss-battle",
+    "bubble-burst",
+    "phrase-forge",
+    "tower-stack",
+    "word-hunt",
+    "typing-rush",
+    "echo-chain"
+   ]
+  }
+ },
+ {
+  "title": "Must / Mustn't — Rules and Signs",
+  "payload": {
+   "id": "d68616b4-6565-4324-994b-329fcc3337a6",
+   "source_local_id": null,
+   "title": "Must / Mustn't — Rules and Signs",
+   "description": "Explain rules and signs at school, in public places and on the road with must and mustn't.",
+   "subject": "English",
+   "topic": "Must · Mustn't · Rules",
+   "cefr_level": "A2",
+   "grade": "8th grade",
+   "kind": "grammar",
+   "visibility": "private",
+   "target_language": "en",
+   "strict_accents": false,
+   "created_at": "2026-12-02T10:04:24.207Z",
+   "items": [
+    {
+     "id": "bfa68c52-748c-41ae-b7bf-ac9efeccc51f",
+     "prompt": "library · no talking",
+     "answer": "mustn't talk",
+     "hint": null,
+     "image_url": null,
+     "example": "You mustn't talk in the library.",
+     "gap_sentence": "You _____ in the library.",
+     "distractors": [
+      "must talk",
+      "mustn't to talk",
+      "don't must talk"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "706c6ca8-1e42-45af-9b47-a14e45bc190d",
+     "prompt": "school · wear the uniform",
+     "answer": "must wear your uniform",
+     "hint": null,
+     "image_url": null,
+     "example": "You must wear your uniform at school.",
+     "gap_sentence": "You _____ at school.",
+     "distractors": [
+      "mustn't wear your uniform",
+      "must to wear your uniform",
+      "must wearing your uniform"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "22d6bbf2-992a-4565-b690-1a95e97a9fd6",
+     "prompt": "pool · no running",
+     "answer": "mustn't run",
+     "hint": null,
+     "image_url": null,
+     "example": "You mustn't run near the swimming pool.",
+     "gap_sentence": "You _____ near the swimming pool.",
+     "distractors": [
+      "must run",
+      "mustn't to run",
+      "don't must run"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "28e4af4f-3a84-4ed8-99b8-652e157ecca0",
+     "prompt": "car · wear a seatbelt",
+     "answer": "must wear a seatbelt",
+     "hint": null,
+     "image_url": null,
+     "example": "You must wear a seatbelt in the car.",
+     "gap_sentence": "You _____ in the car.",
+     "distractors": [
+      "mustn't wear a seatbelt",
+      "must to wear a seatbelt",
+      "must wears a seatbelt"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "6a6aa81f-0c9b-47da-93de-b63d54604a30",
+     "prompt": "test · no phones",
+     "answer": "mustn't use your phone",
+     "hint": null,
+     "image_url": null,
+     "example": "You mustn't use your phone during the test.",
+     "gap_sentence": "You _____ during the test.",
+     "distractors": [
+      "must use your phone",
+      "mustn't to use your phone",
+      "don't must use your phone"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "89a8863a-c304-4d26-b96a-ea790be07f35",
+     "prompt": "red light · stop",
+     "answer": "must stop",
+     "hint": null,
+     "image_url": null,
+     "example": "Drivers must stop at a red light.",
+     "gap_sentence": "Drivers _____ at a red light.",
+     "distractors": [
+      "mustn't stop",
+      "must to stop",
+      "must stops"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "5290a762-e921-4a58-8f97-52190ce605b5",
+     "prompt": "museum · no touching",
+     "answer": "mustn't touch the paintings",
+     "hint": null,
+     "image_url": null,
+     "example": "Visitors mustn't touch the paintings.",
+     "gap_sentence": "Visitors _____.",
+     "distractors": [
+      "must touch the paintings",
+      "mustn't to touch the paintings",
+      "don't must touch the paintings"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "680f5a40-88b9-4136-99c4-09d5827674d2",
+     "prompt": "bike · wear a helmet",
+     "answer": "must wear a helmet",
+     "hint": null,
+     "image_url": null,
+     "example": "Cyclists must wear a helmet.",
+     "gap_sentence": "Cyclists _____.",
+     "distractors": [
+      "mustn't wear a helmet",
+      "must to wear a helmet",
+      "must wearing a helmet"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "bfdda626-1a12-4ba5-8db4-e5d6cb85e0c4",
+     "prompt": "forest · no fires",
+     "answer": "mustn't light a fire",
+     "hint": null,
+     "image_url": null,
+     "example": "Campers mustn't light a fire in the forest.",
+     "gap_sentence": "Campers _____ in the forest.",
+     "distractors": [
+      "must light a fire",
+      "mustn't to light a fire",
+      "don't must light a fire"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "92c82eb1-947a-44f3-8596-49059101bced",
+     "prompt": "plane · switch off phones",
+     "answer": "must switch off their phones",
+     "hint": null,
+     "image_url": null,
+     "example": "Passengers must switch off their phones before take-off.",
+     "gap_sentence": "Passengers _____ before take-off.",
+     "distractors": [
+      "mustn't switch off their phones",
+      "must to switch off their phones",
+      "must switches off their phones"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "f6234cb9-b3c9-4928-ad03-dfec3d1c145e",
+     "prompt": "hospital · be quiet",
+     "answer": "must be quiet",
+     "hint": null,
+     "image_url": null,
+     "example": "You must be quiet in the hospital.",
+     "gap_sentence": "You _____ in the hospital.",
+     "distractors": [
+      "mustn't be quiet",
+      "must to be quiet",
+      "must are quiet"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "e90fac64-4198-4502-af54-f0686c982175",
+     "prompt": "medicine · not for children",
+     "answer": "mustn't give this medicine to children",
+     "hint": null,
+     "image_url": null,
+     "example": "You mustn't give this medicine to children.",
+     "gap_sentence": "You _____.",
+     "distractors": [
+      "must give this medicine to children",
+      "mustn't to give this medicine to children",
+      "don't must give this medicine to children"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "5cc3fb9c-8af5-4eed-8573-9bf706a77daa",
+     "prompt": "classroom · raise your hand",
+     "answer": "must raise their hand",
+     "hint": null,
+     "image_url": null,
+     "example": "Students must raise their hand to speak.",
+     "gap_sentence": "Students _____ to speak.",
+     "distractors": [
+      "mustn't raise their hand",
+      "must to raise their hand",
+      "must raising their hand"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "48c7c16b-8a89-4245-b0d8-b30e5c9c0f09",
+     "prompt": "bus · no eating",
+     "answer": "mustn't eat on the bus",
+     "hint": null,
+     "image_url": null,
+     "example": "Passengers mustn't eat on the bus.",
+     "gap_sentence": "Passengers _____.",
+     "distractors": [
+      "must eat on the bus",
+      "mustn't to eat on the bus",
+      "don't must eat on the bus"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "599f1bb7-a18a-49fb-81e2-a13b76845a24",
+     "prompt": "homework · hand it in on Friday",
+     "answer": "must hand in your homework",
+     "hint": null,
+     "image_url": null,
+     "example": "You must hand in your homework on Friday.",
+     "gap_sentence": "You _____ on Friday.",
+     "distractors": [
+      "mustn't hand in your homework",
+      "must to hand in your homework",
+      "must hands in your homework"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "3a2b0715-8117-4b4e-a0b0-027903b7d017",
+     "prompt": "park · no feeding the ducks",
+     "answer": "mustn't feed the ducks",
+     "hint": null,
+     "image_url": null,
+     "example": "You mustn't feed the ducks in this park.",
+     "gap_sentence": "You _____ in this park.",
+     "distractors": [
+      "must feed the ducks",
+      "mustn't to feed the ducks",
+      "don't must feed the ducks"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    }
+   ],
+   "games": [
+    "flashcards",
+    "memory",
+    "matching",
+    "sentence-builder",
+    "gap-fill",
+    "quiz",
+    "space-blaster",
+    "word-maze"
+   ],
+   "derived_modes": [
+    "boss-battle",
+    "bubble-burst",
+    "phrase-forge",
+    "tower-stack",
+    "word-hunt",
+    "typing-rush",
+    "echo-chain"
+   ]
+  }
+ },
+ {
+  "title": "Have To / Don't Have To",
+  "payload": {
+   "id": "dc3b65d1-ef5f-4ee1-8cbb-875e73032363",
+   "source_local_id": null,
+   "title": "Have To / Don't Have To",
+   "description": "Talk about what is necessary and what is optional with have to, has to, don't have to and doesn't have to.",
+   "subject": "English",
+   "topic": "Have to · Don't have to · Obligation",
+   "cefr_level": "A2",
+   "grade": "8th grade",
+   "kind": "grammar",
+   "visibility": "private",
+   "target_language": "en",
+   "strict_accents": false,
+   "created_at": "2026-12-02T10:04:24.218Z",
+   "items": [
+    {
+     "id": "bb8b8b0b-c2c7-470a-9a35-94f8289e9ef2",
+     "prompt": "I · wake up at 6 on weekdays",
+     "answer": "have to wake up",
+     "hint": null,
+     "image_url": null,
+     "example": "I have to wake up at 6 on weekdays.",
+     "gap_sentence": "I _____ at 6 on weekdays.",
+     "distractors": [
+      "has to wake up",
+      "have wake up",
+      "have to woke up"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "e54d5b63-d56c-4dc9-94d1-12bf81487d41",
+     "prompt": "She · work on Saturdays",
+     "answer": "has to work",
+     "hint": null,
+     "image_url": null,
+     "example": "She has to work on Saturdays.",
+     "gap_sentence": "She _____ on Saturdays.",
+     "distractors": [
+      "have to work",
+      "has work",
+      "has to works"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "d5df7009-c93f-4bd1-b3bf-72e3a5044ea7",
+     "prompt": "We · wear a uniform at school",
+     "answer": "have to wear a uniform",
+     "hint": null,
+     "image_url": null,
+     "example": "We have to wear a uniform at school.",
+     "gap_sentence": "We _____ at school.",
+     "distractors": [
+      "has to wear a uniform",
+      "have wear a uniform",
+      "have to wearing a uniform"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "d17f8a1a-9d0b-4b6e-836e-6d11639a5697",
+     "prompt": "Sunday · no school (not necessary)",
+     "answer": "don't have to get up early",
+     "hint": null,
+     "image_url": null,
+     "example": "On Sundays, I don't have to get up early.",
+     "gap_sentence": "On Sundays, I _____.",
+     "distractors": [
+      "mustn't get up early",
+      "doesn't have to get up early",
+      "don't have get up early"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "e9bd77f7-d053-4ce5-91a7-103508e925ce",
+     "prompt": "He · not necessary to pay · it's free",
+     "answer": "doesn't have to pay",
+     "hint": null,
+     "image_url": null,
+     "example": "He doesn't have to pay because the concert is free.",
+     "gap_sentence": "He _____ because the concert is free.",
+     "distractors": [
+      "don't have to pay",
+      "mustn't pay",
+      "doesn't has to pay"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "81645c13-5170-430b-b86e-445d65f273fe",
+     "prompt": "You · not necessary to bring food",
+     "answer": "don't have to bring food",
+     "hint": null,
+     "image_url": null,
+     "example": "You don't have to bring food, there's a lot here.",
+     "gap_sentence": "You _____, there's a lot here.",
+     "distractors": [
+      "mustn't bring food",
+      "doesn't have to bring food",
+      "haven't to bring food"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "30ad998f-c259-44d2-bcb8-0b48431c2979",
+     "prompt": "My dad · drive to work every day",
+     "answer": "has to drive to work",
+     "hint": null,
+     "image_url": null,
+     "example": "My dad has to drive to work every day.",
+     "gap_sentence": "My dad _____ every day.",
+     "distractors": [
+      "have to drive to work",
+      "has drive to work",
+      "has to drives to work"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "e4df0c07-070b-4050-b9c3-50c7e6e219f2",
+     "prompt": "Students · study for the exam",
+     "answer": "have to study",
+     "hint": null,
+     "image_url": null,
+     "example": "Students have to study for the final exam.",
+     "gap_sentence": "Students _____ for the final exam.",
+     "distractors": [
+      "has to study",
+      "have study",
+      "have to studying"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "a8393ef5-2db8-48af-9e29-37fa384a4288",
+     "prompt": "She · not necessary to cook tonight",
+     "answer": "doesn't have to cook",
+     "hint": null,
+     "image_url": null,
+     "example": "She doesn't have to cook tonight, we're ordering pizza.",
+     "gap_sentence": "She _____ tonight, we're ordering pizza.",
+     "distractors": [
+      "don't have to cook",
+      "mustn't cook",
+      "doesn't has to cook"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "3f268322-866a-4e6b-8314-87bf820a32ef",
+     "prompt": "you · work tomorrow? (?)",
+     "answer": "Do you have to work",
+     "hint": null,
+     "image_url": null,
+     "example": "Do you have to work tomorrow?",
+     "gap_sentence": "_____ tomorrow?",
+     "distractors": [
+      "Have you to work",
+      "Does you have to work",
+      "You have to work"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "b43178e2-9968-4b6f-90ab-faadd660839f",
+     "prompt": "she · wear glasses? (?)",
+     "answer": "Does she have to wear glasses",
+     "hint": null,
+     "image_url": null,
+     "example": "Does she have to wear glasses to read?",
+     "gap_sentence": "_____ to read?",
+     "distractors": [
+      "Do she have to wear glasses",
+      "Has she to wear glasses",
+      "She has to wear glasses"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "0ff201f2-a39e-46c6-95d6-b92f06df7887",
+     "prompt": "Do you have to cook? (✗)",
+     "answer": "No, I don't",
+     "hint": null,
+     "image_url": null,
+     "example": "Do you have to cook today? No, I don't.",
+     "gap_sentence": "Do you have to cook today? _____.",
+     "distractors": [
+      "No, I haven't",
+      "No, I mustn't",
+      "No, I doesn't"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "c6b3b439-cbe1-4266-9d68-a149841abc66",
+     "prompt": "Does he have to study? (✓)",
+     "answer": "Yes, he does",
+     "hint": null,
+     "image_url": null,
+     "example": "Does he have to study tonight? Yes, he does.",
+     "gap_sentence": "Does he have to study tonight? _____.",
+     "distractors": [
+      "Yes, he has",
+      "Yes, he do",
+      "Yes, he must"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "0eac121e-d691-49bd-a53b-be9aabf40473",
+     "prompt": "Yesterday · I · walk home (past)",
+     "answer": "had to walk home",
+     "hint": null,
+     "image_url": null,
+     "example": "Yesterday I had to walk home because there was no bus.",
+     "gap_sentence": "Yesterday I _____ because there was no bus.",
+     "distractors": [
+      "have to walk home",
+      "has to walk home",
+      "had to walked home"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "406d9acd-eee0-4338-b40c-049a63ba7ac5",
+     "prompt": "We · not necessary to wait (past)",
+     "answer": "didn't have to wait",
+     "hint": null,
+     "image_url": null,
+     "example": "We didn't have to wait, the doctor saw us at once.",
+     "gap_sentence": "We _____, the doctor saw us at once.",
+     "distractors": [
+      "don't have to wait",
+      "didn't had to wait",
+      "hadn't to wait"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "b17e7c68-9187-4d9b-855e-50f719935d67",
+     "prompt": "Tickets · buy them online",
+     "answer": "have to buy the tickets",
+     "hint": null,
+     "image_url": null,
+     "example": "You have to buy the tickets online.",
+     "gap_sentence": "You _____ online.",
+     "distractors": [
+      "has to buy the tickets",
+      "have buy the tickets",
+      "have to bought the tickets"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    }
+   ],
+   "games": [
+    "flashcards",
+    "memory",
+    "matching",
+    "sentence-builder",
+    "gap-fill",
+    "quiz",
+    "space-blaster",
+    "word-maze"
+   ],
+   "derived_modes": [
+    "boss-battle",
+    "bubble-burst",
+    "phrase-forge",
+    "tower-stack",
+    "word-hunt",
+    "typing-rush",
+    "echo-chain"
+   ]
+  }
+ },
+ {
+  "title": "Could / Couldn't — Past Abilities",
+  "payload": {
+   "id": "ed606ba4-5fde-4ca2-9a9a-31c95320924f",
+   "source_local_id": null,
+   "title": "Could / Couldn't — Past Abilities",
+   "description": "Compare what you could and couldn't do in the past, as a child or yesterday.",
+   "subject": "English",
+   "topic": "Could · Couldn't · Past ability",
+   "cefr_level": "A2",
+   "grade": "7th grade",
+   "kind": "grammar",
+   "visibility": "private",
+   "target_language": "en",
+   "strict_accents": false,
+   "created_at": "2026-12-02T10:04:24.230Z",
+   "items": [
+    {
+     "id": "1b745e8d-19c7-4d90-a8b7-759699989721",
+     "prompt": "At 5 · I · ride a bike",
+     "answer": "could ride a bike",
+     "hint": null,
+     "image_url": null,
+     "example": "When I was five, I could ride a bike.",
+     "gap_sentence": "When I was five, I _____.",
+     "distractors": [
+      "can ride a bike",
+      "could rode a bike",
+      "could to ride a bike"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "5eaf57f4-5e1c-4237-adc0-a5031e0ddc64",
+     "prompt": "My grandma · speak three languages · when she was young",
+     "answer": "could speak three languages",
+     "hint": null,
+     "image_url": null,
+     "example": "My grandma could speak three languages when she was young.",
+     "gap_sentence": "My grandma _____ when she was young.",
+     "distractors": [
+      "can speak three languages",
+      "could spoke three languages",
+      "could to speak three languages"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "7444ac79-b554-4c60-b38c-39abcbbf87c4",
+     "prompt": "Yesterday · I · not sleep (✗)",
+     "answer": "couldn't sleep",
+     "hint": null,
+     "image_url": null,
+     "example": "I couldn't sleep last night because of the noise.",
+     "gap_sentence": "I _____ last night because of the noise.",
+     "distractors": [
+      "can't sleep",
+      "couldn't slept",
+      "didn't could sleep"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "24312120-369f-4825-a0a8-c70a20e5dfef",
+     "prompt": "The baby · walk · at ten months",
+     "answer": "could walk",
+     "hint": null,
+     "image_url": null,
+     "example": "The baby could walk at ten months.",
+     "gap_sentence": "The baby _____ at ten months.",
+     "distractors": [
+      "can walk",
+      "could walked",
+      "could to walk"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "3664ce19-a514-4473-bb16-df1a994a19ed",
+     "prompt": "We · not find the keys (✗)",
+     "answer": "couldn't find the keys",
+     "hint": null,
+     "image_url": null,
+     "example": "We couldn't find the keys this morning.",
+     "gap_sentence": "We _____ this morning.",
+     "distractors": [
+      "can't find the keys",
+      "couldn't found the keys",
+      "didn't could find the keys"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "c88b2437-f752-4cc3-b443-2657c6c60e9d",
+     "prompt": "At school · he · run very fast",
+     "answer": "could run very fast",
+     "hint": null,
+     "image_url": null,
+     "example": "At school, he could run very fast.",
+     "gap_sentence": "At school, he _____.",
+     "distractors": [
+      "can run very fast",
+      "could ran very fast",
+      "could to run very fast"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "ca34754a-2b07-4a92-8efd-8a0e9e932758",
+     "prompt": "She · not swim · as a child (✗)",
+     "answer": "couldn't swim",
+     "hint": null,
+     "image_url": null,
+     "example": "She couldn't swim when she was a child.",
+     "gap_sentence": "She _____ when she was a child.",
+     "distractors": [
+      "can't swim",
+      "couldn't swam",
+      "didn't could swim"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "253d85b7-089c-4d40-b593-c27cbf9a673b",
+     "prompt": "They · not see the screen (✗)",
+     "answer": "couldn't see the screen",
+     "hint": null,
+     "image_url": null,
+     "example": "They couldn't see the screen from the back row.",
+     "gap_sentence": "They _____ from the back row.",
+     "distractors": [
+      "can't see the screen",
+      "couldn't saw the screen",
+      "didn't could see the screen"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "28728348-fa5a-4cdf-86cb-b41dfda36873",
+     "prompt": "Last year · I · not play the guitar (✗)",
+     "answer": "couldn't play the guitar",
+     "hint": null,
+     "image_url": null,
+     "example": "Last year I couldn't play the guitar, but now I can.",
+     "gap_sentence": "Last year I _____, but now I can.",
+     "distractors": [
+      "can't play the guitar",
+      "couldn't played the guitar",
+      "didn't could play the guitar"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "c7f44a9f-91e5-465a-b99e-5a075d7f58bd",
+     "prompt": "My cat · open the door",
+     "answer": "could open the door",
+     "hint": null,
+     "image_url": null,
+     "example": "My old cat could open the door by herself.",
+     "gap_sentence": "My old cat _____ by herself.",
+     "distractors": [
+      "can open the door",
+      "could opened the door",
+      "could to open the door"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "29ae8bfd-cdd6-4db1-bad6-8b5d36b0ed45",
+     "prompt": "you · read at four? (?)",
+     "answer": "Could you read",
+     "hint": null,
+     "image_url": null,
+     "example": "Could you read when you were four?",
+     "gap_sentence": "_____ when you were four?",
+     "distractors": [
+      "Can you read",
+      "Did you could read",
+      "You could read"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "84f1f540-b4df-4d99-92cc-e2226fed04e9",
+     "prompt": "he · understand the teacher? (?)",
+     "answer": "Could he understand",
+     "hint": null,
+     "image_url": null,
+     "example": "Could he understand the teacher?",
+     "gap_sentence": "_____ the teacher?",
+     "distractors": [
+      "Can he understand",
+      "Did he could understand",
+      "He could understand"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "1302acfc-7cab-4468-90fe-09ae5ed17560",
+     "prompt": "Could you hear me? (✓)",
+     "answer": "Yes, I could",
+     "hint": null,
+     "image_url": null,
+     "example": "Could you hear me? Yes, I could.",
+     "gap_sentence": "Could you hear me? _____.",
+     "distractors": [
+      "Yes, I can",
+      "Yes, I did",
+      "Yes, I could hear"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "ebf5611a-c198-4767-8141-d13efd67b559",
+     "prompt": "Could she come? (✗)",
+     "answer": "No, she couldn't",
+     "hint": null,
+     "image_url": null,
+     "example": "Could she come to the party? No, she couldn't.",
+     "gap_sentence": "Could she come to the party? _____.",
+     "distractors": [
+      "No, she can't",
+      "No, she didn't",
+      "No, she couldn't come"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "2decfe75-df47-47fb-bf4a-991c9d702e0f",
+     "prompt": "The storm · we · not go out (✗)",
+     "answer": "couldn't go out",
+     "hint": null,
+     "image_url": null,
+     "example": "Because of the storm, we couldn't go out.",
+     "gap_sentence": "Because of the storm, we _____.",
+     "distractors": [
+      "can't go out",
+      "couldn't went out",
+      "didn't could go out"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "0edbf97d-bc50-46a8-b7f0-c3b5bbdc5414",
+     "prompt": "Mozart · write music · at five",
+     "answer": "could write music",
+     "hint": null,
+     "image_url": null,
+     "example": "Mozart could write music at the age of five.",
+     "gap_sentence": "Mozart _____ at the age of five.",
+     "distractors": [
+      "can write music",
+      "could wrote music",
+      "could to write music"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    }
+   ],
+   "games": [
+    "flashcards",
+    "memory",
+    "matching",
+    "sentence-builder",
+    "gap-fill",
+    "quiz",
+    "space-blaster",
+    "word-maze"
+   ],
+   "derived_modes": [
+    "boss-battle",
+    "bubble-burst",
+    "phrase-forge",
+    "tower-stack",
+    "word-hunt",
+    "typing-rush",
+    "echo-chain"
+   ]
+  }
+ },
+ {
+  "title": "Will / Won't — Predictions & Promises",
+  "payload": {
+   "id": "2b0c9acb-6e06-4f6d-aecb-dcb1ba77df02",
+   "source_local_id": null,
+   "title": "Will / Won't — Predictions & Promises",
+   "description": "Make predictions, promises and quick decisions about the future with will and won't.",
+   "subject": "English",
+   "topic": "Will · Won't · Future predictions and promises",
+   "cefr_level": "A2",
+   "grade": "8th grade",
+   "kind": "grammar",
+   "visibility": "private",
+   "target_language": "en",
+   "strict_accents": false,
+   "created_at": "2026-12-02T10:04:24.246Z",
+   "items": [
+    {
+     "id": "978c0bdf-7f97-4ba6-8c89-0354de648226",
+     "prompt": "Prediction · rain tomorrow",
+     "answer": "will rain",
+     "hint": null,
+     "image_url": null,
+     "example": "I think it will rain tomorrow.",
+     "gap_sentence": "I think it _____ tomorrow.",
+     "distractors": [
+      "rains",
+      "will rains",
+      "is rain"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "db7384c8-9299-4813-969d-100c38c3ec11",
+     "prompt": "Promise · I · call you later",
+     "answer": "will call you",
+     "hint": null,
+     "image_url": null,
+     "example": "Don't worry, I will call you later.",
+     "gap_sentence": "Don't worry, I _____ later.",
+     "distractors": [
+      "call you",
+      "will calling you",
+      "will to call you"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "4859a486-7758-42cd-b300-55d532143508",
+     "prompt": "Prediction · robots · do housework",
+     "answer": "will do the housework",
+     "hint": null,
+     "image_url": null,
+     "example": "In the future, robots will do the housework.",
+     "gap_sentence": "In the future, robots _____.",
+     "distractors": [
+      "do the housework",
+      "will doing the housework",
+      "will does the housework"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "11781afa-9fcb-4d54-8062-61a758e3a969",
+     "prompt": "Prediction · the test · not be difficult (✗)",
+     "answer": "won't be difficult",
+     "hint": null,
+     "image_url": null,
+     "example": "Relax, the test won't be difficult.",
+     "gap_sentence": "Relax, the test _____.",
+     "distractors": [
+      "will be not difficult",
+      "won't is difficult",
+      "doesn't will be difficult"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "12d5efea-b3ea-48cd-9bad-5f71c20875d8",
+     "prompt": "Decision · I · have the pizza",
+     "answer": "I'll have the pizza",
+     "hint": null,
+     "image_url": null,
+     "example": "I'm hungry. I'll have the pizza, please.",
+     "gap_sentence": "I'm hungry. _____, please.",
+     "distractors": [
+      "I have the pizza",
+      "I'll having the pizza",
+      "I'll to have the pizza"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "0628b88d-d774-4f87-9daa-8ca55910a577",
+     "prompt": "Promise · I · not tell anyone (✗)",
+     "answer": "won't tell anyone",
+     "hint": null,
+     "image_url": null,
+     "example": "I promise I won't tell anyone.",
+     "gap_sentence": "I promise I _____.",
+     "distractors": [
+      "will not to tell anyone",
+      "don't tell anyone",
+      "won't telling anyone"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "dac1ba0f-b86b-4cd3-8494-eeb40e111a8c",
+     "prompt": "Offer · I · help you with the bags",
+     "answer": "I'll help you",
+     "hint": null,
+     "image_url": null,
+     "example": "Those bags look heavy. I'll help you.",
+     "gap_sentence": "Those bags look heavy. _____.",
+     "distractors": [
+      "I help you",
+      "I'll helping you",
+      "I'll to help you"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "92f28296-78fa-4c54-8b9f-86d32fc54a9e",
+     "prompt": "Prediction · Brazil · win the game",
+     "answer": "will win the game",
+     "hint": null,
+     "image_url": null,
+     "example": "I'm sure Brazil will win the game.",
+     "gap_sentence": "I'm sure Brazil _____.",
+     "distractors": [
+      "wins the game",
+      "will wins the game",
+      "will won the game"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "22934010-c510-4f76-b5d4-f54d8685be0d",
+     "prompt": "Prediction · she · not come (✗)",
+     "answer": "won't come",
+     "hint": null,
+     "image_url": null,
+     "example": "She's sick, so she won't come to class.",
+     "gap_sentence": "She's sick, so she _____ to class.",
+     "distractors": [
+      "will not comes",
+      "doesn't will come",
+      "won't coming"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "bea6871f-b3c8-4804-a8ec-9aa65e42feec",
+     "prompt": "Prediction · people · live on Mars",
+     "answer": "will live on Mars",
+     "hint": null,
+     "image_url": null,
+     "example": "One day, people will live on Mars.",
+     "gap_sentence": "One day, people _____.",
+     "distractors": [
+      "live on Mars",
+      "will living on Mars",
+      "will lives on Mars"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "249d318b-d688-4682-a244-2add95416d3b",
+     "prompt": "you · help me? (?)",
+     "answer": "Will you help me",
+     "hint": null,
+     "image_url": null,
+     "example": "Will you help me with my homework?",
+     "gap_sentence": "_____ with my homework?",
+     "distractors": [
+      "Do you will help me",
+      "You will help me",
+      "Will you helping me"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "31b9b8b6-3803-45af-a992-63ceaa123cce",
+     "prompt": "it · be cold? (?)",
+     "answer": "Will it be cold",
+     "hint": null,
+     "image_url": null,
+     "example": "Will it be cold in Gramado?",
+     "gap_sentence": "_____ in Gramado?",
+     "distractors": [
+      "Is it will be cold",
+      "It will be cold",
+      "Will it is cold"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "7bd88551-5166-408e-9dab-9663f5b06213",
+     "prompt": "Will they arrive on time? (✗)",
+     "answer": "No, they won't",
+     "hint": null,
+     "image_url": null,
+     "example": "Will they arrive on time? No, they won't.",
+     "gap_sentence": "Will they arrive on time? _____.",
+     "distractors": [
+      "No, they don't",
+      "No, they willn't",
+      "No, they aren't"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "64f4a3cf-9f9d-46d5-8d03-9cb34b693068",
+     "prompt": "Will you be there? (✓)",
+     "answer": "Yes, I will",
+     "hint": null,
+     "image_url": null,
+     "example": "Will you be at the party? Yes, I will.",
+     "gap_sentence": "Will you be at the party? _____.",
+     "distractors": [
+      "Yes, I'll",
+      "Yes, I am",
+      "Yes, I do"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "a0babd04-734c-42c4-8520-58c9c9a1e96f",
+     "prompt": "Prediction · prices · go up",
+     "answer": "will go up",
+     "hint": null,
+     "image_url": null,
+     "example": "Prices will go up next year.",
+     "gap_sentence": "Prices _____ next year.",
+     "distractors": [
+      "go up",
+      "will goes up",
+      "will going up"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "742d047a-cddb-4ef2-9088-932702b3cb7c",
+     "prompt": "Promise · we · not be late (✗)",
+     "answer": "won't be late",
+     "hint": null,
+     "image_url": null,
+     "example": "We won't be late, we promise!",
+     "gap_sentence": "We _____, we promise!",
+     "distractors": [
+      "will be not late",
+      "don't be late",
+      "won't are late"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    }
+   ],
+   "games": [
+    "flashcards",
+    "memory",
+    "matching",
+    "sentence-builder",
+    "gap-fill",
+    "quiz",
+    "space-blaster",
+    "word-maze"
+   ],
+   "derived_modes": [
+    "boss-battle",
+    "bubble-burst",
+    "phrase-forge",
+    "tower-stack",
+    "word-hunt",
+    "typing-rush",
+    "echo-chain"
+   ]
+  }
+ },
+ {
+  "title": "Irregular Verbs — Past Simple (Set 2)",
+  "payload": {
+   "id": "54da8dae-5a49-42bc-acd6-45ea7d394ece",
+   "source_local_id": null,
+   "title": "Irregular Verbs — Past Simple (Set 2)",
+   "description": "Sixteen more everyday irregular verbs in the past simple: say, tell, know, think, bring and more.",
+   "subject": "English",
+   "topic": "Past simple · Irregular verbs · Set 2",
+   "cefr_level": "A2",
+   "grade": "7th grade",
+   "kind": "vocabulary",
+   "visibility": "private",
+   "target_language": "en",
+   "strict_accents": false,
+   "created_at": "2026-12-02T10:04:24.259Z",
+   "items": [
+    {
+     "id": "65c574d7-b313-442e-89aa-02cd3a2990f5",
+     "prompt": "say",
+     "answer": "said",
+     "hint": null,
+     "image_url": null,
+     "example": "She said hello to everyone.",
+     "gap_sentence": "She _____ hello to everyone.",
+     "distractors": [
+      "sayed",
+      "says",
+      "sad"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "7c2d7aa6-634e-478b-ba4d-0b3951e368d5",
+     "prompt": "tell",
+     "answer": "told",
+     "hint": null,
+     "image_url": null,
+     "example": "My dad told me a funny story.",
+     "gap_sentence": "My dad _____ me a funny story.",
+     "distractors": [
+      "telled",
+      "tolled",
+      "tells"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "703120bb-f623-4ad0-a494-986444232a71",
+     "prompt": "know",
+     "answer": "knew",
+     "hint": null,
+     "image_url": null,
+     "example": "I knew the answer to the last question.",
+     "gap_sentence": "I _____ the answer to the last question.",
+     "distractors": [
+      "knowed",
+      "known",
+      "new"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "996c42be-9beb-479d-9396-99db9fb7294b",
+     "prompt": "think",
+     "answer": "thought",
+     "hint": null,
+     "image_url": null,
+     "example": "We thought the movie was great.",
+     "gap_sentence": "We _____ the movie was great.",
+     "distractors": [
+      "thinked",
+      "taught",
+      "thank"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "8cd76c88-9261-4bba-8813-62933866e2e9",
+     "prompt": "bring",
+     "answer": "brought",
+     "hint": null,
+     "image_url": null,
+     "example": "Ana brought a cake to the party.",
+     "gap_sentence": "Ana _____ a cake to the party.",
+     "distractors": [
+      "bringed",
+      "brang",
+      "bought"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "0e763a30-4238-4848-a298-9d82e7d8968a",
+     "prompt": "sleep",
+     "answer": "slept",
+     "hint": null,
+     "image_url": null,
+     "example": "I slept for ten hours last night.",
+     "gap_sentence": "I _____ for ten hours last night.",
+     "distractors": [
+      "sleeped",
+      "sleept",
+      "slipped"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "1d545697-c3e2-44cc-9afc-a246240ed2ca",
+     "prompt": "feel",
+     "answer": "felt",
+     "hint": null,
+     "image_url": null,
+     "example": "He felt sick after lunch.",
+     "gap_sentence": "He _____ sick after lunch.",
+     "distractors": [
+      "feeled",
+      "fell",
+      "felled"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "54381b80-120e-452d-a4dc-4af8b57efaec",
+     "prompt": "meet",
+     "answer": "met",
+     "hint": null,
+     "image_url": null,
+     "example": "I met my best friend at school.",
+     "gap_sentence": "I _____ my best friend at school.",
+     "distractors": [
+      "meeted",
+      "meat",
+      "mett"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "ab274d54-a039-4095-b026-88e70c1c25ed",
+     "prompt": "lend",
+     "answer": "lent",
+     "hint": null,
+     "image_url": null,
+     "example": "My sister lent me her bike.",
+     "gap_sentence": "My sister _____ me her bike.",
+     "distractors": [
+      "lended",
+      "lends",
+      "loaned"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "6c6ee3ee-4d9b-4ccc-9323-e0bad24191f3",
+     "prompt": "run",
+     "answer": "ran",
+     "hint": null,
+     "image_url": null,
+     "example": "The children ran to the playground.",
+     "gap_sentence": "The children _____ to the playground.",
+     "distractors": [
+      "runned",
+      "run",
+      "runs"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "c507f590-99bb-4938-b88b-089274ed3e52",
+     "prompt": "sit",
+     "answer": "sat",
+     "hint": null,
+     "image_url": null,
+     "example": "We sat in the front row.",
+     "gap_sentence": "We _____ in the front row.",
+     "distractors": [
+      "sitted",
+      "set",
+      "sited"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "88bd9149-fe43-4e7e-81cb-157b83805ad2",
+     "prompt": "stand",
+     "answer": "stood",
+     "hint": null,
+     "image_url": null,
+     "example": "Everyone stood up when the teacher arrived.",
+     "gap_sentence": "Everyone _____ up when the teacher arrived.",
+     "distractors": [
+      "standed",
+      "stand",
+      "stud"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "54119a85-d14a-4e64-ab37-4a2de3088b5e",
+     "prompt": "speak",
+     "answer": "spoke",
+     "hint": null,
+     "image_url": null,
+     "example": "He spoke English with the tourists.",
+     "gap_sentence": "He _____ English with the tourists.",
+     "distractors": [
+      "speaked",
+      "spoken",
+      "spoked"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "3864e328-3fe6-4a60-9efa-f68ce1bca6a5",
+     "prompt": "swim",
+     "answer": "swam",
+     "hint": null,
+     "image_url": null,
+     "example": "We swam in the lake last summer.",
+     "gap_sentence": "We _____ in the lake last summer.",
+     "distractors": [
+      "swimmed",
+      "swum",
+      "swimed"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "0f8cc228-ab5e-464a-919a-dca402ce40cd",
+     "prompt": "sing",
+     "answer": "sang",
+     "hint": null,
+     "image_url": null,
+     "example": "She sang a song at the school festival.",
+     "gap_sentence": "She _____ a song at the school festival.",
+     "distractors": [
+      "singed",
+      "sung",
+      "sanged"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "e4b068c9-4bff-4ed7-a537-580298a7d446",
+     "prompt": "win",
+     "answer": "won",
+     "hint": null,
+     "image_url": null,
+     "example": "Our team won the final game.",
+     "gap_sentence": "Our team _____ the final game.",
+     "distractors": [
+      "winned",
+      "wan",
+      "wined"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    }
+   ],
+   "games": [
+    "flashcards",
+    "memory",
+    "matching",
+    "sentence-builder",
+    "gap-fill",
+    "quiz",
+    "space-blaster",
+    "word-maze"
+   ],
+   "derived_modes": [
+    "boss-battle",
+    "bubble-burst",
+    "phrase-forge",
+    "tower-stack",
+    "word-hunt",
+    "typing-rush",
+    "echo-chain"
+   ]
+  }
+ },
+ {
+  "title": "Irregular Verbs — Past Simple (Set 3)",
+  "payload": {
+   "id": "9c97a738-e57f-4236-bf26-ea01678f5085",
+   "source_local_id": null,
+   "title": "Irregular Verbs — Past Simple (Set 3)",
+   "description": "Practise break, catch, choose, drive, fly, forget and other irregular verbs in real past-simple sentences.",
+   "subject": "English",
+   "topic": "Past simple · Irregular verbs · Set 3",
+   "cefr_level": "A2–B1",
+   "grade": "8th grade",
+   "kind": "vocabulary",
+   "visibility": "private",
+   "target_language": "en",
+   "strict_accents": false,
+   "created_at": "2026-12-02T10:04:24.267Z",
+   "items": [
+    {
+     "id": "34ec3a01-55ae-43e2-a7d5-cd24ff1f6ad6",
+     "prompt": "break",
+     "answer": "broke",
+     "hint": null,
+     "image_url": null,
+     "example": "I broke my phone screen last week.",
+     "gap_sentence": "I _____ my phone screen last week.",
+     "distractors": [
+      "breaked",
+      "broken",
+      "brake"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "dbb32cc9-da4d-4212-a736-fbe3aa4cda7f",
+     "prompt": "catch",
+     "answer": "caught",
+     "hint": null,
+     "image_url": null,
+     "example": "The goalkeeper caught the ball.",
+     "gap_sentence": "The goalkeeper _____ the ball.",
+     "distractors": [
+      "catched",
+      "cought",
+      "caughted"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "e04443d9-615e-4bfe-b665-32fe75b0adfd",
+     "prompt": "choose",
+     "answer": "chose",
+     "hint": null,
+     "image_url": null,
+     "example": "She chose the blue dress.",
+     "gap_sentence": "She _____ the blue dress.",
+     "distractors": [
+      "choosed",
+      "chosen",
+      "choiced"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "ea462ac6-a660-48ce-a657-1f53009b2e79",
+     "prompt": "drive",
+     "answer": "drove",
+     "hint": null,
+     "image_url": null,
+     "example": "My mom drove us to the airport.",
+     "gap_sentence": "My mom _____ us to the airport.",
+     "distractors": [
+      "drived",
+      "driven",
+      "droved"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "7a086ff0-1f1b-4f29-ae27-8b7a064f1169",
+     "prompt": "fall",
+     "answer": "fell",
+     "hint": null,
+     "image_url": null,
+     "example": "He fell off his bike yesterday.",
+     "gap_sentence": "He _____ off his bike yesterday.",
+     "distractors": [
+      "falled",
+      "fallen",
+      "felt"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "af064728-a564-4051-b392-5e6cb8ef10c8",
+     "prompt": "fly",
+     "answer": "flew",
+     "hint": null,
+     "image_url": null,
+     "example": "We flew to Salvador for the holidays.",
+     "gap_sentence": "We _____ to Salvador for the holidays.",
+     "distractors": [
+      "flied",
+      "flown",
+      "flyed"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "b1dd0d3e-e027-4c1e-954f-55d507cfc60a",
+     "prompt": "forget",
+     "answer": "forgot",
+     "hint": null,
+     "image_url": null,
+     "example": "I forgot my homework at home.",
+     "gap_sentence": "I _____ my homework at home.",
+     "distractors": [
+      "forgetted",
+      "forgotten",
+      "forgeted"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "7cc9461b-0d22-445e-85d2-d75f5dfbc0bc",
+     "prompt": "hear",
+     "answer": "heard",
+     "hint": null,
+     "image_url": null,
+     "example": "I heard a strange noise outside.",
+     "gap_sentence": "I _____ a strange noise outside.",
+     "distractors": [
+      "heared",
+      "hearded",
+      "herd"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "755428cf-dc8e-48ef-9bcb-7d7fec21aeb9",
+     "prompt": "hide",
+     "answer": "hid",
+     "hint": null,
+     "image_url": null,
+     "example": "The cat hid under the bed.",
+     "gap_sentence": "The cat _____ under the bed.",
+     "distractors": [
+      "hided",
+      "hidden",
+      "hiden"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "085d7350-a96e-498b-881d-1bcd592dd1c4",
+     "prompt": "keep",
+     "answer": "kept",
+     "hint": null,
+     "image_url": null,
+     "example": "She kept all her old letters.",
+     "gap_sentence": "She _____ all her old letters.",
+     "distractors": [
+      "keeped",
+      "kepted",
+      "kep"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "485d3c27-7e10-4531-af0e-2c657bc92957",
+     "prompt": "lose",
+     "answer": "lost",
+     "hint": null,
+     "image_url": null,
+     "example": "We lost the game by one point.",
+     "gap_sentence": "We _____ the game by one point.",
+     "distractors": [
+      "losed",
+      "loosed",
+      "lossed"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "16ccf2e9-135c-45da-9ec1-a6daa424f60c",
+     "prompt": "pay",
+     "answer": "paid",
+     "hint": null,
+     "image_url": null,
+     "example": "He paid for the tickets online.",
+     "gap_sentence": "He _____ for the tickets online.",
+     "distractors": [
+      "payed",
+      "pain",
+      "paided"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "7de264ae-3fc3-486e-b7b4-73102d070b5d",
+     "prompt": "ride",
+     "answer": "rode",
+     "hint": null,
+     "image_url": null,
+     "example": "They rode their bikes to the beach.",
+     "gap_sentence": "They _____ their bikes to the beach.",
+     "distractors": [
+      "rided",
+      "ridden",
+      "road"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "e3ea3d33-aa67-4ae0-a772-c877f995c7b5",
+     "prompt": "sell",
+     "answer": "sold",
+     "hint": null,
+     "image_url": null,
+     "example": "My uncle sold his old car.",
+     "gap_sentence": "My uncle _____ his old car.",
+     "distractors": [
+      "selled",
+      "seld",
+      "sould"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "df19e7ff-78ad-4d14-8bc1-9634d6afef12",
+     "prompt": "send",
+     "answer": "sent",
+     "hint": null,
+     "image_url": null,
+     "example": "I sent you a message this morning.",
+     "gap_sentence": "I _____ you a message this morning.",
+     "distractors": [
+      "sended",
+      "sant",
+      "sendt"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "7337fc93-af5a-4165-a33a-2f1111cfe91e",
+     "prompt": "teach",
+     "answer": "taught",
+     "hint": null,
+     "image_url": null,
+     "example": "Mrs. Costa taught us how to draw.",
+     "gap_sentence": "Mrs. Costa _____ us how to draw.",
+     "distractors": [
+      "teached",
+      "thought",
+      "tought"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    }
+   ],
+   "games": [
+    "flashcards",
+    "memory",
+    "matching",
+    "sentence-builder",
+    "gap-fill",
+    "quiz",
+    "space-blaster",
+    "word-maze"
+   ],
+   "derived_modes": [
+    "boss-battle",
+    "bubble-burst",
+    "phrase-forge",
+    "tower-stack",
+    "word-hunt",
+    "typing-rush",
+    "echo-chain"
+   ]
+  }
+ },
+ {
+  "title": "Irregular Verbs — Past Participles",
+  "payload": {
+   "id": "7ce1d488-d3cd-4fc1-952a-af87f6d79ff4",
+   "source_local_id": null,
+   "title": "Irregular Verbs — Past Participles",
+   "description": "Learn the third form of common irregular verbs and use it in the present perfect.",
+   "subject": "English",
+   "topic": "Irregular verbs · Past participle · Present perfect",
+   "cefr_level": "B1",
+   "grade": "9th grade",
+   "kind": "vocabulary",
+   "visibility": "private",
+   "target_language": "en",
+   "strict_accents": false,
+   "created_at": "2026-12-02T10:04:24.276Z",
+   "items": [
+    {
+     "id": "ea4c9d48-b7e8-4b37-afc0-8474f7e2b816",
+     "prompt": "go · went",
+     "answer": "gone",
+     "hint": null,
+     "image_url": null,
+     "example": "She has gone to the bank, she'll be back soon.",
+     "gap_sentence": "She has _____ to the bank, she'll be back soon.",
+     "distractors": [
+      "went",
+      "goed",
+      "going"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "76cdf55f-d2a1-4a8e-b31b-8dd1a8a67333",
+     "prompt": "be · was/were",
+     "answer": "been",
+     "hint": null,
+     "image_url": null,
+     "example": "Have you ever been to Bahia?",
+     "gap_sentence": "Have you ever _____ to Bahia?",
+     "distractors": [
+      "was",
+      "be",
+      "being"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "45ee1878-27df-4953-8859-3741e424bfb1",
+     "prompt": "do · did",
+     "answer": "done",
+     "hint": null,
+     "image_url": null,
+     "example": "I have already done my homework.",
+     "gap_sentence": "I have already _____ my homework.",
+     "distractors": [
+      "did",
+      "doed",
+      "doing"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "5e751e58-4bf6-4d0a-a184-ad0bab5176c5",
+     "prompt": "eat · ate",
+     "answer": "eaten",
+     "hint": null,
+     "image_url": null,
+     "example": "We have never eaten Japanese food.",
+     "gap_sentence": "We have never _____ Japanese food.",
+     "distractors": [
+      "ate",
+      "eated",
+      "eat"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "2c93a0ce-d164-497d-98db-d84a47647848",
+     "prompt": "see · saw",
+     "answer": "seen",
+     "hint": null,
+     "image_url": null,
+     "example": "Have you seen my glasses?",
+     "gap_sentence": "Have you _____ my glasses?",
+     "distractors": [
+      "saw",
+      "seed",
+      "seeing"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "1d4155f7-6264-4f8e-ab78-5eb381d9dc95",
+     "prompt": "take · took",
+     "answer": "taken",
+     "hint": null,
+     "image_url": null,
+     "example": "He has taken the dog for a walk.",
+     "gap_sentence": "He has _____ the dog for a walk.",
+     "distractors": [
+      "took",
+      "taked",
+      "tooken"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "bed2e8d8-f80c-452a-82f6-96fe6244ce66",
+     "prompt": "write · wrote",
+     "answer": "written",
+     "hint": null,
+     "image_url": null,
+     "example": "She has written three short stories.",
+     "gap_sentence": "She has _____ three short stories.",
+     "distractors": [
+      "wrote",
+      "writed",
+      "writen"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "448f4c9d-02d2-400c-8c09-7ada493473d0",
+     "prompt": "drink · drank",
+     "answer": "drunk",
+     "hint": null,
+     "image_url": null,
+     "example": "Have you drunk enough water today?",
+     "gap_sentence": "Have you _____ enough water today?",
+     "distractors": [
+      "drank",
+      "drinked",
+      "drinken"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "f3b9f9ce-5183-43ca-b186-07a139fc7040",
+     "prompt": "give · gave",
+     "answer": "given",
+     "hint": null,
+     "image_url": null,
+     "example": "The teacher has given us a lot of homework.",
+     "gap_sentence": "The teacher has _____ us a lot of homework.",
+     "distractors": [
+      "gave",
+      "gived",
+      "giving"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "053593f7-47e3-4709-96ac-497a8d491ab7",
+     "prompt": "speak · spoke",
+     "answer": "spoken",
+     "hint": null,
+     "image_url": null,
+     "example": "I have spoken to the principal about it.",
+     "gap_sentence": "I have _____ to the principal about it.",
+     "distractors": [
+      "spoke",
+      "speaked",
+      "spoked"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "08aaa40b-f750-4c0d-8d9e-a830b92d7d15",
+     "prompt": "break · broke",
+     "answer": "broken",
+     "hint": null,
+     "image_url": null,
+     "example": "Oh no, I have broken the window!",
+     "gap_sentence": "Oh no, I have _____ the window!",
+     "distractors": [
+      "broke",
+      "breaked",
+      "brokened"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "bfba2e8e-6e1b-4e4b-8869-8583476bc446",
+     "prompt": "forget · forgot",
+     "answer": "forgotten",
+     "hint": null,
+     "image_url": null,
+     "example": "I have forgotten her name again.",
+     "gap_sentence": "I have _____ her name again.",
+     "distractors": [
+      "forgot",
+      "forgetted",
+      "forgeted"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "ecbfb0ef-2363-48a0-8aa4-360125af4350",
+     "prompt": "know · knew",
+     "answer": "known",
+     "hint": null,
+     "image_url": null,
+     "example": "We have known each other since 2019.",
+     "gap_sentence": "We have _____ each other since 2019.",
+     "distractors": [
+      "knew",
+      "knowed",
+      "knowen"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "ee26a39a-3268-4050-95d7-21f545b66aee",
+     "prompt": "ride · rode",
+     "answer": "ridden",
+     "hint": null,
+     "image_url": null,
+     "example": "Have you ever ridden a horse?",
+     "gap_sentence": "Have you ever _____ a horse?",
+     "distractors": [
+      "rode",
+      "rided",
+      "riden"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "f8959532-d912-4ff0-8f0b-933529418ff8",
+     "prompt": "swim · swam",
+     "answer": "swum",
+     "hint": null,
+     "image_url": null,
+     "example": "She has swum in three different oceans.",
+     "gap_sentence": "She has _____ in three different oceans.",
+     "distractors": [
+      "swam",
+      "swimmed",
+      "swimmen"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "ae87a3d9-80da-46a3-9c2f-cc3c9e48d11f",
+     "prompt": "wear · wore",
+     "answer": "worn",
+     "hint": null,
+     "image_url": null,
+     "example": "He has never worn a suit before.",
+     "gap_sentence": "He has never _____ a suit before.",
+     "distractors": [
+      "wore",
+      "weared",
+      "wored"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    }
+   ],
+   "games": [
+    "flashcards",
+    "memory",
+    "matching",
+    "sentence-builder",
+    "gap-fill",
+    "quiz",
+    "space-blaster",
+    "word-maze"
+   ],
+   "derived_modes": [
+    "boss-battle",
+    "bubble-burst",
+    "phrase-forge",
+    "tower-stack",
+    "word-hunt",
+    "typing-rush",
+    "echo-chain"
+   ]
+  }
+ },
+ {
+  "title": "Present Simple — He, She, It",
+  "payload": {
+   "id": "3c54edc3-4e47-4bee-b23c-092efeca1d3b",
+   "source_local_id": null,
+   "title": "Present Simple — He, She, It",
+   "description": "Describe routines and facts about other people with the -s, -es and -ies endings.",
+   "subject": "English",
+   "topic": "Present simple · Third person (-s, -es, -ies)",
+   "cefr_level": "A1",
+   "grade": "6th grade",
+   "kind": "grammar",
+   "visibility": "private",
+   "target_language": "en",
+   "strict_accents": false,
+   "created_at": "2026-12-02T10:04:24.285Z",
+   "items": [
+    {
+     "id": "aef3ce20-e80b-4cd2-9489-c390a799dc31",
+     "prompt": "She · play volleyball",
+     "answer": "plays volleyball",
+     "hint": null,
+     "image_url": null,
+     "example": "She plays volleyball every Tuesday.",
+     "gap_sentence": "She _____ every Tuesday.",
+     "distractors": [
+      "play volleyball",
+      "playes volleyball",
+      "is play volleyball"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "6c066ed6-7497-46bb-9ebf-8992078faf7a",
+     "prompt": "He · watch TV",
+     "answer": "watches TV",
+     "hint": null,
+     "image_url": null,
+     "example": "He watches TV after dinner.",
+     "gap_sentence": "He _____ after dinner.",
+     "distractors": [
+      "watchs TV",
+      "watch TV",
+      "is watch TV"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "3b62aab0-df44-4c3d-a387-60af3590d6de",
+     "prompt": "My dad · go to work by bus",
+     "answer": "goes to work",
+     "hint": null,
+     "image_url": null,
+     "example": "My dad goes to work by bus.",
+     "gap_sentence": "My dad _____ by bus.",
+     "distractors": [
+      "gos to work",
+      "go to work",
+      "is go to work"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "ae5941d6-aa9b-4297-87f7-db073693969b",
+     "prompt": "Ana · study English",
+     "answer": "studies English",
+     "hint": null,
+     "image_url": null,
+     "example": "Ana studies English on Mondays and Wednesdays.",
+     "gap_sentence": "Ana _____ on Mondays and Wednesdays.",
+     "distractors": [
+      "studys English",
+      "study English",
+      "is study English"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "c9e3c018-f8fa-4d43-a677-f79968ebe6d8",
+     "prompt": "The shop · open at 9",
+     "answer": "opens at 9",
+     "hint": null,
+     "image_url": null,
+     "example": "The shop opens at 9 a.m.",
+     "gap_sentence": "The shop _____ a.m.",
+     "distractors": [
+      "open at 9",
+      "openes at 9",
+      "is open at 9"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "bba0ec4d-104d-4881-be61-14871f356089",
+     "prompt": "My brother · have a dog",
+     "answer": "has a dog",
+     "hint": null,
+     "image_url": null,
+     "example": "My brother has a dog and two cats.",
+     "gap_sentence": "My brother _____ and two cats.",
+     "distractors": [
+      "haves a dog",
+      "have a dog",
+      "is have a dog"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "2c029e9b-e87b-45d7-bbd4-8d7017dedb5a",
+     "prompt": "It · rain a lot in April",
+     "answer": "rains a lot",
+     "hint": null,
+     "image_url": null,
+     "example": "It rains a lot in April.",
+     "gap_sentence": "It _____ in April.",
+     "distractors": [
+      "rain a lot",
+      "raines a lot",
+      "is rain a lot"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "6121996a-2129-48a1-9137-2bf5df940d46",
+     "prompt": "She · do her homework after lunch",
+     "answer": "does her homework",
+     "hint": null,
+     "image_url": null,
+     "example": "She does her homework after lunch.",
+     "gap_sentence": "She _____ after lunch.",
+     "distractors": [
+      "dos her homework",
+      "do her homework",
+      "is do her homework"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "34d92cd8-f683-48b8-b7fc-5d172efc00bc",
+     "prompt": "The baby · cry at night",
+     "answer": "cries at night",
+     "hint": null,
+     "image_url": null,
+     "example": "The baby cries at night.",
+     "gap_sentence": "The baby _____.",
+     "distractors": [
+      "crys at night",
+      "cry at night",
+      "is cry at night"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "a5cb21b6-39a0-4dd7-ac71-03e9dd727158",
+     "prompt": "He · fix computers",
+     "answer": "fixes computers",
+     "hint": null,
+     "image_url": null,
+     "example": "My uncle fixes computers for a living.",
+     "gap_sentence": "My uncle _____ for a living.",
+     "distractors": [
+      "fixs computers",
+      "fix computers",
+      "is fix computers"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "d8460424-48af-44ac-ac7d-b0b97c10f159",
+     "prompt": "She · not like coffee (✗)",
+     "answer": "doesn't like coffee",
+     "hint": null,
+     "image_url": null,
+     "example": "She doesn't like coffee, she prefers tea.",
+     "gap_sentence": "She _____, she prefers tea.",
+     "distractors": [
+      "don't like coffee",
+      "doesn't likes coffee",
+      "not likes coffee"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "f6a2d1b3-76e5-48c5-b5db-9af55f82b9bb",
+     "prompt": "He · not live here (✗)",
+     "answer": "doesn't live here",
+     "hint": null,
+     "image_url": null,
+     "example": "He doesn't live here anymore.",
+     "gap_sentence": "He _____ anymore.",
+     "distractors": [
+      "don't live here",
+      "doesn't lives here",
+      "not lives here"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "dbf164cc-e2af-45cb-be11-dc36da537472",
+     "prompt": "she · speak Spanish? (?)",
+     "answer": "Does she speak Spanish",
+     "hint": null,
+     "image_url": null,
+     "example": "Does she speak Spanish?",
+     "gap_sentence": "_____?",
+     "distractors": [
+      "Do she speak Spanish",
+      "Does she speaks Spanish",
+      "She speaks Spanish"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "1e26cff8-958c-4466-88fe-084e80bbb571",
+     "prompt": "he · work on Saturdays? (?)",
+     "answer": "Does he work on Saturdays",
+     "hint": null,
+     "image_url": null,
+     "example": "Does he work on Saturdays?",
+     "gap_sentence": "_____?",
+     "distractors": [
+      "Do he work on Saturdays",
+      "Does he works on Saturdays",
+      "Is he work on Saturdays"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "f55e371f-6c83-47d7-bf6f-b35a6851ecb7",
+     "prompt": "Does it bite? (✗)",
+     "answer": "No, it doesn't",
+     "hint": null,
+     "image_url": null,
+     "example": "Does your dog bite? No, it doesn't.",
+     "gap_sentence": "Does your dog bite? _____.",
+     "distractors": [
+      "No, it don't",
+      "No, it isn't",
+      "No, it not"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "5c512f9f-0bf0-411c-8ffe-55d3b142f177",
+     "prompt": "Does she play the piano? (✓)",
+     "answer": "Yes, she does",
+     "hint": null,
+     "image_url": null,
+     "example": "Does she play the piano? Yes, she does.",
+     "gap_sentence": "Does she play the piano? _____.",
+     "distractors": [
+      "Yes, she do",
+      "Yes, she plays",
+      "Yes, she is"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    }
+   ],
+   "games": [
+    "flashcards",
+    "memory",
+    "matching",
+    "sentence-builder",
+    "gap-fill",
+    "quiz",
+    "space-blaster",
+    "word-maze"
+   ],
+   "derived_modes": [
+    "boss-battle",
+    "bubble-burst",
+    "phrase-forge",
+    "tower-stack",
+    "word-hunt",
+    "typing-rush",
+    "echo-chain"
+   ]
+  }
+ },
+ {
+  "title": "Prepositions of Time — In, On, At",
+  "payload": {
+   "id": "5e1504f6-2150-456f-ae4b-4681c6d44dd1",
+   "source_local_id": null,
+   "title": "Prepositions of Time — In, On, At",
+   "description": "Choose in, on or at for times, days, dates, months, seasons and years.",
+   "subject": "English",
+   "topic": "Prepositions of time · in · on · at",
+   "cefr_level": "A1–A2",
+   "grade": "6th grade",
+   "kind": "grammar",
+   "visibility": "private",
+   "target_language": "en",
+   "strict_accents": false,
+   "created_at": "2026-12-02T10:04:24.296Z",
+   "items": [
+    {
+     "id": "e766b44c-9d7d-4837-9efc-d6c3fcd6b06b",
+     "prompt": "7 o'clock",
+     "answer": "at 7 o'clock",
+     "hint": null,
+     "image_url": null,
+     "example": "I wake up at 7 o'clock.",
+     "gap_sentence": "I wake up _____.",
+     "distractors": [
+      "in 7 o'clock",
+      "on 7 o'clock",
+      "to 7 o'clock"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "6fa4b396-31f7-400e-bb4f-947117c68a8f",
+     "prompt": "Monday",
+     "answer": "on Monday",
+     "hint": null,
+     "image_url": null,
+     "example": "We have English on Monday.",
+     "gap_sentence": "We have English _____.",
+     "distractors": [
+      "in Monday",
+      "at Monday",
+      "Monday's"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "662f4291-97b9-4505-92b8-7315e7e03410",
+     "prompt": "July",
+     "answer": "in July",
+     "hint": null,
+     "image_url": null,
+     "example": "My birthday is in July.",
+     "gap_sentence": "My birthday is _____.",
+     "distractors": [
+      "on July",
+      "at July",
+      "to July"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "3c5ff36a-eb53-4e93-83ef-dfc411af9283",
+     "prompt": "2010",
+     "answer": "in 2010",
+     "hint": null,
+     "image_url": null,
+     "example": "My brother was born in 2010.",
+     "gap_sentence": "My brother was born _____.",
+     "distractors": [
+      "on 2010",
+      "at 2010",
+      "for 2010"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "378c5bd8-d15a-48a1-8f81-6b323de59a55",
+     "prompt": "the morning",
+     "answer": "in the morning",
+     "hint": null,
+     "image_url": null,
+     "example": "I study in the morning.",
+     "gap_sentence": "I study _____.",
+     "distractors": [
+      "on the morning",
+      "at the morning",
+      "by the morning"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "adaf7e48-595d-4f38-92de-c9a52a608a2b",
+     "prompt": "night",
+     "answer": "at night",
+     "hint": null,
+     "image_url": null,
+     "example": "Owls hunt at night.",
+     "gap_sentence": "Owls hunt _____.",
+     "distractors": [
+      "in night",
+      "on night",
+      "to night"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "94f190aa-c486-439f-a450-6e4f442fdbdb",
+     "prompt": "Christmas Day",
+     "answer": "on Christmas Day",
+     "hint": null,
+     "image_url": null,
+     "example": "We open presents on Christmas Day.",
+     "gap_sentence": "We open presents _____.",
+     "distractors": [
+      "in Christmas Day",
+      "at Christmas Day",
+      "for Christmas Day"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "6258fcaa-2ba8-4b9a-a180-b50169b62cbd",
+     "prompt": "the evening",
+     "answer": "in the evening",
+     "hint": null,
+     "image_url": null,
+     "example": "We watch TV together in the evening.",
+     "gap_sentence": "We watch TV together _____.",
+     "distractors": [
+      "on the evening",
+      "at the evening",
+      "by the evening"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "0ee1b4cb-f28c-475a-87aa-4153ad6e507b",
+     "prompt": "summer",
+     "answer": "in summer",
+     "hint": null,
+     "image_url": null,
+     "example": "It's very hot in summer.",
+     "gap_sentence": "It's very hot _____.",
+     "distractors": [
+      "on summer",
+      "at summer",
+      "by summer"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "9dcea9ba-dfdd-4b13-a506-2c8a92b9e770",
+     "prompt": "March 15th",
+     "answer": "on March 15th",
+     "hint": null,
+     "image_url": null,
+     "example": "The test is on March 15th.",
+     "gap_sentence": "The test is _____.",
+     "distractors": [
+      "in March 15th",
+      "at March 15th",
+      "for March 15th"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "bc22980b-bb60-49f9-bcbb-e0aa048f3317",
+     "prompt": "lunchtime",
+     "answer": "at lunchtime",
+     "hint": null,
+     "image_url": null,
+     "example": "Let's talk at lunchtime.",
+     "gap_sentence": "Let's talk _____.",
+     "distractors": [
+      "in lunchtime",
+      "on lunchtime",
+      "for lunchtime"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "d29db808-b295-4d3c-86a1-402e347198c4",
+     "prompt": "the afternoon",
+     "answer": "in the afternoon",
+     "hint": null,
+     "image_url": null,
+     "example": "She plays football in the afternoon.",
+     "gap_sentence": "She plays football _____.",
+     "distractors": [
+      "on the afternoon",
+      "at the afternoon",
+      "by the afternoon"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "01729d1b-a3ca-445f-9fef-277c2c2c0496",
+     "prompt": "my birthday",
+     "answer": "on my birthday",
+     "hint": null,
+     "image_url": null,
+     "example": "I got a new phone on my birthday.",
+     "gap_sentence": "I got a new phone _____.",
+     "distractors": [
+      "in my birthday",
+      "at my birthday",
+      "to my birthday"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "a5975c42-85a2-4e9b-b074-c6d9fc9977d9",
+     "prompt": "the 1990s",
+     "answer": "in the 1990s",
+     "hint": null,
+     "image_url": null,
+     "example": "My parents met in the 1990s.",
+     "gap_sentence": "My parents met _____.",
+     "distractors": [
+      "on the 1990s",
+      "at the 1990s",
+      "for the 1990s"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "c0e53960-6900-4f98-814f-01a9c9f5b59d",
+     "prompt": "midnight",
+     "answer": "at midnight",
+     "hint": null,
+     "image_url": null,
+     "example": "The party ended at midnight.",
+     "gap_sentence": "The party ended _____.",
+     "distractors": [
+      "in midnight",
+      "on midnight",
+      "to midnight"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "e4edf20b-400c-45e9-8ebc-60f12fc5723c",
+     "prompt": "Friday night",
+     "answer": "on Friday night",
+     "hint": null,
+     "image_url": null,
+     "example": "Are you free on Friday night?",
+     "gap_sentence": "Are you free _____?",
+     "distractors": [
+      "in Friday night",
+      "at Friday night",
+      "for Friday night"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    }
+   ],
+   "games": [
+    "flashcards",
+    "memory",
+    "matching",
+    "sentence-builder",
+    "gap-fill",
+    "quiz",
+    "space-blaster",
+    "word-maze"
+   ],
+   "derived_modes": [
+    "boss-battle",
+    "bubble-burst",
+    "phrase-forge",
+    "tower-stack",
+    "word-hunt",
+    "typing-rush",
+    "echo-chain"
+   ]
+  }
+ },
+ {
+  "title": "Used To — Past Habits",
+  "payload": {
+   "id": "de9670e6-278d-4efc-b7db-e09fbd216f67",
+   "source_local_id": null,
+   "title": "Used To — Past Habits",
+   "description": "Compare your past habits and states with your life now using used to and didn't use to.",
+   "subject": "English",
+   "topic": "Used to · Didn't use to · Past habits and states",
+   "cefr_level": "B1",
+   "grade": "9th grade",
+   "kind": "grammar",
+   "visibility": "private",
+   "target_language": "en",
+   "strict_accents": false,
+   "created_at": "2026-12-02T10:04:24.304Z",
+   "items": [
+    {
+     "id": "855b7634-7e92-4c0e-a0fd-8fd6d87ad43c",
+     "prompt": "As a child · I · play with dolls",
+     "answer": "used to play with dolls",
+     "hint": null,
+     "image_url": null,
+     "example": "As a child, I used to play with dolls.",
+     "gap_sentence": "As a child, I _____.",
+     "distractors": [
+      "use to play with dolls",
+      "used to playing with dolls",
+      "was used to play with dolls"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "04974dd7-7f33-442e-91ae-c093f731c45e",
+     "prompt": "My dad · have long hair",
+     "answer": "used to have long hair",
+     "hint": null,
+     "image_url": null,
+     "example": "My dad used to have long hair.",
+     "gap_sentence": "My dad _____.",
+     "distractors": [
+      "use to have long hair",
+      "used to having long hair",
+      "used to had long hair"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "7b32a6a5-cc20-4eaa-b81c-ee7232db7344",
+     "prompt": "We · live in a small town",
+     "answer": "used to live in a small town",
+     "hint": null,
+     "image_url": null,
+     "example": "We used to live in a small town.",
+     "gap_sentence": "We _____.",
+     "distractors": [
+      "use to live in a small town",
+      "used to living in a small town",
+      "used to lived in a small town"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "9f82da16-8379-48cf-860e-227f72f8ced3",
+     "prompt": "She · not like vegetables (✗)",
+     "answer": "didn't use to like vegetables",
+     "hint": null,
+     "image_url": null,
+     "example": "She didn't use to like vegetables, but now she loves them.",
+     "gap_sentence": "She _____, but now she loves them.",
+     "distractors": [
+      "didn't used to like vegetables",
+      "used not like vegetables",
+      "doesn't use to like vegetables"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "f38f73fd-e31e-4bbc-92f9-53993644eee1",
+     "prompt": "I · walk to school",
+     "answer": "used to walk to school",
+     "hint": null,
+     "image_url": null,
+     "example": "I used to walk to school every day.",
+     "gap_sentence": "I _____ every day.",
+     "distractors": [
+      "use to walk to school",
+      "used to walking to school",
+      "used to walked to school"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "6750c928-620d-4fc9-85b9-608dc0ba29d7",
+     "prompt": "He · not play video games (✗)",
+     "answer": "didn't use to play video games",
+     "hint": null,
+     "image_url": null,
+     "example": "He didn't use to play video games.",
+     "gap_sentence": "He _____.",
+     "distractors": [
+      "didn't used to play video games",
+      "used not play video games",
+      "doesn't use to play video games"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "b33234df-7326-43ce-8071-d0911ca1e0d3",
+     "prompt": "This building · be a cinema",
+     "answer": "used to be a cinema",
+     "hint": null,
+     "image_url": null,
+     "example": "This building used to be a cinema.",
+     "gap_sentence": "This building _____.",
+     "distractors": [
+      "use to be a cinema",
+      "used to being a cinema",
+      "was used to be a cinema"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "0dc28a5a-130d-4a04-877c-aa9c4fedadfe",
+     "prompt": "My grandparents · write letters",
+     "answer": "used to write letters",
+     "hint": null,
+     "image_url": null,
+     "example": "My grandparents used to write letters to each other.",
+     "gap_sentence": "My grandparents _____ to each other.",
+     "distractors": [
+      "use to write letters",
+      "used to writing letters",
+      "used to wrote letters"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "38ddf1ba-42d5-4ab3-b425-628a0b293360",
+     "prompt": "They · not have a car (✗)",
+     "answer": "didn't use to have a car",
+     "hint": null,
+     "image_url": null,
+     "example": "They didn't use to have a car.",
+     "gap_sentence": "They _____.",
+     "distractors": [
+      "didn't used to have a car",
+      "used not have a car",
+      "don't use to have a car"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "587cfc7b-c8ec-4d4f-a407-0a217bd49bd0",
+     "prompt": "you · watch cartoons? (?)",
+     "answer": "Did you use to watch cartoons",
+     "hint": null,
+     "image_url": null,
+     "example": "Did you use to watch cartoons on Saturday mornings?",
+     "gap_sentence": "_____ on Saturday mornings?",
+     "distractors": [
+      "Did you used to watch cartoons",
+      "Used you to watch cartoons",
+      "Do you use to watch cartoons"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "968bf974-9aaa-45ef-8db9-e1de923d6a20",
+     "prompt": "she · wear glasses? (?)",
+     "answer": "Did she use to wear glasses",
+     "hint": null,
+     "image_url": null,
+     "example": "Did she use to wear glasses?",
+     "gap_sentence": "_____?",
+     "distractors": [
+      "Did she used to wear glasses",
+      "Used she to wear glasses",
+      "Does she use to wear glasses"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "0762528f-4093-4511-8732-a0bcf7b1087e",
+     "prompt": "Did you use to cry? (✓)",
+     "answer": "Yes, I did",
+     "hint": null,
+     "image_url": null,
+     "example": "Did you use to cry a lot as a baby? Yes, I did.",
+     "gap_sentence": "Did you use to cry a lot as a baby? _____.",
+     "distractors": [
+      "Yes, I used",
+      "Yes, I used to cry",
+      "Yes, I do"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "21970d2b-5c56-4ca6-ae5d-22269e45da18",
+     "prompt": "People · listen to music on cassette tapes",
+     "answer": "used to listen to music",
+     "hint": null,
+     "image_url": null,
+     "example": "People used to listen to music on cassette tapes.",
+     "gap_sentence": "People _____ on cassette tapes.",
+     "distractors": [
+      "use to listen to music",
+      "used to listening to music",
+      "used to listened to music"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "b145f3bc-1597-4c32-a5d5-b897e1e042fe",
+     "prompt": "I · be shy",
+     "answer": "used to be shy",
+     "hint": null,
+     "image_url": null,
+     "example": "I used to be shy, but now I talk to everyone.",
+     "gap_sentence": "I _____, but now I talk to everyone.",
+     "distractors": [
+      "use to be shy",
+      "used to being shy",
+      "was used to be shy"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "b41018b9-f064-4b67-9ae3-281d923b521b",
+     "prompt": "My city · not have a metro (✗)",
+     "answer": "didn't use to have a metro",
+     "hint": null,
+     "image_url": null,
+     "example": "My city didn't use to have a metro.",
+     "gap_sentence": "My city _____.",
+     "distractors": [
+      "didn't used to have a metro",
+      "used not have a metro",
+      "doesn't use to have a metro"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    },
+    {
+     "id": "ef68f6e1-1247-4415-9ab2-ca1ea848574f",
+     "prompt": "She · eat fast food every day",
+     "answer": "used to eat fast food",
+     "hint": null,
+     "image_url": null,
+     "example": "She used to eat fast food every day, but she stopped.",
+     "gap_sentence": "She _____ every day, but she stopped.",
+     "distractors": [
+      "use to eat fast food",
+      "used to eating fast food",
+      "used to ate fast food"
+     ],
+     "sentence_parts": [],
+     "accepted_answers": []
+    }
+   ],
+   "games": [
+    "flashcards",
+    "memory",
+    "matching",
+    "sentence-builder",
+    "gap-fill",
+    "quiz",
+    "space-blaster",
+    "word-maze"
+   ],
+   "derived_modes": [
+    "boss-battle",
+    "bubble-burst",
+    "phrase-forge",
+    "tower-stack",
+    "word-hunt",
+    "typing-rush",
+    "echo-chain"
+   ]
+  }
+ }
+]
