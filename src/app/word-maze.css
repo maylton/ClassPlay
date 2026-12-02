@@ -548,7 +548,7 @@
 
 /* ==========================================================================
    Letter-tile labyrinth
-   The maze is built from small letter tiles on an ink floor. The player is a
+   The maze is built from plain tiles on an ink floor. The player is a
    text cursor, the monsters are typos (a spell-check squiggle, a stray
    asterisk, a strike-through) and the portals are word plaques.
    Visual layer only: layout and sizing rules above are unchanged.
@@ -593,7 +593,7 @@
   background: rgba(182, 234, 74, .35);
 }
 
-/* Walls: letter tiles. */
+/* Walls: raised tiles. */
 .advanced-maze .maze-cell.wall {
   margin: 1.5px;
   border-radius: 22%;
@@ -604,45 +604,6 @@
     0 2px 3px rgba(0, 0, 0, .35);
 }
 
-.advanced-maze .maze-cell.wall::before {
-  color: rgba(214, 208, 255, .24);
-  font-family: var(--fx-font, sans-serif);
-  font-stretch: 110%;
-  font-weight: 800;
-  font-size: clamp(.5rem, 1vw, .85rem);
-  line-height: 1;
-  text-transform: lowercase;
-}
-
-/* The wall letters spell greetings: hello hola ciao ola bonjour hallo. */
-.advanced-maze .maze-cell.wall:nth-child(28n + 1)::before { content: "h"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 2)::before { content: "e"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 3)::before { content: "l"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 4)::before { content: "l"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 5)::before { content: "o"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 6)::before { content: "h"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 7)::before { content: "o"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 8)::before { content: "l"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 9)::before { content: "a"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 10)::before { content: "c"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 11)::before { content: "i"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 12)::before { content: "a"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 13)::before { content: "o"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 14)::before { content: "o"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 15)::before { content: "l"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 16)::before { content: "a"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 17)::before { content: "b"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 18)::before { content: "o"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 19)::before { content: "n"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 20)::before { content: "j"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 21)::before { content: "o"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 22)::before { content: "u"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 23)::before { content: "r"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 24)::before { content: "h"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 25)::before { content: "a"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 26)::before { content: "l"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 27)::before { content: "l"; }
-.advanced-maze .maze-cell.wall:nth-child(28n + 28)::before { content: "o"; }
 
 
 /* Portals: frosted word plaques. */
@@ -815,5 +776,27 @@
 @media (prefers-reduced-motion: reduce) {
   .advanced-maze .maze-player span {
     animation: none;
+  }
+}
+
+/* Bigger maps: size the board by the height that is actually left after the
+   header, HUD and question (the maze is 15 × 11, so width = height × 15/11),
+   and let the stage use the full arcade width. */
+.arcade-play-screen .play-canvas:has(.advanced-maze) {
+  width: min(1480px, 100%);
+}
+
+@media (min-width: 700px) {
+  .advanced-maze {
+    --maze-board-width: min(1120px, calc((100dvh - 330px) * 1.364), 100%);
+  }
+
+  .advanced-maze .maze-shell {
+    width: min(100%, calc((100dvh - 330px) * 1.364 + 2.2rem), 1160px);
+    justify-self: center;
+  }
+
+  .advanced-maze .maze-question {
+    padding: .7rem 1.1rem;
   }
 }

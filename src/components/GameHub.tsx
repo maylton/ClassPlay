@@ -12,7 +12,7 @@ import {
 } from "@/lib/repositories/activity-repository";
 import { compatibleVariants, enableCompatibleMode } from "@/lib/activity-intelligence";
 import { getDerivedArcadeReadiness } from "@/lib/derived-arcade";
-import { GAME_MODE_CATALOG, isArcadeMode } from "@/lib/game-catalog";
+import { GAME_MODE_CATALOG, isArcadeMode, playsOnNightStage } from "@/lib/game-catalog";
 import { gameTone } from "@/lib/landing-games";
 import type { ActivitySet, GameType } from "@/lib/types";
 import "@/app/play.css";
@@ -136,11 +136,12 @@ export function GameHub({ activityId, practice = false }: { activityId: string; 
     const GameComponent = GAME_COMPONENTS[mode];
     const common = { activity, onComplete: (score: number, correct: number, total: number) => complete(mode, score, correct, total) };
     const gameKey = `${mode}-${runKey}`;
-    // Every mode plays on the frosted page; Arcade modes use its night variant so
-    // their dark game worlds (space, boss, forge, city) keep their contrast.
+    // Every mode plays on the frosted page. Modes whose world is set at night
+    // (space, maze, boss arena, forge…) use its dark variant; the rest stay light.
     const arcade = isArcadeMode(mode);
+    const night = playsOnNightStage(mode);
     return (
-      <main className={`play-screen frost-page frost-play ${arcade ? "arcade-play-screen frost-night" : ""} ${practice ? "student-practice-play" : ""}`}>
+      <main className={`play-screen frost-page frost-play ${arcade ? "arcade-play-screen" : ""} ${night ? "frost-night" : ""} ${practice ? "student-practice-play" : ""}`}>
         <FrostBackdrop />
         <header className="play-header">
           {practice ? <Link className="play-brand" href="/"><b>C</b><span>ClassPlay</span></Link> : <button className="play-brand" onClick={() => setMode(null)}><b>C</b><span>ClassPlay</span></button>}

@@ -809,3 +809,39 @@ html:has(.frost-night) {
 .frost-play .matching-board {
   column-gap: clamp(2rem, 7vw, 5.5rem);
 }
+
+/* Arcade modes on the light stage (Word Hunt, Tower Stack…): light glass HUD. */
+.frost-play:not(.frost-night) .arcade-hud > div {
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  border-radius: 20px;
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+}
+
+.frost-play:not(.frost-night) .arcade-hud small {
+  color: var(--cp-ink-soft);
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.frost-play:not(.frost-night) .arcade-hud strong {
+  color: var(--cp-ink);
+  font-family: var(--fx-font);
+  font-stretch: 108%;
+  font-weight: 850;
+}
+
+.frost-play:not(.frost-night) .arcade-key-help {
+  color: var(--cp-ink-soft);
+}
+
+.frost-play:not(.frost-night) .arcade-key-help kbd {
+  background: #fff;
+  color: var(--cp-ink);
+  border-color: rgba(28, 26, 41, .12);
+}
+
+.frost-play:not(.frost-night) .play-canvas :is(h1, h2, h3, h4, p, small, strong, b, span, button, label, input, kbd, em) {
+  font-family: var(--fx-font);
+}

@@ -62,6 +62,25 @@ export const ARCADE_MODE_ORDER = [
   ...DERIVED_ARCADE_MODE_ORDER,
 ] as const satisfies readonly GameType[];
 
+/**
+ * Modes whose game world is set at night (space, maze, boss arena, deep water,
+ * forge) and play on the dark stage. Every other mode — Classics and the
+ * daylight Arcade worlds — plays on the light stage.
+ */
+export const NIGHT_STAGE_MODES = [
+  "space-blaster",
+  "word-maze",
+  "boss-battle",
+  "bubble-burst",
+  "phrase-forge",
+  "typing-rush",
+  "echo-chain",
+] as const satisfies readonly GameType[];
+
+export function playsOnNightStage(mode: GameType) {
+  return (NIGHT_STAGE_MODES as readonly GameType[]).includes(mode);
+}
+
 export function isArcadeMode(mode: GameType) {
   return (ARCADE_MODE_ORDER as readonly GameType[]).includes(mode);
 }

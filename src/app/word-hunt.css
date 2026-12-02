@@ -1,4 +1,4 @@
-/* Word Hunt — a puzzle-book page on the Arcade desk
+/* Word Hunt — a puzzle-book page on the light stage
    The board is a printed sheet of paper: ink letters, a yellow highlighter
    for found words and a pencil circle for the letter you are selecting. The
    clue is an index card next to it; the levels are three sheets to pick from.
@@ -12,8 +12,8 @@
   --hunt-rule: rgba(79, 120, 196, .16);
   --hunt-pencil: #4b3cc4;
   --hunt-marker: rgba(255, 214, 64, .62);
-  --hunt-sheet-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 2px 0 var(--hunt-paper-2), 0 28px 60px -30px rgba(0, 0, 0, .85);
-  color: #fff;
+  --hunt-sheet-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 2px 0 var(--hunt-paper-2), 0 24px 50px -26px rgba(55, 40, 120, .45);
+  color: var(--hunt-ink);
   font-family: var(--fx-font, inherit);
 }
 
@@ -52,7 +52,7 @@
 
 .hunt-difficulty-hero p {
   max-width: 34rem;
-  color: rgba(255, 255, 255, .7);
+  color: var(--hunt-ink-soft);
   line-height: 1.55;
 }
 
@@ -60,7 +60,7 @@
   display: inline-flex;
   align-items: center;
   gap: .45rem;
-  color: var(--cp-lime, #b6ea4a);
+  color: var(--cp-violet, #6a5ae0);
   font-size: .74rem;
   font-weight: 700;
   letter-spacing: .14em;
@@ -110,7 +110,7 @@
 
 .hunt-difficulty-card:hover {
   transform: translateY(-6px) rotate(0deg);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 2px 0 var(--hunt-paper-2), 0 38px 70px -30px rgba(0, 0, 0, .95);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 2px 0 var(--hunt-paper-2), 0 34px 60px -28px rgba(55, 40, 120, .55);
 }
 
 .hunt-difficulty-card.difficulty-easy { --level: #34bf93; --level-deep: #0f7a59; }
@@ -473,7 +473,7 @@
 
 .word-hunt .arcade-key-help {
   margin-top: 1rem;
-  color: rgba(255, 255, 255, .6);
+  color: var(--hunt-ink-soft);
   text-align: center;
 }
 
@@ -497,7 +497,7 @@
   padding: 1rem 1.2rem;
   border-radius: 16px;
   background: var(--hunt-paper, #f7f2e6);
-  box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .8);
+  box-shadow: 0 24px 50px -30px rgba(55, 40, 120, .5);
   color: #1c1a29;
 }
 
