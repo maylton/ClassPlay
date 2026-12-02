@@ -96,11 +96,26 @@
   padding: clamp(.5rem, 1vw, .9rem);
 }
 
-.memory-grid.memory-grid-adaptive .memory-front b {
-  font-size: var(--memory-card-font-size);
-  line-height: 1.2;
-  overflow-wrap: anywhere;
+/* Card text scales with the card (container units) and steps down only for
+   longer text, so short words fill the space instead of sitting tiny. */
+.memory-grid.memory-grid-adaptive .memory-card {
+  container-type: size;
 }
+
+.memory-grid.memory-grid-adaptive .memory-front b {
+  --fit: 11;
+  --floor: .95rem;
+  font-size: clamp(var(--floor), min(calc(var(--fit) * 1cqi), calc(var(--fit) * 2.2cqh)), 2.3rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.memory-grid.memory-grid-adaptive .memory-front b[data-length="medium"] { --fit: 9.2; --floor: .9rem; }
+.memory-grid.memory-grid-adaptive .memory-front b[data-length="long"] { --fit: 8; --floor: .82rem; }
+.memory-grid.memory-grid-adaptive .memory-front b[data-length="extra-long"] { --fit: 6.8; --floor: .74rem; }
 
 .memory-grid.memory-grid-adaptive .memory-front small {
   font-size: .55rem;
@@ -153,9 +168,5 @@
   .memory-grid.memory-grid-adaptive {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: .55rem;
-  }
-
-  .memory-grid.memory-grid-adaptive .memory-front b {
-    font-size: min(var(--memory-card-font-size), .76rem);
   }
 }

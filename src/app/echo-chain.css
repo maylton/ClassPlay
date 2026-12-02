@@ -551,8 +551,8 @@
   max-width: 100%;
   overflow-wrap: anywhere;
   font-weight: 750;
-  font-size: clamp(.95rem, 1.3vw, 1.12rem);
-  line-height: 1.25;
+  font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+  line-height: 1.2;
   text-align: center;
 }
 

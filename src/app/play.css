@@ -423,6 +423,8 @@ a.hub-action:hover {
   background: #fff;
   box-shadow: 0 1px 2px rgba(28, 26, 41, .05), 0 10px 24px -18px rgba(55, 40, 150, .45) !important;
   font-family: var(--fx-font);
+  font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+  line-height: 1.2;
   transition: transform .25s var(--fx-ease), box-shadow .25s var(--fx-ease), background .2s ease;
 }
 
@@ -528,6 +530,14 @@ a.hub-action:hover {
   background: #fff;
   box-shadow: 0 1px 2px rgba(28, 26, 41, .05), 0 8px 18px -14px rgba(55, 40, 150, .45) !important;
   font-family: var(--fx-font);
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  line-height: 1.2;
+  text-align: left;
+}
+
+.frost-play .builder-answer button,
+.frost-play .sortable-token .token-text {
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
 }
 
 .frost-play .matching-column button:hover:not(:disabled) {

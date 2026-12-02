@@ -7,7 +7,7 @@ import { getPlayableItemsForMode } from "@/lib/activity-intelligence";
 import { shuffle } from "@/lib/game-engine";
 import {
   chooseMemoryItems,
-  memoryCardFontSize,
+  memoryTextLength,
   memoryCardMinHeight,
   memoryGridColumns,
 } from "@/lib/memory-board";
@@ -29,7 +29,6 @@ type MemoryBoard = { pairIds: string[]; cards: Card[] };
 type MemoryGridStyle = CSSProperties & {
   "--memory-columns": number;
   "--memory-card-height": string;
-  "--memory-card-font-size": string;
 };
 
 function makeBoard(items: ActivityItem[], previousPairIds: readonly string[] = []): MemoryBoard {
@@ -105,7 +104,6 @@ export function MemoryGame({ activity, onComplete }: GameProps) {
   const gridStyle = useMemo<MemoryGridStyle>(() => ({
     "--memory-columns": memoryGridColumns(pairCount),
     "--memory-card-height": `${cardHeight}px`,
-    "--memory-card-font-size": `${memoryCardFontSize(pairCount)}rem`,
   }), [cardHeight, pairCount]);
 
   if (!cards.length) return <div className="empty-game"><span><AppIcon name="grid-3x3-gap" /></span><h2>This set needs prompt + answer pairs.</h2><p>Add at least two usable pairs in the activity editor.</p></div>;
@@ -157,7 +155,7 @@ export function MemoryGame({ activity, onComplete }: GameProps) {
     <div ref={gridRef} className="memory-grid memory-grid-adaptive" style={gridStyle}>{cards.map((card, index) => {
       const visible = open.includes(card.key) || matched.includes(card.pairId);
       const cardLabel = visible ? card.text : cardBackStyle === "numbers" ? `Card ${index + 1}` : "ClassPlay card";
-      return <button key={card.key} aria-label={cardLabel} onClick={() => choose(card)} className={`memory-card ${visible ? "revealed" : ""} ${matched.includes(card.pairId) ? "matched" : ""}`}><span className={`memory-back ${cardBackStyle === "numbers" ? "memory-back-number" : "memory-back-brand"}`}>{cardBackStyle === "numbers" ? index + 1 : "C"}</span><span className={`memory-front ${card.imageUrl ? "memory-front-image" : ""}`}>{card.imageUrl ? <ActivityImage refValue={card.imageUrl} alt={card.text || "Vocabulary picture"} className="memory-card-image" /> : <b>{card.text}</b>}</span></button>;
+      return <button key={card.key} aria-label={cardLabel} onClick={() => choose(card)} className={`memory-card ${visible ? "revealed" : ""} ${matched.includes(card.pairId) ? "matched" : ""}`}><span className={`memory-back ${cardBackStyle === "numbers" ? "memory-back-number" : "memory-back-brand"}`}>{cardBackStyle === "numbers" ? index + 1 : "C"}</span><span className={`memory-front ${card.imageUrl ? "memory-front-image" : ""}`}>{card.imageUrl ? <ActivityImage refValue={card.imageUrl} alt={card.text || "Vocabulary picture"} className="memory-card-image" /> : <b data-length={memoryTextLength(card.text)}>{card.text}</b>}</span></button>;
     })}</div>
   </div>;
 }

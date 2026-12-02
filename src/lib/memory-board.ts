@@ -64,9 +64,11 @@ export function memoryCardMinHeight(pairCount: number) {
   return 88;
 }
 
-export function memoryCardFontSize(pairCount: number) {
-  if (pairCount <= 8) return 0.92;
-  if (pairCount <= 12) return 0.82;
-  if (pairCount <= 16) return 0.76;
-  return 0.7;
+/** Length band for a card's text; the stylesheet sizes each band to the card. */
+export function memoryTextLength(text: string) {
+  const length = text.trim().length;
+  if (length <= 10) return "short";
+  if (length <= 20) return "medium";
+  if (length <= 36) return "long";
+  return "extra-long";
 }
