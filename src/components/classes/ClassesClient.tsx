@@ -77,12 +77,10 @@ export function ClassesClient() {
           <div className="class-card-grid">
             {classes.map((classroom) => (
               <Link href={`/classes/${classroom.id}`} className="class-card" key={classroom.id}>
-                <div className="class-card-top"><span className="class-icon"><AppIcon name="people-fill" /></span><span className={`class-status ${classroom.joinEnabled ? "open" : ""}`}>{classroom.joinEnabled ? "Joining open" : "Joining closed"}</span></div>
-                <small>{classroom.schoolYear}</small>
+                <div className="class-card-top"><small>{classroom.schoolYear}</small><span className={`class-status ${classroom.joinEnabled ? "open" : ""}`}>{classroom.joinEnabled ? "Joining open" : "Joining closed"}</span></div>
                 <h3>{classroom.name}</h3>
                 <div className="class-code-preview"><span>Class key</span><strong>{classroom.joinCode}</strong></div>
                 <div className="class-card-metrics"><span><b>{classroom.memberCount}</b> students</span><span><b>{classroom.assignmentCount}</b> assignments</span></div>
-                <span className="class-open-link">Open class <AppIcon name="arrow-right" /></span>
               </Link>
             ))}
           </div>

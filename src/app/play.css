@@ -856,3 +856,87 @@ html:has(.frost-night) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Homework (assignment player) reuses the hub and play shell. */
+.hub-hero-text {
+  max-width: 40rem;
+  color: var(--cp-ink-soft);
+  line-height: 1.55;
+}
+
+.assignment-limit-card {
+  max-width: 560px;
+}
+
+.frost-play .assignment-attempt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .35rem .75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .7);
+  color: var(--cp-ink);
+  font: 650 .82rem var(--fx-font);
+}
+
+.frost-night .assignment-attempt-chip {
+  background: rgba(255, 255, 255, .1);
+  color: #fff;
+}
+
+.frost-play .assignment-complete-overlay {
+  background: rgba(28, 26, 41, .45);
+  backdrop-filter: blur(10px);
+}
+
+.frost-play .assignment-complete-card {
+  display: grid;
+  justify-items: center;
+  gap: .7rem;
+  padding: clamp(1.6rem, 4vw, 2.4rem);
+  border: 1px solid var(--glass-line);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: var(--glass-shadow-hover);
+  color: var(--cp-ink);
+  font-family: var(--fx-font);
+  text-align: center;
+}
+
+.frost-play .assignment-complete-icon {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 20px;
+  background: linear-gradient(150deg, var(--cp-lime), #dbf7a2);
+  color: #3f6600;
+  font-size: 1.8rem;
+}
+
+.frost-play .assignment-complete-card h2 {
+  margin: 0;
+  font-stretch: 108%;
+  font-weight: 850;
+  font-size: 2.2rem;
+  letter-spacing: -.04em;
+}
+
+.frost-play .assignment-save-state {
+  padding: .5rem .9rem;
+  border-radius: 999px;
+  background: rgba(28, 26, 41, .05);
+  font-size: .9rem;
+}
+
+.frost-play .assignment-save-state.success {
+  background: rgba(79, 209, 168, .18);
+  color: #0f5c44;
+}
+
+.frost-play .assignment-complete-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+}

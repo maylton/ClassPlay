@@ -1,0 +1,280 @@
+/* ClassPlay — teacher classes (/classes, /classes/[id]) on the frosted-glass
+   foundation (glass.css). Components keep their classes; this re-skins them. */
+
+.frost-page .classes-workspace {
+  width: min(var(--fx-max), 100% - 2 * var(--fx-gutter));
+  margin: clamp(1.4rem, 3vw, 2.4rem) auto 0;
+  padding: 0 0 5rem;
+  background: transparent;
+  color: var(--cp-ink);
+  font-family: var(--fx-font);
+}
+
+.frost-page .classes-workspace :is(h1, h2, h3, p) {
+  margin: 0;
+}
+
+.frost-page .classes-workspace .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--cp-ink-soft);
+  font-weight: 700;
+  font-size: .76rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.frost-page .classes-workspace .eyebrow::before {
+  content: "";
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: var(--cp-lime);
+  box-shadow: 0 0 0 4px rgba(182, 234, 74, .3);
+}
+
+/* Glass surfaces. */
+.frost-page :is(.classes-hero, .class-detail-hero, .class-create-panel, .class-card, .classes-empty, .assignment-form, .assignment-card, .class-member-list, .class-removed-members) {
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  color: var(--cp-ink);
+}
+
+/* Heroes: light glass instead of the solid violet band. */
+.frost-page :is(.classes-hero, .class-detail-hero) {
+  align-items: end;
+  gap: 1.5rem;
+  margin-bottom: 1.4rem;
+  padding: clamp(1.6rem, 4vw, 2.8rem);
+  border-radius: 32px;
+}
+
+.frost-page :is(.classes-hero, .class-detail-hero) > div {
+  display: grid;
+  gap: .7rem;
+}
+
+.frost-page :is(.classes-hero, .class-detail-hero) h1 {
+  color: var(--cp-ink);
+  font-stretch: 108%;
+  font-weight: 850;
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  line-height: 1.02;
+  letter-spacing: -.045em;
+}
+
+.frost-page :is(.classes-hero, .class-detail-hero) p {
+  max-width: 44rem;
+  color: var(--cp-ink-soft);
+}
+
+.frost-page :is(.classes-hero, .class-detail-hero) .eyebrow {
+  color: var(--cp-ink-soft);
+}
+
+/* The class key: a large code tile. */
+.frost-page .class-key-panel {
+  border: 1px solid var(--glass-line);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, .82);
+  box-shadow: none;
+  color: var(--cp-ink);
+}
+
+.frost-page .class-key-panel strong {
+  color: var(--cp-ink);
+  font-stretch: 112%;
+  font-weight: 900;
+  letter-spacing: .12em;
+}
+
+.frost-page .class-key-panel :is(small, span) {
+  color: var(--cp-ink-soft);
+}
+
+/* Create class form. */
+.frost-page .class-create-panel {
+  margin-bottom: 1.2rem;
+  padding: clamp(1.2rem, 3vw, 1.8rem);
+  border-radius: 28px;
+}
+
+.frost-page :is(.class-create-panel, .assignment-form) label {
+  display: grid;
+  gap: .35rem;
+}
+
+.frost-page :is(.class-create-panel, .assignment-form) label > span {
+  color: var(--cp-ink-soft);
+  font-weight: 650;
+  font-size: .8rem;
+}
+
+.frost-page :is(.class-create-panel, .assignment-form) :is(input, select, textarea) {
+  min-height: 2.8rem;
+  padding: .6rem .9rem;
+  border: 1px solid rgba(28, 26, 41, .12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .92);
+  color: var(--cp-ink);
+  font: 500 .98rem var(--fx-font);
+}
+
+.frost-page :is(.class-create-panel, .assignment-form) :is(input, select, textarea):focus {
+  border-color: var(--cp-violet);
+  outline: 0;
+  box-shadow: 0 0 0 4px rgba(106, 90, 224, .15);
+}
+
+/* Section headings. */
+.frost-page .classes-workspace :is(.section-toolbar, .class-section-heading) h2 {
+  font-stretch: 108%;
+  font-weight: 850;
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  letter-spacing: -.04em;
+}
+
+.frost-page .classes-workspace :is(.section-subcopy, .class-section-heading p) {
+  color: var(--cp-ink-soft);
+}
+
+/* Class cards: year + status, name, key, numbers. */
+.frost-page .class-card-grid {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.frost-page .class-card {
+  display: grid;
+  gap: .6rem;
+  padding: 1.2rem;
+  border-radius: 26px;
+  text-decoration: none;
+  transition: transform .3s var(--fx-ease), box-shadow .3s var(--fx-ease);
+}
+
+.frost-page .class-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, .82);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.frost-page .class-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+}
+
+.frost-page .class-card-top small {
+  color: var(--cp-ink-soft);
+  font-weight: 650;
+}
+
+.frost-page .class-status {
+  padding: .2rem .6rem;
+  border-radius: 999px;
+  background: rgba(28, 26, 41, .06);
+  color: var(--cp-ink-soft);
+  font-weight: 650;
+  font-size: .76rem;
+}
+
+.frost-page .class-status.open {
+  background: rgba(79, 209, 168, .2);
+  color: #0f6b4e;
+}
+
+.frost-page .class-card h3 {
+  font-stretch: 106%;
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: -.03em;
+}
+
+.frost-page .class-code-preview {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: .6rem .8rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .75);
+}
+
+.frost-page .class-code-preview span {
+  color: var(--cp-ink-soft);
+  font-size: .8rem;
+}
+
+.frost-page .class-code-preview strong {
+  font-stretch: 112%;
+  font-weight: 900;
+  letter-spacing: .12em;
+}
+
+.frost-page .class-card-metrics {
+  display: flex;
+  gap: 1rem;
+  color: var(--cp-ink-soft);
+  font-size: .88rem;
+}
+
+.frost-page .class-card-metrics b {
+  color: var(--cp-ink);
+}
+
+.frost-page .classes-empty {
+  display: grid;
+  justify-items: center;
+  gap: .6rem;
+  padding: 2.4rem 1.4rem;
+  border-radius: 28px;
+  text-align: center;
+}
+
+.frost-page .classes-empty p {
+  color: var(--cp-ink-soft);
+}
+
+/* Class detail. */
+.frost-page .class-detail-back a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin-bottom: .8rem;
+  padding: .45rem .9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .75);
+  color: var(--cp-ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.frost-page .assignment-form,
+.frost-page .assignment-card,
+.frost-page .class-member-list,
+.frost-page .class-removed-members {
+  border-radius: 24px;
+}
+
+.frost-page .assignment-card-icon {
+  border-radius: 16px;
+  background: linear-gradient(150deg, #7b6cf0, #b3a9ff);
+  color: #fff;
+}
+
+.frost-page .assignment-progress {
+  border-radius: 99px;
+  background: rgba(106, 90, 224, .12);
+}
+
+.frost-page .class-member-row {
+  border-radius: 14px;
+}
+
+.frost-page .class-member-row:hover {
+  background: rgba(255, 255, 255, .6);
+}

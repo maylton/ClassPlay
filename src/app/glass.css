@@ -308,6 +308,45 @@ body:has(.frost-page) {
   background: #b33b22;
 }
 
+/* Legacy `.button` elements on frosted pages take the pill style. The
+   Classroom Studio theme sets these with !important, so this does too. */
+.frost-page .button {
+  border-radius: 999px !important;
+  font-family: var(--fx-font);
+  font-weight: 700;
+}
+
+.frost-page .button-primary,
+.frost-page .button-dark {
+  border: 0 !important;
+  background: var(--cp-violet) !important;
+  color: #fff !important;
+  box-shadow: 0 12px 26px -12px rgba(106, 90, 224, .8) !important;
+}
+
+.frost-page .button-dark {
+  background: var(--cp-ink) !important;
+  box-shadow: none !important;
+}
+
+.frost-page .button-primary:hover {
+  background: var(--cp-violet-deep) !important;
+  box-shadow: 0 16px 32px -12px rgba(106, 90, 224, .9) !important;
+}
+
+.frost-page .button-primary:disabled {
+  background: rgba(28, 26, 41, .1) !important;
+  color: rgba(28, 26, 41, .45) !important;
+  box-shadow: none !important;
+}
+
+.frost-page .button-soft {
+  border: 1px solid var(--glass-line) !important;
+  background: rgba(255, 255, 255, .82) !important;
+  color: var(--cp-ink) !important;
+  box-shadow: none !important;
+}
+
 /* Round icon-only button (overflow menus, secondary actions). */
 .fx-icon-btn {
   display: inline-grid;
