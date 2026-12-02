@@ -544,3 +544,276 @@
     animation: none !important;
   }
 }
+
+
+/* ==========================================================================
+   Letter-tile labyrinth
+   The maze is built from small letter tiles on an ink floor. The player is a
+   text cursor, the monsters are typos (a spell-check squiggle, a stray
+   asterisk, a strike-through) and the portals are word plaques.
+   Visual layer only: layout and sizing rules above are unchanged.
+   ========================================================================== */
+.advanced-maze .maze-shell {
+  padding: clamp(.7rem, 1.4vw, 1rem);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, .05);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 30px 60px -36px rgba(0, 0, 0, .9);
+  backdrop-filter: blur(24px) saturate(150%);
+}
+
+.advanced-maze .maze-map-label span {
+  padding: .25rem .65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  color: rgba(255, 255, 255, .72);
+  font-family: var(--fx-font, inherit);
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.advanced-maze .maze-board {
+  padding: 6px;
+  border: 0;
+  border-radius: 20px;
+  background:
+    radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1.3px) 0 0 / 14px 14px,
+    #17142b;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), inset 0 10px 30px rgba(0, 0, 0, .45);
+}
+
+/* Floor: a quiet breadcrumb trail. */
+.advanced-maze .maze-cell.path {
+  background: transparent;
+}
+
+.advanced-maze .maze-cell.path::after {
+  width: 3px;
+  height: 3px;
+  background: rgba(182, 234, 74, .35);
+}
+
+/* Walls: letter tiles. */
+.advanced-maze .maze-cell.wall {
+  margin: 1.5px;
+  border-radius: 22%;
+  background: linear-gradient(170deg, #3a3470, #2a2556 60%, #221e47);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    inset 0 -2px 0 rgba(0, 0, 0, .28),
+    0 2px 3px rgba(0, 0, 0, .35);
+}
+
+.advanced-maze .maze-cell.wall::before {
+  color: rgba(214, 208, 255, .24);
+  font-family: var(--fx-font, sans-serif);
+  font-stretch: 110%;
+  font-weight: 800;
+  font-size: clamp(.5rem, 1vw, .85rem);
+  line-height: 1;
+  text-transform: lowercase;
+}
+
+/* The wall letters spell greetings: hello hola ciao ola bonjour hallo. */
+.advanced-maze .maze-cell.wall:nth-child(28n + 1)::before { content: "h"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 2)::before { content: "e"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 3)::before { content: "l"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 4)::before { content: "l"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 5)::before { content: "o"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 6)::before { content: "h"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 7)::before { content: "o"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 8)::before { content: "l"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 9)::before { content: "a"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 10)::before { content: "c"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 11)::before { content: "i"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 12)::before { content: "a"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 13)::before { content: "o"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 14)::before { content: "o"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 15)::before { content: "l"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 16)::before { content: "a"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 17)::before { content: "b"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 18)::before { content: "o"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 19)::before { content: "n"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 20)::before { content: "j"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 21)::before { content: "o"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 22)::before { content: "u"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 23)::before { content: "r"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 24)::before { content: "h"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 25)::before { content: "a"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 26)::before { content: "l"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 27)::before { content: "l"; }
+.advanced-maze .maze-cell.wall:nth-child(28n + 28)::before { content: "o"; }
+
+
+/* Portals: frosted word plaques. */
+.advanced-maze .maze-portal b {
+  border: 1px solid rgba(255, 255, 255, .85);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 0 0 4px rgba(111, 188, 255, .18), 0 14px 28px -12px rgba(0, 0, 0, .8);
+  color: var(--cp-ink, #1c1a29);
+  font-family: var(--fx-font, inherit);
+  font-weight: 800;
+  letter-spacing: -.01em;
+  text-shadow: none;
+}
+
+.advanced-maze .maze-portal.correct b {
+  border-color: #4fd1a8;
+  background: #dcf7ec;
+  box-shadow: 0 0 0 5px rgba(79, 209, 168, .3), 0 0 30px rgba(79, 209, 168, .45);
+  color: #0f5c44;
+}
+
+.advanced-maze .maze-portal.disabled b {
+  border: 1.5px dashed rgba(255, 255, 255, .3);
+  background: rgba(23, 20, 43, .85);
+  box-shadow: none;
+  color: rgba(255, 255, 255, .45);
+  letter-spacing: .14em;
+}
+
+/* Player: a blinking text cursor on a lime tile. */
+.advanced-maze .maze-player {
+  width: 66%;
+  height: 66%;
+  border: 0;
+  border-radius: 26%;
+  background: linear-gradient(160deg, #c8f26a, #a5e035);
+  box-shadow: 0 0 0 4px rgba(182, 234, 74, .22), 0 0 18px rgba(182, 234, 74, .55);
+  animation: none;
+}
+
+.advanced-maze .maze-player b {
+  font-size: 0;
+}
+
+.advanced-maze .maze-player span {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  right: auto;
+  bottom: auto;
+  width: 12%;
+  height: 56%;
+  border-radius: 2px;
+  background: #1c1a29;
+  transform: translateX(-50%);
+  animation: maze-caret 1s steps(1) infinite;
+}
+
+@keyframes maze-caret {
+  50% { opacity: 0; }
+}
+
+/* Monsters: typos. Each is a small tile with eyes and its own mark. */
+.advanced-maze .maze-monster {
+  width: 64%;
+  height: 64%;
+  border: 0;
+  border-radius: 28%;
+  clip-path: none;
+  filter: none;
+}
+
+.advanced-maze .maze-monster i {
+  top: 24%;
+  width: 20%;
+}
+
+.advanced-maze .maze-monster i::after {
+  background: #1c1a29;
+}
+
+.advanced-maze .maze-monster > span {
+  bottom: 14%;
+  width: 64%;
+  height: 16%;
+  border-radius: 0;
+  background: none;
+}
+
+/* Spell-check squiggle under a coral tile. */
+.advanced-maze .maze-monster.crawler {
+  background: linear-gradient(160deg, #ff9b82, #ff7656);
+  box-shadow: 0 0 16px rgba(255, 118, 86, .55);
+}
+
+.advanced-maze .maze-monster.crawler > span {
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='6'><path d='M0 4 Q3 0 6 4 T12 4' fill='none' stroke='%23ffffff' stroke-width='1.8'/></svg>") repeat-x center / auto 100%;
+}
+
+/* Stray asterisk on a sun tile. */
+.advanced-maze .maze-monster.spark {
+  width: 64%;
+  height: 64%;
+  background: linear-gradient(160deg, #ffe08a, #ffc53d);
+  box-shadow: 0 0 16px rgba(255, 197, 61, .6);
+}
+
+.advanced-maze .maze-monster.spark > span::before {
+  content: "*";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -38%);
+  color: #1c1a29;
+  font-family: var(--fx-font, sans-serif);
+  font-weight: 900;
+  font-size: clamp(.7rem, 1.4vw, 1.1rem);
+  line-height: 1;
+}
+
+/* Strike-through on a violet tile. */
+.advanced-maze .maze-monster.shade {
+  background: linear-gradient(160deg, #a99fff, #7b6cf0);
+  box-shadow: 0 0 18px rgba(123, 108, 240, .6);
+}
+
+.advanced-maze .maze-monster.shade::after {
+  display: none;
+}
+
+.advanced-maze .maze-monster.shade > span {
+  top: 52%;
+  bottom: auto;
+  height: 9%;
+  border-radius: 99px;
+  background: #fff;
+}
+
+/* D-pad: dark glass keys. */
+.advanced-maze .maze-dpad button {
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .08);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .08) inset;
+  backdrop-filter: blur(18px);
+}
+
+.advanced-maze .maze-dpad button:hover:not(:disabled) {
+  border-color: rgba(182, 234, 74, .7);
+  background: rgba(182, 234, 74, .14);
+}
+
+.advanced-maze .maze-dpad .center {
+  border-color: transparent;
+  background: transparent;
+  color: rgba(182, 234, 74, .6);
+}
+
+.advanced-maze .maze-feedback span {
+  font-family: var(--fx-font, inherit);
+  font-weight: 700;
+}
+
+.advanced-maze .maze-feedback .correct {
+  background: #dcf7ec;
+  color: #0f5c44;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .advanced-maze .maze-player span {
+    animation: none;
+  }
+}
