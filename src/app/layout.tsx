@@ -20,7 +20,6 @@ import "./phrase-forge.css";
 import "./tower-stack.css";
 import "./tower-stack-polish.css";
 import "./word-hunt.css";
-import "./word-hunt-difficulty.css";
 import "./typing-rush.css";
 import "./echo-chain.css";
 import "./word-maze.css";

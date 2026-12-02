@@ -731,14 +731,14 @@ html:has(.frost-night) {
 }
 
 /* Arena frames: softer edges, deeper shadow, same inner world. */
-.frost-night :is(.boss-arena, .bubble-arena, .space-arena, .maze-shell, .hunt-board-shell, .echo-board-shell, .typing-rush-card, .forge-heat-panel) {
+.frost-night :is(.boss-arena, .bubble-arena, .space-arena, .maze-shell, .echo-board-shell, .typing-rush-card, .forge-heat-panel) {
   border-color: rgba(255, 255, 255, .12) !important;
   border-radius: 28px;
   box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 30px 60px -36px rgba(0, 0, 0, .9);
 }
 
 /* Question cards that sit on the worlds: the light frosted sheet. */
-.frost-night :is(.boss-question-card, .space-question, .maze-question, .hunt-clue-panel) {
+.frost-night :is(.boss-question-card, .space-question, .maze-question) {
   border: 1px solid rgba(255, 255, 255, .7) !important;
   border-radius: 24px !important;
   background: rgba(255, 255, 255, .92) !important;
@@ -803,4 +803,9 @@ html:has(.frost-night) {
   .frost-play .choice-grid button {
     transition: none;
   }
+}
+
+/* Matching: clear space between the clue and answer columns. */
+.frost-play .matching-board {
+  column-gap: clamp(2rem, 7vw, 5.5rem);
 }
