@@ -1,8 +1,8 @@
 # ClassPlay visual system
 
-ClassPlay uses **Frosted words**: light frosted-glass panels over a fixed layer of huge greetings in the languages ClassPlay supports. The glass blurs the product's own raw material instead of generic gradient blobs.
+ClassPlay uses **Frosted glass**: light frosted-glass panels over a fixed layer of soft colour glows in the ClassPlay palette (lime, sky, violet, coral, sun). LangSpot uses the same language with its own palette.
 
-## Frosted words
+## Frosted glass
 
 Every screen uses it: landing, library, editor, Community, game hub and games, homework, classes, student area, sign-in, account and live rooms.
 

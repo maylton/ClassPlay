@@ -3,9 +3,8 @@
    library, community…). Page files (landing.css, library.css, community.css)
    only add layout on top of these tokens and primitives.
 
-   The idea: light panels of frosted glass. What the glass blurs is not a random
-   gradient but the raw material of the product — huge greetings in the
-   languages ClassPlay supports, drifting on a fixed layer (<FrostBackdrop />). */
+   The idea: light panels of frosted glass over soft colour glows in the
+   ClassPlay palette, drifting on a fixed layer (<FrostBackdrop />). */
 
 :root {
   --cp-violet: #6a5ae0;
@@ -140,7 +139,7 @@ body:has(.frost-page) {
 }
 
 /* --------------------------------------------------------------------------
-   Backdrop: greetings the glass blurs
+   Backdrop: colour glows the glass blurs
    -------------------------------------------------------------------------- */
 .frost-backdrop {
   position: fixed;
@@ -152,27 +151,21 @@ body:has(.frost-page) {
 
 .frost-backdrop span {
   position: absolute;
-  font-family: var(--fx-font);
-  font-stretch: 112%;
-  font-weight: 900;
-  font-size: clamp(6rem, 17vw, 17rem);
-  line-height: 1;
-  letter-spacing: -.04em;
-  white-space: nowrap;
-  opacity: .5;
+  width: 46vmax;
+  height: 46vmax;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: .42;
   animation: fx-drift 38s ease-in-out infinite alternate;
 }
 
-.frost-backdrop span:nth-child(1) { top: -4%; left: -6%; color: var(--cp-lime); }
-.frost-backdrop span:nth-child(2) { top: 6%; right: -8%; color: var(--cp-sky); animation-duration: 44s; animation-delay: -12s; }
-.frost-backdrop span:nth-child(3) { top: 34%; left: 22%; color: var(--cp-violet); opacity: .3; animation-duration: 52s; }
-.frost-backdrop span:nth-child(4) { top: 48%; right: -14%; color: var(--cp-coral); animation-duration: 41s; animation-delay: -20s; }
-.frost-backdrop span:nth-child(5) { top: 64%; left: -10%; color: var(--cp-sun); animation-duration: 47s; animation-delay: -6s; }
-.frost-backdrop span:nth-child(6) { top: 80%; left: 34%; color: var(--cp-mint); animation-duration: 36s; animation-delay: -16s; }
-.frost-backdrop span:nth-child(7) { top: 22%; left: 58%; color: var(--cp-coral); opacity: .28; font-size: clamp(4rem, 10vw, 10rem); animation-duration: 55s; }
-.frost-backdrop span:nth-child(8) { top: 88%; right: -6%; color: var(--cp-violet); opacity: .3; font-size: clamp(4rem, 9vw, 9rem); animation-duration: 49s; animation-delay: -30s; }
+.frost-backdrop span:nth-child(1) { top: -14vmax; left: -10vmax; background: var(--cp-lime); }
+.frost-backdrop span:nth-child(2) { top: -8vmax; right: -14vmax; background: var(--cp-sky); animation-duration: 44s; animation-delay: -12s; }
+.frost-backdrop span:nth-child(3) { top: 38%; left: 30%; width: 34vmax; height: 34vmax; background: var(--cp-violet); opacity: .26; animation-duration: 52s; }
+.frost-backdrop span:nth-child(4) { bottom: -16vmax; right: -8vmax; background: var(--cp-coral); opacity: .32; animation-duration: 41s; animation-delay: -20s; }
+.frost-backdrop span:nth-child(5) { bottom: -18vmax; left: -12vmax; background: var(--cp-sun); opacity: .36; animation-duration: 47s; animation-delay: -6s; }
 
-/* A thin frosted wash keeps the words soft where no panel sits on them. */
+/* A thin frosted wash keeps the glows soft where no panel sits on them. */
 .frost-backdrop::after {
   content: "";
   position: absolute;
