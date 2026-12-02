@@ -136,11 +136,12 @@ export function GameHub({ activityId, practice = false }: { activityId: string; 
     const GameComponent = GAME_COMPONENTS[mode];
     const common = { activity, onComplete: (score: number, correct: number, total: number) => complete(mode, score, correct, total) };
     const gameKey = `${mode}-${runKey}`;
-    // Classic modes wear the frosted identity; Arcade worlds keep their own art for now.
-    const frosted = !isArcadeMode(mode);
+    // Every mode plays on the frosted page; Arcade modes use its night variant so
+    // their dark game worlds (space, boss, forge, city) keep their contrast.
+    const arcade = isArcadeMode(mode);
     return (
-      <main className={`play-screen ${isArcadeMode(mode) ? "arcade-play-screen" : ""} ${practice ? "student-practice-play" : ""} ${frosted ? "frost-page frost-play" : ""}`}>
-        {frosted && <FrostBackdrop />}
+      <main className={`play-screen frost-page frost-play ${arcade ? "arcade-play-screen frost-night" : ""} ${practice ? "student-practice-play" : ""}`}>
+        <FrostBackdrop />
         <header className="play-header">
           {practice ? <Link className="play-brand" href="/"><b>C</b><span>ClassPlay</span></Link> : <button className="play-brand" onClick={() => setMode(null)}><b>C</b><span>ClassPlay</span></button>}
           <div className="play-title"><small>{practice ? "Student practice" : GAME_MODE_CATALOG[mode].name}</small><strong>{activity.title}</strong></div>

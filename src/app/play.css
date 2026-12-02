@@ -652,6 +652,108 @@ a.hub-action:hover {
 }
 
 /* ==========================================================================
+   Night variant (Arcade modes)
+   The same glass system with the lights down. Each game keeps its own world
+   art; only the shared shell, HUD, question cards and arena frames change.
+   ========================================================================== */
+html:has(.frost-night) {
+  background: #121022 !important;
+}
+
+.frost-night {
+  color: #fff;
+}
+
+.frost-night .frost-backdrop span {
+  opacity: .55;
+}
+
+.frost-night .frost-backdrop::after {
+  background: rgba(18, 16, 34, .72);
+  backdrop-filter: blur(18px);
+}
+
+.frost-night .play-header {
+  background: rgba(255, 255, 255, .07) !important;
+  border-color: rgba(255, 255, 255, .14) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .08) inset, 0 18px 40px -24px rgba(0, 0, 0, .8) !important;
+  color: #fff;
+}
+
+.frost-night .play-brand,
+.frost-night .play-title strong {
+  color: #fff !important;
+}
+
+.frost-night .play-title small {
+  color: var(--cp-lime) !important;
+}
+
+.frost-night .play-header .button-soft {
+  background: #fff !important;
+  color: var(--cp-ink) !important;
+}
+
+.frost-night .icon-settings-button {
+  background: rgba(255, 255, 255, .1) !important;
+  border-color: rgba(255, 255, 255, .16) !important;
+  color: #fff;
+}
+
+/* One typeface across every Arcade world (icon glyphs use ::before). */
+.frost-night .play-canvas :is(h1, h2, h3, h4, p, small, strong, b, span, button, label, input, kbd, em) {
+  font-family: var(--fx-font);
+}
+
+.frost-night .play-canvas :is(h1, h2, h3) {
+  font-stretch: 108%;
+  letter-spacing: -.035em;
+}
+
+/* HUD stats: dark glass pills. */
+.frost-night .arcade-hud > div {
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 20px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset;
+  backdrop-filter: blur(24px) saturate(150%);
+}
+
+.frost-night .arcade-hud small {
+  color: rgba(255, 255, 255, .62);
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.frost-night .arcade-hud strong {
+  font-stretch: 108%;
+  font-weight: 850;
+}
+
+/* Arena frames: softer edges, deeper shadow, same inner world. */
+.frost-night :is(.boss-arena, .bubble-arena, .space-arena, .maze-shell, .hunt-board-shell, .echo-board-shell, .typing-rush-card, .forge-heat-panel) {
+  border-color: rgba(255, 255, 255, .12) !important;
+  border-radius: 28px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 30px 60px -36px rgba(0, 0, 0, .9);
+}
+
+/* Question cards that sit on the worlds: the light frosted sheet. */
+.frost-night :is(.boss-question-card, .space-question, .maze-question, .hunt-clue-panel) {
+  border: 1px solid rgba(255, 255, 255, .7) !important;
+  border-radius: 24px !important;
+  background: rgba(255, 255, 255, .92) !important;
+  box-shadow: 0 20px 50px -28px rgba(0, 0, 0, .8) !important;
+  backdrop-filter: var(--glass-blur);
+  color: var(--cp-ink);
+}
+
+.frost-night .play-canvas .button-soft {
+  background: rgba(255, 255, 255, .1) !important;
+  border-color: rgba(255, 255, 255, .16) !important;
+  color: #fff !important;
+}
+
+/* ==========================================================================
    Responsive
    ========================================================================== */
 @media (max-width: 900px) {
