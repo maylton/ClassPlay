@@ -58,6 +58,31 @@ function extrasSummary(item: ActivityItem, showsHint: boolean) {
   return parts.join(" · ");
 }
 
+type PicturePreviewProps = {
+  refValue: string;
+  alt: string;
+  busy: boolean;
+  note: string;
+  onReplace: (file?: File) => void;
+  onRemove: () => void;
+};
+
+function PicturePreview({ refValue, alt, busy, note, onReplace, onRemove }: PicturePreviewProps) {
+  return (
+    <div className="pair-media-preview">
+      <div className="pair-media-preview-frame"><ActivityImage refValue={refValue} alt={alt} /></div>
+      <div className="pair-media-preview-copy">
+        <strong>{busy ? "Uploading image…" : "This is what students will see."}</strong>
+        <p>{note}</p>
+        <div className="pair-media-actions">
+          <label className="button button-soft button-small upload-button">Replace image<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" disabled={busy} onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ""; onReplace(file); }} /></label>
+          <button type="button" className="button button-soft button-small" onClick={onRemove} disabled={busy}><AppIcon name="trash3" /> Remove</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function ActivityEditor({ activityId }: { activityId?: string }) {
   const router = useRouter();
   const [draftId, setDraftId] = useState(activityId ?? createId("activity"));
@@ -349,10 +374,14 @@ export function ActivityEditor({ activityId }: { activityId?: string }) {
                         <button type="button" className={`pair-media-choice ${pairMediaMode === "text" ? "active" : ""}`} onClick={() => setPairMediaMode(item.id, "text")}><AppIcon name="fonts" /><b>Text</b><small>Text ↔ text</small></button>
                         {visualPair ? <button type="button" className={`pair-media-choice ${pairMediaMode === "image" ? "active" : ""}`} onClick={() => setPairMediaMode(item.id, "image")}><AppIcon name="image" /><b>Image</b><small>{pairMediaMode === "text" ? "Use saved image" : "Image ↔ text"}</small></button> : <label className={`pair-media-choice ${uploadingItem === item.id ? "busy" : ""}`}><AppIcon name="image" /><b>Image</b><small>Image ↔ text</small><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" disabled={uploadingItem === item.id} onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ""; void uploadImage(index, file); }} /></label>}
                       </div>
-                      {useVisualFirstSide ? <div className="pair-media-preview">
-                        <div className="pair-media-preview-frame"><ActivityImage refValue={item.imageUrl} alt={item.answer || item.prompt || `Item ${index + 1}`} /></div>
-                        <div className="pair-media-preview-copy"><strong>{uploadingItem === item.id ? "Uploading image…" : "This is what students will see."}</strong><p>The image becomes the first Memory card automatically. The matching word or text stays editable beside it.</p><div className="pair-media-actions"><label className="button button-soft button-small upload-button">Replace image<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" disabled={uploadingItem === item.id} onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ""; void uploadImage(index, file); }} /></label><button type="button" className="button button-soft button-small" onClick={() => void removeImage(index)} disabled={uploadingItem === item.id}><AppIcon name="trash3" /> Remove</button></div></div>
-                      </div> : visualPair ? <small className="field-help">Your saved image is still available. Choose <b>Image</b> to restore it before saving, or save in <b>Text</b> mode to remove it from the deck.</small> : <small className="field-help">Choose <b>Text</b> for text ↔ text, or upload an <b>Image</b> for image ↔ text. PNG, JPG, WebP or GIF up to 5 MB.</small>}
+                      {useVisualFirstSide ? <PicturePreview refValue={item.imageUrl ?? ""} alt={item.answer || item.prompt || `Item ${index + 1}`} busy={uploadingItem === item.id} note="The image becomes the first Memory card automatically. The matching word or text stays editable beside it." onReplace={(file) => void uploadImage(index, file)} onRemove={() => void removeImage(index)} />
+ : visualPair ? <small className="field-help">Your saved image is still available. Choose <b>Image</b> to restore it before saving, or save in <b>Text</b> mode to remove it from the deck.</small> : <small className="field-help">Choose <b>Text</b> for text ↔ text, or upload an <b>Image</b> for image ↔ text. PNG, JPG, WebP or GIF up to 5 MB.</small>}
+                    </div>}
+
+                    {!canChoosePairMedia && <div className="field field-wide pair-media-field">
+                      <span>Picture <em>(optional)</em></span>
+                      {visualPair ? <PicturePreview refValue={item.imageUrl ?? ""} alt={item.answer || item.prompt || `Item ${index + 1}`} busy={uploadingItem === item.id} note="Shown on the flashcard, as the picture clue in Word Hunt and on the Echo Chain tile. In Memory it takes the place of the prompt card." onReplace={(file) => void uploadImage(index, file)} onRemove={() => void removeImage(index)} />
+                        : <div className="item-picture-add"><label className={`button button-soft button-small upload-button ${uploadingItem === item.id ? "busy" : ""}`}><AppIcon name="image" /> {uploadingItem === item.id ? "Uploading…" : "Add picture"}<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" disabled={uploadingItem === item.id} onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ""; void uploadImage(index, file); }} /></label><small className="field-help">PNG, JPG, WebP or GIF up to 5 MB.</small></div>}
                     </div>}
 
                     {(contentFirst || needs.pair || needs.gap) && !useVisualFirstSide && <label className="field"><span>{promptLabel}</span><input value={isGeneratedImagePrompt(item.prompt) ? "" : item.prompt} onChange={(event) => updateItem(index, { prompt: event.target.value })} placeholder={contentFirst ? "e.g. A place where you borrow books" : needs.gap ? "wakes up" : "wake up"} />{needs.gap && <small className="field-help">For Gap Fill, use the word or expression that appears in the full sentence.</small>}</label>}

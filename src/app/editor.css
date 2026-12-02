@@ -477,6 +477,24 @@
   grid-column: 1 / -1;
 }
 
+.frost-page .pair-media-field > .pair-media-preview {
+  grid-column: 1 / -1;
+}
+
+/* Picture for decks that also use sentence modes: an add button or the preview. */
+.frost-page .item-picture-add {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+
+.frost-page .pair-media-field > span em {
+  font-style: normal;
+  font-weight: 500;
+  opacity: .65;
+}
+
 .frost-page .pair-media-preview {
   border: 0;
   border-radius: 18px;
