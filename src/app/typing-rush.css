@@ -1,101 +1,429 @@
+/* Typing Rush — a typewriter line against a burning fuse (light stage)
+   The answer is typed on a ruled line in large type, the timer is a strip that
+   burns down and changes colour, Submit and Enter are real keycaps and the
+   combo stacks up as small keys. Markup and logic are unchanged. */
+
 .typing-rush {
-  --rush-blue: #5b7cff;
-  --rush-cyan: #62e5ff;
-  --rush-violet: #9a72ff;
-  --rush-pink: #ff78b7;
-  --rush-ink: #10172f;
-  min-height: min(780px, calc(100vh - 120px));
-  border-radius: 30px;
-  padding: clamp(1rem,2.4vw,1.65rem);
+  --type-ink: #1c1a29;
+  --type-ink-soft: #57546a;
+  --type-violet: #6a5ae0;
+  --type-fuse: #34bf93;
+  --keycap: #fff;
+  --keycap-edge: #d9d5e8;
+  color: var(--type-ink);
+  font-family: var(--fx-font, inherit);
+}
+
+.typing-rush :is(h2, p) {
+  margin: 0;
+}
+
+/* The fuse turns warm as time runs out. */
+.typing-rush.danger-zone {
+  --type-fuse: #ff7656;
+}
+
+.typing-speed-tunnel {
+  display: none;
+}
+
+/* ==========================================================================
+   Stage: sheet + combo rail
+   ========================================================================== */
+.typing-rush-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px;
+  align-items: stretch;
+  gap: 1rem;
+  width: min(980px, 100%);
+  margin: 1rem auto 0;
+}
+
+.typing-rush .typing-rush-card {
+  position: relative;
+  display: grid;
+  gap: 1.1rem;
+  padding: clamp(1.3rem, 3vw, 2.2rem);
+  border: 1px solid var(--glass-line, #fff) !important;
+  border-radius: 30px !important;
+  background: rgba(255, 255, 255, .86) !important;
+  box-shadow: var(--glass-shadow, none) !important;
+  backdrop-filter: var(--glass-blur, none);
+}
+
+.typing-rush-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.typing-rush-heading > span {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--type-ink-soft);
+  font-weight: 700;
+  font-size: .74rem;
+  letter-spacing: .14em;
+}
+
+.typing-rush-heading > b {
+  padding: .22rem .65rem;
+  border-radius: 999px;
+  background: rgba(28, 26, 41, .06);
+  color: var(--type-ink-soft);
+  font-size: .78rem;
+}
+
+/* Fuse: a strip that burns down from the right, with a spark at its end. */
+.typing-timer-track {
+  position: relative;
+  height: 10px;
+  border-radius: 99px;
+  background: rgba(28, 26, 41, .07);
+}
+
+.typing-timer-track > span {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--type-fuse);
+  transition: width .25s linear, background .4s ease;
+}
+
+.typing-timer-track > span::after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffcf55;
+  box-shadow: 0 0 0 4px rgba(255, 207, 85, .35), 0 0 14px rgba(255, 160, 40, .7);
+  transform: translateY(-50%);
+}
+
+.typing-timer-copy {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: -.5rem;
+}
+
+.typing-timer-copy > span {
+  font-stretch: 108%;
+  font-weight: 850;
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.typing-rush.danger-zone .typing-timer-copy > span {
+  color: #c23f22;
+}
+
+.typing-timer-copy small {
+  color: var(--type-ink-soft);
+  font-size: .85rem;
+}
+
+/* Prompt */
+.typing-prompt-block {
+  display: grid;
+  justify-items: center;
+  gap: .5rem;
+  padding: .6rem 0 .2rem;
+  text-align: center;
+}
+
+.typing-prompt-block small {
+  color: var(--type-violet);
+  font-weight: 700;
+  font-size: .74rem;
+  letter-spacing: .14em;
+}
+
+.typing-prompt-block h2 {
+  font-stretch: 108%;
+  font-weight: 850;
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -.04em;
+}
+
+.typing-prompt-block > span {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  color: var(--type-ink-soft);
+}
+
+/* The answer line: large type on a ruled line, like paper in a typewriter. */
+.typing-answer-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1rem;
+}
+
+.typing-input-shell {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: 0 .2rem .35rem;
+  border: 0 !important;
+  border-bottom: 3px solid var(--type-ink) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--type-ink-soft);
+  font-size: 1.3rem;
+}
+
+.typing-input-shell:focus-within {
+  border-bottom-color: var(--type-violet) !important;
+}
+
+.typing-input-shell input {
+  flex: 1;
+  min-width: 0;
+  padding: .35rem 0;
+  border: 0 !important;
+  outline: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--type-ink);
+  caret-color: var(--type-violet);
+  font: 800 clamp(1.5rem, 3.2vw, 2.4rem) var(--fx-font, inherit);
+  font-stretch: 104%;
+  letter-spacing: -.01em;
+}
+
+.typing-input-shell input::placeholder {
+  color: rgba(28, 26, 41, .25);
+}
+
+/* Keycaps: Enter hint and Submit. */
+.typing-rush kbd,
+.typing-answer-form > button {
+  border: 1px solid var(--keycap-edge);
+  border-bottom-width: 4px;
+  background: var(--keycap);
+  color: var(--type-ink);
+  font-family: var(--fx-font, inherit);
+}
+
+.typing-input-shell kbd {
+  padding: .25rem .55rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: .72rem;
+  letter-spacing: .06em;
+}
+
+.typing-answer-form > button {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 3.4rem;
+  margin: 0;
+  padding: .7rem 1.4rem;
+  border-color: #4b3cc4;
+  border-radius: 16px;
+  background: var(--type-violet);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: transform .08s ease, border-bottom-width .08s ease;
+}
+
+.typing-answer-form > button:active:not(:disabled) {
+  transform: translateY(3px);
+  border-bottom-width: 1px;
+}
+
+.typing-answer-form > button:disabled {
+  border-color: var(--keycap-edge);
+  background: var(--keycap);
+  color: rgba(28, 26, 41, .35);
+  cursor: default;
+}
+
+.typing-answer-form.feedback-correct .typing-input-shell { border-bottom-color: #34bf93 !important; }
+.typing-answer-form.feedback-near .typing-input-shell { border-bottom-color: #ffc53d !important; }
+.typing-answer-form.feedback-wrong .typing-input-shell,
+.typing-answer-form.feedback-timeout .typing-input-shell { border-bottom-color: #ff7656 !important; }
+
+.typing-feedback {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .7rem .9rem;
+  border-radius: 14px;
+  background: rgba(28, 26, 41, .04);
+  color: var(--type-ink-soft);
+  font-size: .9rem;
+}
+
+.typing-feedback.feedback-correct { background: rgba(52, 191, 147, .16); color: #0f5c44; }
+.typing-feedback.feedback-near { background: rgba(255, 197, 61, .22); color: #7a5200; }
+.typing-feedback.feedback-wrong,
+.typing-feedback.feedback-timeout { background: rgba(255, 118, 86, .16); color: #9b2f17; }
+
+/* Combo: a column of small keys that fills up. */
+.typing-combo-rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .4rem;
+  padding: .6rem .5rem;
   overflow: hidden;
-  color: white;
+  border: 1px solid var(--glass-line, #fff);
+  border-radius: 22px;
+  background: var(--glass, rgba(255, 255, 255, .62));
+  box-shadow: var(--glass-shadow, none);
+  backdrop-filter: var(--glass-blur, none);
+}
+
+.typing-combo-rail > span {
+  width: 42px;
+  max-height: calc(100% - 4.6rem);
+  margin-bottom: .2rem;
+  border-radius: 8px;
   background:
-    radial-gradient(circle at 50% 10%, rgba(91,124,255,.26), transparent 28rem),
-    radial-gradient(circle at 84% 72%, rgba(154,114,255,.15), transparent 26rem),
-    linear-gradient(155deg,#10162d,#131b3a 48%,#0e1429);
+    repeating-linear-gradient(180deg, transparent 0 4px, #ffd666 4px 26px, #e7b43a 26px 30px);
+  transition: height .4s var(--fx-ease, ease);
 }
 
-.typing-rush .arcade-hud > div { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.1); }
-.typing-rush .arcade-hud small { color: #9ca9d0; }
-.typing-rush .arcade-hud strong { color: white; }
+.typing-combo-rail > b {
+  font-stretch: 108%;
+  font-weight: 850;
+  font-size: 1.3rem;
+}
 
-.typing-rush-stage { position: relative; min-height: 560px; display: grid; place-items: center; padding: clamp(1rem,3vw,2.6rem) clamp(1rem,7vw,5rem); isolation: isolate; }
-.typing-speed-tunnel { position: absolute; inset: 2% 3%; overflow: hidden; border-radius: 28px; opacity: .72; pointer-events: none; z-index: -1; }
-.typing-speed-tunnel::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 52%,transparent 0 23%,rgba(98,229,255,.06) 24% 25%,transparent 26% 35%,rgba(91,124,255,.08) 36% 37%,transparent 38% 100%); transform: perspective(600px) rotateX(64deg) scale(1.7); }
-.typing-speed-tunnel i { position: absolute; left: 50%; top: 50%; width: 3px; height: 46%; transform-origin: 50% 0; border-radius: 99px; background: linear-gradient(to bottom,rgba(98,229,255,.7),transparent); animation: typing-ray 1.3s linear infinite; }
-.typing-speed-tunnel i:nth-child(1) { transform: rotate(25deg); }
-.typing-speed-tunnel i:nth-child(2) { transform: rotate(84deg); animation-delay: -.3s; }
-.typing-speed-tunnel i:nth-child(3) { transform: rotate(145deg); animation-delay: -.6s; }
-.typing-speed-tunnel i:nth-child(4) { transform: rotate(205deg); animation-delay: -.9s; }
-.typing-speed-tunnel i:nth-child(5) { transform: rotate(264deg); animation-delay: -.15s; }
-.typing-speed-tunnel i:nth-child(6) { transform: rotate(326deg); animation-delay: -.75s; }
+.typing-combo-rail > small {
+  color: var(--type-ink-soft);
+  font-weight: 700;
+  font-size: .62rem;
+  letter-spacing: .14em;
+}
 
-.typing-rush-card { width: min(760px,100%); border: 1px solid rgba(255,255,255,.13); border-radius: 28px; padding: clamp(1.15rem,3vw,2rem); background: rgba(15,21,48,.88); backdrop-filter: blur(14px); box-shadow: 0 28px 80px rgba(2,6,22,.38); }
-.typing-rush-heading { display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
-.typing-rush-heading > span { display: inline-flex; align-items: center; gap: .4rem; color: #aeb9df; font-size: .67rem; font-weight: 950; letter-spacing: .1em; }
-.typing-rush-heading b { border-radius: 999px; padding: .42rem .62rem; color: #c8d2f5; background: rgba(255,255,255,.07); font-size: .68rem; }
-.typing-timer-track { height: 10px; overflow: hidden; margin-top: 1rem; border-radius: 999px; background: rgba(255,255,255,.075); box-shadow: inset 0 1px 2px rgba(0,0,0,.2); }
-.typing-timer-track > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,var(--rush-cyan),var(--rush-blue) 55%,var(--rush-violet)); box-shadow: 0 0 20px rgba(98,229,255,.22); transition: width .1s linear; }
-.typing-rush.danger-zone .typing-timer-track > span { background: linear-gradient(90deg,#ffb064,#ff6687); box-shadow: 0 0 20px rgba(255,102,135,.26); }
-.typing-timer-copy { display: flex; align-items: center; justify-content: space-between; gap: .7rem; margin-top: .45rem; }
-.typing-timer-copy > span { font-size: .76rem; font-weight: 950; color: #d8def6; }
-.typing-timer-copy small { color: #7f8db8; font-size: .65rem; }
+.typing-rush .arcade-key-help {
+  margin-top: 1rem;
+  text-align: center;
+}
 
-.typing-prompt-block { margin: clamp(1.4rem,4vw,2.35rem) 0 1.25rem; text-align: center; }
-.typing-prompt-block > small { color: var(--rush-cyan); font-size: .66rem; font-weight: 950; letter-spacing: .12em; }
-.typing-prompt-block h2 { margin: .65rem auto; max-width: 680px; font-size: clamp(1.8rem,4vw,3.4rem); line-height: 1.04; letter-spacing: -.05em; }
-.typing-prompt-block > span { display: inline-flex; align-items: center; gap: .4rem; color: #9eacd4; font-size: .75rem; }
+/* ==========================================================================
+   Finish
+   ========================================================================== */
+.typing-finish-shell {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1rem;
+  min-height: 70vh;
+  padding: 1rem;
+}
 
-.typing-answer-form { display: grid; grid-template-columns: 1fr auto; gap: .7rem; }
-.typing-input-shell { height: 62px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .7rem; padding: 0 .85rem; border: 2px solid rgba(129,151,255,.26); border-radius: 18px; background: rgba(255,255,255,.065); transition: border-color .16s ease, box-shadow .16s ease, background .16s ease; }
-.typing-input-shell:focus-within { border-color: var(--rush-cyan); box-shadow: 0 0 0 4px rgba(98,229,255,.08),0 0 28px rgba(98,229,255,.08); background: rgba(255,255,255,.085); }
-.typing-input-shell > i, .typing-input-shell > svg { color: #8fa5f4; font-size: 1.1rem; }
-.typing-input-shell input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: white; font: inherit; font-size: clamp(1rem,2vw,1.22rem); font-weight: 800; }
-.typing-input-shell input::placeholder { color: #65729a; }
-.typing-input-shell kbd { border: 1px solid rgba(255,255,255,.12); border-bottom-width: 3px; border-radius: 8px; padding: .35rem .45rem; background: rgba(255,255,255,.08); color: #aeb9df; font-size: .58rem; font-weight: 900; }
-.typing-answer-form > button { min-width: 120px; border: 0; border-radius: 18px; padding: 0 1.1rem; background: linear-gradient(135deg,var(--rush-cyan),#7892ff); color: #0d1738; display: inline-flex; align-items: center; justify-content: center; gap: .42rem; font-size: .74rem; font-weight: 950; cursor: pointer; box-shadow: 0 12px 28px rgba(65,104,255,.2); }
-.typing-answer-form > button:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
-.typing-answer-form > button:disabled { opacity: .5; cursor: default; }
-.typing-answer-form.feedback-correct .typing-input-shell { border-color: #4be0a0; background: rgba(75,224,160,.09); }
-.typing-answer-form.feedback-near .typing-input-shell, .typing-answer-form.feedback-wrong .typing-input-shell { border-color: #ffb064; }
+.typing-final-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: min(650px, 100%);
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--glass-line, #fff);
+  border-radius: 22px;
+  background: var(--glass, rgba(255, 255, 255, .7));
+  box-shadow: var(--glass-shadow, none);
+  backdrop-filter: var(--glass-blur, none);
+  color: #1c1a29;
+}
 
-.typing-feedback { min-height: 58px; margin-top: .75rem; display: flex; align-items: center; justify-content: center; gap: .55rem; border-radius: 15px; padding: .7rem .9rem; color: #8f9bc3; background: rgba(255,255,255,.035); font-size: .73rem; }
-.typing-feedback.feedback-correct { color: #c9f9df; background: rgba(75,224,160,.1); }
-.typing-feedback.feedback-near { color: #ffe1b7; background: rgba(255,176,100,.09); }
-.typing-feedback.feedback-wrong, .typing-feedback.feedback-timeout { color: #ffd1dc; background: rgba(255,102,135,.08); }
+.typing-final-banner > span {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid #d9d5e8;
+  border-bottom-width: 4px;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 1.3rem;
+}
 
-.typing-combo-rail { position: absolute; right: clamp(.2rem,2vw,1.3rem); top: 14%; bottom: 14%; width: 34px; border-radius: 999px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.08); overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: .55rem; }
-.typing-combo-rail > span { position: absolute; inset: auto 0 0; border-radius: 999px; background: linear-gradient(to top,var(--rush-violet),var(--rush-cyan)); opacity: .33; transition: height .25s ease; }
-.typing-combo-rail b, .typing-combo-rail small { position: relative; z-index: 1; }
-.typing-combo-rail b { font-size: .68rem; }
-.typing-combo-rail small { margin-top: .18rem; writing-mode: vertical-rl; transform: rotate(180deg); color: #7885ad; font-size: .48rem; letter-spacing: .08em; font-weight: 900; }
-.typing-rush .arcade-key-help { color: #7f8bb2; }
-.typing-rush .arcade-key-help kbd { color: #dbe2ff; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.1); }
+.typing-final-banner small {
+  display: block;
+  color: #57546a;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
 
-.typing-finish-shell { min-height: 70vh; display: grid; place-items: center; align-content: center; gap: 1rem; padding: 2rem; border-radius: 30px; background: radial-gradient(circle at 50% 0,rgba(91,124,255,.24),transparent 28rem),#10162d; }
-.typing-final-banner { width: min(620px,100%); display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; border-radius: 21px; color: white; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); }
-.typing-final-banner > span { width: 3.2rem; height: 3.2rem; display: grid; place-items: center; border-radius: 16px; background: var(--rush-cyan); color: var(--rush-ink); font-size: 1.45rem; }
-.typing-final-banner small { display: block; color: #9ca9d0; font-weight: 950; letter-spacing: .12em; }
-.typing-final-banner strong { display: block; margin-top: .18rem; font-size: 1.25rem; }
-.typing-final-banner p { margin: .2rem 0 0; color: #9ca9d0; font-size: .75rem; }
+.typing-final-banner strong {
+  display: block;
+  margin-top: .15rem;
+  font-stretch: 106%;
+  font-size: 1.3rem;
+}
 
-@keyframes typing-ray { 0% { opacity: 0; height: 10%; } 35% { opacity: .65; } 100% { opacity: 0; height: 60%; } }
-.typing-rush.reduced-motion .typing-speed-tunnel i { animation: none !important; }
-.typing-rush.reduced-motion .typing-timer-track > span, .typing-rush.reduced-motion .typing-combo-rail > span { transition: none !important; }
+.typing-final-banner p {
+  margin: .15rem 0 0;
+  color: #57546a;
+  font-size: .85rem;
+}
 
+/* ==========================================================================
+   Responsive and motion
+   ========================================================================== */
 @media (max-width: 720px) {
-  .typing-rush-stage { padding: 1rem .2rem; }
-  .typing-answer-form { grid-template-columns: 1fr; }
-  .typing-answer-form > button { min-height: 50px; }
-  .typing-combo-rail { display: none; }
+  .typing-rush-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .typing-combo-rail {
+    flex-direction: row;
+    justify-content: center;
+    min-height: 0;
+  }
+
+  .typing-combo-rail > span {
+    display: none;
+  }
+
+  .typing-answer-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .typing-answer-form > button {
+    justify-content: center;
+  }
+
+  .typing-input-shell kbd {
+    display: none;
+  }
 }
 
-@media (max-width: 520px) {
-  .typing-rush { padding: .75rem; border-radius: 22px; }
-  .typing-rush-card { border-radius: 21px; padding: 1rem; }
-  .typing-rush-heading { align-items: flex-start; }
-  .typing-rush-heading > span { max-width: 70%; }
-  .typing-input-shell { height: 56px; }
-  .typing-input-shell kbd { display: none; }
-  .typing-timer-copy { align-items: flex-start; flex-direction: column; gap: .15rem; }
+.typing-rush.reduced-motion .typing-timer-track > span,
+.typing-rush.reduced-motion .typing-combo-rail > span {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-timer-track > span,
+  .typing-combo-rail > span {
+    transition: none;
+  }
+}
+
+/* The ruled line already shows focus; no extra box around the input. */
+.typing-input-shell input:focus,
+.typing-input-shell input:focus-visible {
+  outline: none;
 }

@@ -73,7 +73,6 @@ export const NIGHT_STAGE_MODES = [
   "boss-battle",
   "bubble-burst",
   "phrase-forge",
-  "typing-rush",
 ] as const satisfies readonly GameType[];
 
 export function playsOnNightStage(mode: GameType) {

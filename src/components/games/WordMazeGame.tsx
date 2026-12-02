@@ -16,6 +16,7 @@ import { playArcadeTone } from "@/lib/arcade-audio";
 import { getPlayableItemsForMode } from "@/lib/activity-intelligence";
 import { nextCommittedMazeMonsterStep } from "@/lib/maze-chase";
 import type { GameProps } from "./GameTypes";
+import { ClassPlayHero, type HeroDirection } from "./ClassPlayHero";
 import { CompletionCard } from "./CompletionCard";
 
 const MAX_LIVES = 3;
@@ -54,6 +55,13 @@ export function WordMazeGame({ activity, onComplete }: GameProps) {
 
   const [roundIndex, setRoundIndex] = useState(0);
   const [player, setPlayer] = useState<MazePosition>(() => firstLevel?.start ?? { x: 0, y: 0 });
+  const [heroDirection, setHeroDirection] = useState<HeroDirection>("right");
+  const [heroMoving, setHeroMoving] = useState(false);
+  const heroStopRef = useRef<number | null>(null);
+
+  useEffect(() => () => {
+    if (heroStopRef.current !== null) window.clearTimeout(heroStopRef.current);
+  }, []);
   const [monsters, setMonsters] = useState<MazeMonster[]>(() => cloneMonsters(firstLevel?.monsters ?? []));
   const [actorEpoch, setActorEpoch] = useState(0);
   const [score, setScore] = useState(0);
@@ -186,7 +194,12 @@ export function WordMazeGame({ activity, onComplete }: GameProps) {
     if (!round || !level || lockedRef.current || gameOverRef.current || finishedRef.current) return;
     const current = playerRef.current;
     const next = moveMazePlayer(current, direction, level.map);
+    setHeroDirection(direction);
     if (samePosition(next, current)) return;
+
+    setHeroMoving(true);
+    if (heroStopRef.current !== null) window.clearTimeout(heroStopRef.current);
+    heroStopRef.current = window.setTimeout(() => setHeroMoving(false), 260);
 
     playerRef.current = next;
     setPlayer(next);
@@ -338,7 +351,7 @@ export function WordMazeGame({ activity, onComplete }: GameProps) {
               className="maze-actor maze-player-actor"
               style={mazeActorStyle(player, mazeColumns, mazeRows, playerMoveMs)}
             >
-              <div className="maze-player" aria-label="ClassPlay player"><b>C</b><span /></div>
+              <div className="maze-player maze-hero" role="img" aria-label="ClassPlay hero"><ClassPlayHero direction={heroDirection} moving={heroMoving} reducedMotion={settings.reducedMotion} /></div>
             </div>
           </div>
         </div>

@@ -800,3 +800,30 @@
     padding: .7rem 1.1rem;
   }
 }
+
+/* The ClassPlay hero (canvas) replaces the cursor tile. It is drawn a little
+   larger than its cell so the cape and head read at projector distance. */
+/* Absolute and centred so the bigger hero never stretches its cell: actor
+   positions are computed from the cell's own height. */
+.advanced-maze .maze-actor .maze-player.maze-hero {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 135%;
+  height: 135%;
+  transform: translate(-50%, -54%);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  animation: none;
+}
+
+/* Absolutely positioned so the canvas never feeds back into its own size. */
+.maze-hero .classplay-hero {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
