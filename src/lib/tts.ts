@@ -22,6 +22,8 @@ const ENHANCED_VOICE = /(natural|enhanced|premium|neural|google|microsoft.*(aria
 const LOW_QUALITY_VOICE = /(compact|espeak|festival)/i;
 let speechRunId = 0;
 let lastCancelAt = 0;
+let speechUnlocked = false;
+let lastSpeechError = "";
 // Chrome garbage-collects an utterance that nothing references and then never
 // fires its end event; keep each one alive until it finishes.
 const liveUtterances = new Set<SpeechSynthesisUtterance>();
@@ -137,6 +139,25 @@ function cancelSynthesis(synth: SpeechSynthesis) {
   }
 }
 
+/**
+ * iOS Safari only lets speech start from inside a user gesture. Call this
+ * synchronously in a click handler, before any await, so later utterances in
+ * the same session are allowed to play.
+ */
+export function unlockSpeech() {
+  const synth = synthesis();
+  if (!synth || speechUnlocked) return;
+  speechUnlocked = true;
+  const primer = new SpeechSynthesisUtterance(" ");
+  primer.volume = 0;
+  speakNow(synth, primer);
+}
+
+/** The error code of the last failed utterance ("not-allowed", "network", …). */
+export function lastSpeechFailure() {
+  return lastSpeechError;
+}
+
 export function cancelEnglishSpeech() {
   speechRunId += 1;
   const synth = synthesis();
@@ -147,30 +168,62 @@ export function speakEnglish(text: string, lang: string = DEFAULT_LANGUAGE) {
   const synth = synthesis();
   const clean = text.trim();
   if (!synth || !clean) return false;
+  speechUnlocked = true;
   cancelEnglishSpeech();
   speakNow(synth, makeUtterance(clean, bestVoice(synth.getVoices(), lang), 0.9, lang));
   return true;
 }
 
-function speakSegment(text: string, voice: SpeechSynthesisVoice | null, rate: number, runId: number, lang: string) {
+const RETRYABLE_ERRORS = new Set(["interrupted", "canceled", "synthesis-failed", "audio-busy", "network", "synthesis-unavailable"]);
+
+/**
+ * Speaks one segment. A segment that fails is tried once more with the
+ * browser's default voice for the language: Chrome's online voices can stall
+ * or report a spurious interruption, while the local default keeps working.
+ * When a segment started but its end event never arrives, it counts as spoken
+ * once the synthesizer goes quiet.
+ */
+function speakSegment(text: string, voice: SpeechSynthesisVoice | null, rate: number, runId: number, lang: string, retried = false): Promise<boolean> {
   const synth = synthesis();
   if (!synth) return Promise.resolve(false);
   return new Promise<boolean>((resolve) => {
     const utterance = makeUtterance(text, voice, rate, lang);
+    const limit = Math.max(7000, (text.length * 140) / rate);
+    const startedAt = Date.now();
+    let started = false;
     let settled = false;
-    const finish = (success: boolean) => {
+    let timer = 0;
+
+    const settle = (result: boolean | Promise<boolean>) => {
       if (settled) return;
       settled = true;
-      window.clearTimeout(timeout);
-      resolve(success && runId === speechRunId);
+      window.clearTimeout(timer);
+      resolve(Promise.resolve(result).then((spoken) => spoken && runId === speechRunId));
     };
-    utterance.addEventListener("end", () => finish(true));
-    utterance.addEventListener("error", () => finish(false));
-    const words = text.split(/\s+/).filter(Boolean).length;
-    const timeout = window.setTimeout(() => {
+    const retry = () => {
+      if (retried || runId !== speechRunId) return settle(false);
       cancelSynthesis(synth);
-      finish(false);
-    }, Math.max(4500, words * 1100));
+      settle(speakSegment(text, null, rate, runId, lang, true));
+    };
+    const watch = () => {
+      if (settled) return;
+      const elapsed = Date.now() - startedAt;
+      if (started && !synth.speaking && !synth.pending) return settle(true);
+      if (started && elapsed < limit * 2) {
+        timer = window.setTimeout(watch, 400);
+        return;
+      }
+      retry();
+    };
+
+    utterance.addEventListener("start", () => { started = true; });
+    utterance.addEventListener("end", () => settle(true));
+    utterance.addEventListener("error", (event) => {
+      lastSpeechError = event.error;
+      if (runId !== speechRunId || event.error === "not-allowed" || !RETRYABLE_ERRORS.has(event.error)) return settle(false);
+      retry();
+    });
+    timer = window.setTimeout(watch, limit);
     speakNow(synth, utterance);
   });
 }
@@ -180,6 +233,8 @@ export async function speakEnglishSequence(texts: readonly string[], options: En
   const segments = texts.map((text) => text.trim()).filter(Boolean);
   if (!synth || !segments.length) return false;
 
+  unlockSpeech();
+  lastSpeechError = "";
   const lang = options.lang ?? DEFAULT_LANGUAGE;
   await prepareEnglishVoice(1200, lang);
   const voice = bestVoice(synth.getVoices(), lang);

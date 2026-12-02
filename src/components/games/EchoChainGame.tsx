@@ -17,6 +17,7 @@ import {
 } from "@/lib/echo-chain-engine";
 import {
   cancelEnglishSpeech,
+  lastSpeechFailure,
   prepareEnglishVoice,
   speakEnglishSequence,
 } from "@/lib/tts";
@@ -188,7 +189,9 @@ export function EchoChainGame({ activity, onComplete }: GameProps) {
     if (playRun !== playRunRef.current) return;
     setSpeakingIndex(-1);
     if (!spoken) {
-      setVoiceError(`The ${languageLabel(language)} voice stopped unexpectedly. Check this device's audio and try again.`);
+      setVoiceError(lastSpeechFailure() === "not-allowed"
+        ? "The browser blocked the audio. Tap Play sequence again to allow it."
+        : `The ${languageLabel(language)} voice did not finish. Check the volume and tap Play sequence again.`);
       setPhase("ready");
       return;
     }
