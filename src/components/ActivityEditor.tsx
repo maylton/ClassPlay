@@ -82,6 +82,8 @@ export function ActivityEditor({ activityId }: { activityId?: string }) {
   const [advancedItems, setAdvancedItems] = useState<Set<string>>(() => new Set());
   const [pairMediaModes, setPairMediaModes] = useState<Record<string, PairMediaMode>>({});
   const loadedRef = useRef(false);
+  // Bumped on every edit; an autosave only applies its result if nothing changed meanwhile.
+  const revisionRef = useRef(0);
 
   useEffect(() => {
     if (!activityId) { loadedRef.current = true; return; }
@@ -145,9 +147,13 @@ export function ActivityEditor({ activityId }: { activityId?: string }) {
     if (!activityId || !loadedRef.current || !dirty) return;
     if (!activityDraft.title || !activityDraft.enabledGames.length || modeErrors.length) return;
     const timer = window.setTimeout(() => {
+      const revision = revisionRef.current;
       setSaveState("saving");
       void saveActivity(activityDraft).then((saved) => {
         setDraftId(saved.id);
+        // Edits typed while the request was in flight are newer than the saved copy:
+        // keep them (and stay dirty) so the next autosave sends them.
+        if (revision !== revisionRef.current) { setSaveState("idle"); return; }
         setItems(saved.items);
         setPairMediaModes({});
         setEnabledGames(saved.enabledGames);
@@ -160,6 +166,7 @@ export function ActivityEditor({ activityId }: { activityId?: string }) {
 
   function changed(callback: () => void) {
     callback();
+    revisionRef.current += 1;
     if (loadedRef.current) { setDirty(true); setSaveState("idle"); }
   }
 

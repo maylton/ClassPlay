@@ -112,3 +112,23 @@ assert.match(flashcards, /MAX_REVIEWS_PER_CARD/, "Review again re-queues the car
 assert.doesNotMatch(flashcards, /"ENGLISH"/, "Flashcards label the activity's language");
 
 console.log("Remediation phase 4 + 5 checks passed.");
+
+// Deck builder audit: a custom gap that does not match the full sentence is flagged
+// (Gap Fill would silently fall back to the card answer), and a distractor equal to
+// the word the gap actually removes counts as a correct-answer clash.
+{
+  const base = { id: "q", hint: "", imageUrl: "", sentenceParts: [], acceptedAnswers: [] };
+  const misaligned = quality.analyzeActivityQuality([{ ...base, prompt: "walk", answer: "walks", example: "She walks to the park.", gapSentence: "She _____ to school.", distractors: ["walk"] }]);
+  assert.ok(misaligned.some((w) => /gap sentence does not match/.test(w.message)), "Misaligned custom gaps are flagged");
+  const clash = quality.analyzeActivityQuality([{ ...base, prompt: "we · beach", answer: "were at the beach", example: "We were at the beach.", gapSentence: "We _____ at the beach.", distractors: ["was", "were", "are"] }]);
+  assert.ok(clash.some((w) => /distractor “were” is also a correct answer/.test(w.message)), "A distractor equal to the gap answer is flagged");
+  const clean = quality.analyzeActivityQuality([{ ...base, prompt: "go", answer: "went", example: "We went home.", gapSentence: "We _____ home.", distractors: ["goed", "gone", "goes"] }]);
+  assert.deepEqual(clean, [], "Aligned gaps raise no warning");
+}
+
+// Autosave must not overwrite edits typed while a save request is in flight.
+{
+  const editor = await readFile(new URL("../src/components/ActivityEditor.tsx", import.meta.url), "utf8");
+  assert.match(editor, /revisionRef\.current \+= 1/, "Every edit bumps the revision");
+  assert.match(editor, /if \(revision !== revisionRef\.current\)/, "A stale autosave result is not applied");
+}

@@ -1,4 +1,4 @@
-import { normalizeAnswer } from "./game-engine";
+import { normalizeAnswer, sentenceGapAnswer } from "./game-engine";
 import type { ActivityItem } from "./types";
 
 export type QualityWarning = {
@@ -60,7 +60,17 @@ export function analyzeActivityQuality(items: readonly ActivityItem[]): QualityW
       }
     }
 
-    const correctKeys = new Set([answer, ...(item.acceptedAnswers ?? [])].map(normalizeAnswer).filter(Boolean));
+    const gapSentence = clean(item.gapSentence);
+    const example = clean(item.example);
+    let gapAnswer = "";
+    if (/_{2,}/.test(gapSentence) && example) {
+      const [before, ...rest] = gapSentence.split(/_{2,}/);
+      const after = rest.join("");
+      if (rest.length === 1 && example.startsWith(before) && example.endsWith(after)) gapAnswer = sentenceGapAnswer(item);
+      else warnings.push({ items: [number], message: `Item ${number}: the gap sentence does not match the full sentence, so Gap Fill will use “${answer || clean(item.prompt)}” as the missing words.` });
+    }
+
+    const correctKeys = new Set([answer, gapAnswer, ...(item.acceptedAnswers ?? [])].map(normalizeAnswer).filter(Boolean));
     const clash = (item.distractors ?? []).find((distractor) => correctKeys.has(normalizeAnswer(distractor)));
     if (clash) {
       warnings.push({ items: [number], message: `Item ${number}: the distractor “${clean(clash)}” is also a correct answer.` });
