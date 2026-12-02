@@ -1,78 +1,16 @@
-/* ClassPlay — "Frosted words" landing
-   Clean, light surfaces of frosted glass. What the glass blurs is not a
-   random gradient but the raw material of the product: huge greetings in the
-   languages ClassPlay supports, drifting behind every panel.
-   Scoped to `.lp` so the app keeps its current look until the identity is
-   rolled out screen by screen. */
-
-.lp {
-  --cp-violet: #6a5ae0;
-  --cp-violet-deep: #4b3cc4;
-  --cp-sky: #6fbcff;
-  --cp-mint: #4fd1a8;
-  --cp-sun: #ffcf55;
-  --cp-coral: #ff8466;
-  --cp-lime: #b6ea4a;
-  --cp-ink: #1c1a29;
-  --cp-ink-soft: #57546a;
-  --cp-canvas: #f5f4fa;
-
-  --glass: rgba(255, 255, 255, .62);
-  --glass-strong: rgba(255, 255, 255, .78);
-  --glass-line: rgba(255, 255, 255, .85);
-  --glass-blur: blur(40px) saturate(160%);
-  --glass-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 1px 2px rgba(28, 26, 41, .05), 0 18px 44px -22px rgba(55, 40, 150, .32);
-  --glass-shadow-hover: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 2px 4px rgba(28, 26, 41, .06), 0 26px 56px -24px rgba(55, 40, 150, .45);
-
-  --lp-gutter: clamp(16px, 4vw, 56px);
-  --lp-max: 1280px;
-  --lp-font: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --lp-ease: cubic-bezier(.2, .8, .2, 1);
-
-  position: relative;
-  min-height: 100vh;
-  overflow-x: clip;
-  /* Transparent on purpose: the canvas colour sits on <html> so the fixed
-     backdrop (z-index -1) stays visible and every glass panel can blur it. */
-  background: transparent;
-  color: var(--cp-ink);
-  font-family: var(--lp-font);
-  font-stretch: 100%;
-  -webkit-font-smoothing: antialiased;
-}
-
-html:has(body > .lp) {
-  background: #f5f4fa !important;
-}
-
-body:has(> .lp) {
-  background: transparent !important;
-}
-
-.lp *,
-.lp *::before,
-.lp *::after {
-  box-sizing: border-box;
-}
+/* ClassPlay — landing page
+   Layout for the public landing on top of the shared frosted-glass foundation
+   in glass.css (tokens, backdrop, buttons, brand and nav live there). */
 
 .lp h1,
 .lp h2,
-.lp h3 {
-  margin: 0;
-  font-family: var(--lp-font);
-}
-
+.lp h3,
 .lp p {
   margin: 0;
 }
 
 .lp a {
   color: inherit;
-}
-
-.lp :focus-visible {
-  outline: 3px solid var(--cp-violet);
-  outline-offset: 3px;
 }
 
 .lp-skip {
@@ -90,56 +28,6 @@ body:has(> .lp) {
   top: 1rem;
 }
 
-/* --------------------------------------------------------------------------
-   The backdrop: greetings the glass blurs
-   -------------------------------------------------------------------------- */
-.lp-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.lp-backdrop span {
-  position: absolute;
-  font-stretch: 112%;
-  font-weight: 900;
-  font-size: clamp(6rem, 17vw, 17rem);
-  line-height: 1;
-  letter-spacing: -.04em;
-  white-space: nowrap;
-  opacity: .5;
-  animation: lp-drift 38s ease-in-out infinite alternate;
-}
-
-.lp-backdrop span:nth-child(1) { top: -4%; left: -6%; color: var(--cp-lime); }
-.lp-backdrop span:nth-child(2) { top: 6%; right: -8%; color: var(--cp-sky); animation-duration: 44s; animation-delay: -12s; }
-.lp-backdrop span:nth-child(3) { top: 34%; left: 22%; color: var(--cp-violet); opacity: .3; animation-duration: 52s; }
-.lp-backdrop span:nth-child(4) { top: 48%; right: -14%; color: var(--cp-coral); animation-duration: 41s; animation-delay: -20s; }
-.lp-backdrop span:nth-child(5) { top: 64%; left: -10%; color: var(--cp-sun); animation-duration: 47s; animation-delay: -6s; }
-.lp-backdrop span:nth-child(6) { top: 80%; left: 34%; color: var(--cp-mint); animation-duration: 36s; animation-delay: -16s; }
-.lp-backdrop span:nth-child(7) { top: 22%; left: 58%; color: var(--cp-coral); opacity: .28; font-size: clamp(4rem, 10vw, 10rem); animation-duration: 55s; }
-.lp-backdrop span:nth-child(8) { top: 88%; right: -6%; color: var(--cp-violet); opacity: .3; font-size: clamp(4rem, 9vw, 9rem); animation-duration: 49s; animation-delay: -30s; }
-
-/* A thin wash keeps the words soft where no glass sits on top of them. */
-.lp-backdrop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(245, 244, 250, .45);
-  backdrop-filter: blur(14px);
-}
-
-@keyframes lp-drift {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(4vw, 2vh, 0); }
-}
-
-/* --------------------------------------------------------------------------
-   Shared: glass, layout, labels, buttons, brand
-   -------------------------------------------------------------------------- */
-.lp-nav,
 .lp-hero,
 .hd-card,
 .lp-card,
@@ -153,183 +41,12 @@ body:has(> .lp) {
   backdrop-filter: var(--glass-blur);
 }
 
-.lp-nav,
 .lp-hero,
 .lp-section,
 .lp-live,
 .lp-footer {
-  width: min(var(--lp-max), 100% - 2 * var(--lp-gutter));
+  width: min(var(--fx-max), 100% - 2 * var(--fx-gutter));
   margin-inline: auto;
-}
-
-.lp-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: .55rem;
-  font-weight: 700;
-  font-size: .76rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--cp-ink-soft);
-}
-
-.lp-kicker::before {
-  content: "";
-  flex: none;
-  width: .5rem;
-  height: .5rem;
-  border-radius: 50%;
-  background: var(--cp-lime);
-  box-shadow: 0 0 0 4px rgba(182, 234, 74, .3);
-}
-
-.lp-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .55rem;
-  min-height: 3.2rem;
-  padding: .85rem 1.4rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  font-family: var(--lp-font);
-  font-stretch: 105%;
-  font-weight: 700;
-  font-size: 1rem;
-  line-height: 1;
-  white-space: nowrap;
-  text-decoration: none;
-  transition: transform .25s var(--lp-ease), box-shadow .25s var(--lp-ease), background .2s ease;
-}
-
-.lp-btn:hover {
-  transform: translateY(-2px);
-}
-
-.lp-btn:active {
-  transform: translateY(0) scale(.98);
-}
-
-.lp-btn-sm {
-  min-height: 2.6rem;
-  padding: .6rem 1.1rem;
-  font-size: .9rem;
-}
-
-.lp-btn-blue {
-  background: var(--cp-violet);
-  color: #fff !important;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 12px 26px -12px rgba(106, 90, 224, .8);
-}
-
-.lp-btn-blue:hover {
-  background: var(--cp-violet-deep);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 16px 32px -12px rgba(106, 90, 224, .9);
-}
-
-.lp-btn-ink {
-  background: var(--cp-ink);
-  color: #fff !important;
-}
-
-.lp-btn-paper {
-  background: var(--glass-strong);
-  border-color: var(--glass-line);
-  color: var(--cp-ink) !important;
-  box-shadow: var(--glass-shadow);
-  backdrop-filter: var(--glass-blur);
-}
-
-.lp-btn-paper:hover {
-  background: #fff;
-}
-
-.lp-btn-yellow {
-  background: var(--cp-lime);
-  color: var(--cp-ink) !important;
-  box-shadow: 0 14px 30px -14px rgba(182, 234, 74, .9);
-}
-
-.lp-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: .6rem;
-  text-decoration: none;
-}
-
-.lp-brand-mark {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 2.3rem;
-  height: 2.3rem;
-  border-radius: 12px;
-  background: var(--cp-violet);
-  color: #fff;
-  font-stretch: 112%;
-  font-weight: 900;
-  font-size: 1.15rem;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 8px 18px -8px rgba(106, 90, 224, .9);
-}
-
-.lp-brand-mark::after {
-  content: "";
-  position: absolute;
-  right: -3px;
-  top: -3px;
-  width: .7rem;
-  height: .7rem;
-  border-radius: 50%;
-  background: var(--cp-lime);
-  border: 2px solid var(--cp-canvas);
-}
-
-.lp-brand-word {
-  font-stretch: 108%;
-  font-weight: 800;
-  font-size: 1.2rem;
-  letter-spacing: -.02em;
-}
-
-/* --------------------------------------------------------------------------
-   Nav — a floating glass bar
-   -------------------------------------------------------------------------- */
-.lp-nav {
-  position: sticky;
-  top: 12px;
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 12px;
-  padding: .55rem .6rem .55rem 1rem;
-  border-radius: 999px;
-}
-
-.lp-nav-links {
-  display: flex;
-  align-items: center;
-  gap: .25rem;
-}
-
-.lp-nav-links > a:not(.lp-btn) {
-  padding: .55rem .9rem;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: .94rem;
-  text-decoration: none;
-  color: var(--cp-ink-soft);
-  transition: background .2s ease, color .2s ease;
-}
-
-.lp-nav-links > a:not(.lp-btn):hover {
-  background: rgba(255, 255, 255, .8);
-  color: var(--cp-ink);
-}
-
-.lp-nav-links .lp-btn {
-  margin-left: .4rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -428,7 +145,7 @@ body:has(> .lp) {
   text-align: left;
   cursor: pointer;
   overflow: hidden;
-  transition: transform .7s var(--lp-ease), opacity .5s ease;
+  transition: transform .7s var(--fx-ease), opacity .5s ease;
 }
 
 .hd-card[data-depth="0"] { z-index: 4; transform: none; }
@@ -622,7 +339,7 @@ body:has(> .lp) {
 .hd-caption-dst {
   background: var(--cp-ink);
   color: #fff;
-  animation: hd-in .45s var(--lp-ease);
+  animation: hd-in .45s var(--fx-ease);
 }
 
 @keyframes hd-in {
@@ -634,7 +351,7 @@ body:has(> .lp) {
    Language ticker — a thin glass strip
    -------------------------------------------------------------------------- */
 .lp-ticker {
-  width: min(var(--lp-max), 100% - 2 * var(--lp-gutter));
+  width: min(var(--fx-max), 100% - 2 * var(--fx-gutter));
   margin: 1.1rem auto 0;
   overflow: hidden;
   border-radius: 999px;
@@ -701,7 +418,7 @@ body:has(> .lp) {
   letter-spacing: -.04em;
 }
 
-.lp-section-head > p:not(.lp-kicker) {
+.lp-section-head > p:not(.fx-kicker) {
   color: var(--cp-ink-soft);
   font-size: 1.08rem;
   line-height: 1.6;
@@ -733,7 +450,7 @@ body:has(> .lp) {
   padding: .5rem 1.05rem;
   border-radius: 999px;
   color: var(--cp-ink);
-  font-family: var(--lp-font);
+  font-family: var(--fx-font);
   font-weight: 650;
   font-size: .94rem;
   cursor: pointer;
@@ -783,7 +500,7 @@ body:has(> .lp) {
   color: var(--cp-ink);
   font-size: 1.1rem;
   cursor: pointer;
-  transition: transform .2s var(--lp-ease), background .2s ease;
+  transition: transform .2s var(--fx-ease), background .2s ease;
 }
 
 .lp-arrow:hover:not(:disabled) {
@@ -801,13 +518,13 @@ body:has(> .lp) {
   grid-auto-flow: column;
   grid-auto-columns: clamp(258px, 23vw, 296px);
   column-gap: 18px;
-  margin: 0 calc(-1 * var(--lp-gutter));
-  padding: .6rem var(--lp-gutter) 2.4rem;
+  margin: 0 calc(-1 * var(--fx-gutter));
+  padding: .6rem var(--fx-gutter) 2.4rem;
   list-style: none;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--lp-gutter);
+  scroll-padding-inline: var(--fx-gutter);
   scrollbar-width: none;
 }
 
@@ -822,13 +539,13 @@ body:has(> .lp) {
 .lp-card {
   --card-tone: #7b6cf0;
   --card-tone-2: #b3a9ff;
-  --card-fg: #fff;
+  --card-deep: #4b3cc4;
   display: grid;
   grid-template-rows: 196px 1fr;
   scroll-snap-align: start;
   padding: 8px;
   border-radius: 28px;
-  transition: transform .35s var(--lp-ease), box-shadow .35s var(--lp-ease);
+  transition: transform .35s var(--fx-ease), box-shadow .35s var(--fx-ease);
 }
 
 .lp-card:hover {
@@ -836,12 +553,14 @@ body:has(> .lp) {
   box-shadow: var(--glass-shadow-hover);
 }
 
-.lp-ink-violet { --card-tone: #7b6cf0; --card-tone-2: #b3a9ff; --card-fg: #fff; }
-.lp-ink-sky { --card-tone: #4fa8f7; --card-tone-2: #a7d8ff; --card-fg: #fff; }
-.lp-ink-mint { --card-tone: #34bf93; --card-tone-2: #9ae9cf; --card-fg: #fff; }
-.lp-ink-sun { --card-tone: #ffc53d; --card-tone-2: #ffe49b; --card-fg: var(--cp-ink); }
-.lp-ink-coral { --card-tone: #ff7656; --card-tone-2: #ffb9a6; --card-fg: #fff; }
-.lp-ink-lime { --card-tone: #a5e035; --card-tone-2: #dbf7a2; --card-fg: var(--cp-ink); }
+/* Every tone shares one foreground rule: dark labels, and the icon in the
+   deep shade of the tone on a white frosted tile. */
+.lp-ink-violet { --card-tone: #7b6cf0; --card-tone-2: #b3a9ff; --card-deep: #4b3cc4; }
+.lp-ink-sky { --card-tone: #4fa8f7; --card-tone-2: #a7d8ff; --card-deep: #1b68b5; }
+.lp-ink-mint { --card-tone: #34bf93; --card-tone-2: #9ae9cf; --card-deep: #0f7a59; }
+.lp-ink-sun { --card-tone: #ffc53d; --card-tone-2: #ffe49b; --card-deep: #a36d00; }
+.lp-ink-coral { --card-tone: #ff7656; --card-tone-2: #ffb9a6; --card-deep: #c23f22; }
+.lp-ink-lime { --card-tone: #a5e035; --card-tone-2: #dbf7a2; --card-deep: #4f7d00; }
 
 .lp-card-print {
   position: relative;
@@ -850,7 +569,7 @@ body:has(> .lp) {
   overflow: hidden;
   border-radius: 21px;
   background: linear-gradient(150deg, var(--card-tone), var(--card-tone-2));
-  color: var(--card-fg);
+  color: var(--cp-ink);
 }
 
 /* A soft sheen across the top of the tinted pane. */
@@ -869,7 +588,7 @@ body:has(> .lp) {
   font-size: .78rem;
   font-variant-numeric: tabular-nums;
   letter-spacing: .06em;
-  opacity: .85;
+  opacity: .7;
 }
 
 .lp-stamp {
@@ -878,7 +597,7 @@ body:has(> .lp) {
   right: .75rem;
   padding: .28rem .6rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, .32);
+  background: rgba(255, 255, 255, .6);
   backdrop-filter: blur(8px);
   font-weight: 700;
   font-size: .7rem;
@@ -898,13 +617,14 @@ body:has(> .lp) {
   width: 6.4rem;
   height: 6.4rem;
   border-radius: 30px;
-  background: rgba(255, 255, 255, .22);
-  border: 1px solid rgba(255, 255, 255, .5);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset, 0 18px 30px -16px rgba(28, 26, 41, .45);
+  background: rgba(255, 255, 255, .82);
+  border: 1px solid rgba(255, 255, 255, .9);
+  box-shadow: 0 1px 0 #fff inset, 0 18px 30px -16px rgba(28, 26, 41, .4);
   backdrop-filter: blur(6px);
+  color: var(--card-deep);
   font-size: 3rem;
   line-height: 1;
-  transition: transform .45s var(--lp-ease);
+  transition: transform .45s var(--fx-ease);
 }
 
 .lp-card:hover .lp-card-glyph {
@@ -972,7 +692,7 @@ body:has(> .lp) {
   font-weight: 700;
   font-size: .86rem;
   text-decoration: none;
-  transition: gap .2s var(--lp-ease), background .2s ease;
+  transition: gap .2s var(--fx-ease), background .2s ease;
 }
 
 .lp-card-cta:hover {
@@ -994,7 +714,7 @@ body:has(> .lp) {
   border-radius: 999px;
   background: rgba(28, 26, 41, .18);
   cursor: pointer;
-  transition: width .3s var(--lp-ease), background .3s ease;
+  transition: width .3s var(--fx-ease), background .3s ease;
 }
 
 .lp-shelf-dots button.is-active {
@@ -1096,7 +816,7 @@ body:has(> .lp) {
   color: #fff;
 }
 
-.lp-live .lp-kicker {
+.lp-live .fx-kicker {
   color: rgba(255, 255, 255, .7);
 }
 
@@ -1109,7 +829,7 @@ body:has(> .lp) {
   letter-spacing: -.04em;
 }
 
-.lp-live-copy > p:not(.lp-kicker) {
+.lp-live-copy > p:not(.fx-kicker) {
   max-width: 32rem;
   margin-bottom: 2rem;
   color: rgba(255, 255, 255, .72);
@@ -1303,22 +1023,12 @@ body:has(> .lp) {
 }
 
 @media (max-width: 720px) {
-  .lp-nav {
-    top: 8px;
-    margin-top: 8px;
-  }
-
-  .lp-nav-links > a:not(.lp-btn),
-  .lp-nav-full {
-    display: none;
-  }
-
   .lp-hero,
   .lp-live {
     border-radius: 28px;
   }
 
-  .lp-actions .lp-btn {
+  .lp-actions .fx-btn {
     flex: 1 1 100%;
   }
 
@@ -1349,23 +1059,7 @@ body:has(> .lp) {
   }
 }
 
-/* Browsers without backdrop-filter get solid, still-light panels. */
-@supports not (backdrop-filter: blur(1px)) {
-  .lp {
-    --glass: rgba(255, 255, 255, .9);
-    --glass-strong: rgba(255, 255, 255, .96);
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .lp {
-    --glass: rgba(255, 255, 255, .94);
-    --glass-strong: #fff;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .lp-backdrop span,
   .lp-ticker-track {
     animation: none;
   }
@@ -1373,7 +1067,6 @@ body:has(> .lp) {
   .hd-card,
   .lp-card,
   .lp-card-glyph,
-  .lp-btn,
   .lp-shelf-dots button {
     transition: none;
   }

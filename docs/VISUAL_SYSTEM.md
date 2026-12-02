@@ -1,10 +1,26 @@
 # ClassPlay visual system
 
-ClassPlay uses the **Classroom Studio** visual language. The goal is a clean teacher workspace that becomes more energetic around game choice and gameplay.
+ClassPlay is moving from the **Classroom Studio** language to **Frosted words**: light frosted-glass panels over a fixed layer of huge greetings in the languages ClassPlay supports. The glass blurs the product's own raw material instead of generic gradient blobs.
 
-## Style architecture
+## Frosted words (rolling out)
 
-Visual code has three explicit layers, loaded in this order from `src/app/layout.tsx`:
+Screens already on the new identity: landing (`/`), teacher library (`/dashboard`) and Community (`/community`).
+
+- `glass.css` — shared foundation, loaded globally after `studio.css`: `:root` tokens (`--cp-*`, `--glass-*`, `--fx-*`), the `.frost-page` host, `.frost-backdrop`, `.glass` panels, `.fx-btn*`, `.fx-icon-btn`, `.fx-menu`, `.fx-chip`, `.fx-brand`, `.fx-nav`, card tones (`.fx-tone-*`) and cover content (`.fx-cover-words`).
+- Page layout lives next to it by responsibility: `landing.css`, `library.css`, `community.css`.
+- Components: `components/frost/FrostBackdrop`, `PublicNav`, `FxBrand`, `WordCover`. Card tone and cover words come from `lib/card-cover.ts`.
+
+Rules:
+
+- A page opts in by putting `frost-page` on its root and rendering `<FrostBackdrop />` first. The canvas colour moves to `<html>` so the fixed backdrop stays visible behind every panel.
+- Write `backdrop-filter` **without** a `-webkit-` copy: the CSS pipeline keeps only the last of the pair and Chromium ignores the prefixed one, which silently disables the blur.
+- Every tone uses one foreground rule: labels in ink, accents in the tone's deep shade (`--tone-deep`) on white frosted tiles. Never switch between white and dark text per colour.
+- Card covers show what is inside the activity (its first words via `WordCover`), not an abstract icon.
+- Keep cards short: cover, title, one meta line, one primary action, secondary actions as icon buttons or an overflow menu.
+
+## Classroom Studio (legacy) — style architecture
+
+Visual code for screens not yet migrated has three explicit layers, loaded in this order from `src/app/layout.tsx`:
 
 1. `globals.css` — stable layout primitives and base component structure.
 2. `features.css` — structural styles for product features such as auth, media, settings and Connected Classroom.

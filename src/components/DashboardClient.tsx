@@ -10,12 +10,13 @@ import {
   migrateLocalActivitiesToCloud,
   removeActivity,
 } from "@/lib/repositories/activity-repository";
-import { GAME_MODE_CATALOG } from "@/lib/game-catalog";
+import { sampleWordsFrom, toneFor } from "@/lib/card-cover";
 import { resolveActivityImageUrl } from "@/lib/media";
 import { getBrowserSupabaseClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import type { ActivitySet, TeacherProfile } from "@/lib/types";
 import { AppIcon } from "./AppIcon";
+import { WordCover } from "./frost/WordCover";
 
 export function DashboardClient() {
   const [activities, setActivities] = useState<ActivitySet[]>([]);
@@ -103,98 +104,116 @@ export function DashboardClient() {
   }
 
   return (
-    <main className="dashboard-main studio-dashboard">
-      <section className="welcome-row studio-welcome">
-        <div className="welcome-copy">
-          <span className="eyebrow">Teacher workspace</span>
-          <div className="welcome-title-row">
-            <h1>Good to see you, {profile.name}.</h1>
-          </div>
-          <p>{cloud ? "Your library is synced and ready for your next class." : "Pick up an activity or create something new for your next class."}</p>
-          <button className="icon-text-button" onClick={() => setEditingName((value) => !value)}><AppIcon name="pencil" /> Edit name</button>
-          {editingName && (
-            <form className="inline-profile" onSubmit={(event) => { event.preventDefault(); const form = new FormData(event.currentTarget); void updateName(String(form.get("name") ?? "")); }}>
+    <main className="lib">
+      <section className="lib-hero glass">
+        <div className="lib-hero-copy">
+          <p className="fx-kicker">Teacher workspace</p>
+          {editingName ? (
+            <form className="lib-name-form" onSubmit={(event) => { event.preventDefault(); const form = new FormData(event.currentTarget); void updateName(String(form.get("name") ?? "")); }}>
               <input name="name" defaultValue={profile.name} autoFocus aria-label="Teacher name" />
-              <button className="button button-primary button-small">Save</button>
+              <button className="fx-btn fx-btn-dark fx-btn-sm">Save</button>
+              <button type="button" className="fx-icon-btn" aria-label="Cancel" onClick={() => setEditingName(false)}><AppIcon name="x-lg" /></button>
             </form>
+          ) : (
+            <h1>
+              Good to see you,{" "}
+              <button className="lib-name" onClick={() => setEditingName(true)} title="Edit name">
+                {profile.name}<AppIcon name="pencil" className="lib-name-icon" />
+              </button>
+            </h1>
           )}
+          <p>{cloud ? "Your library is synced and ready for your next class." : "Pick up an activity or create something new for your next class."}</p>
         </div>
-        <aside className="welcome-studio-card" aria-label="Create your next classroom activity">
-          <span className="studio-card-kicker">Ready when you are</span>
-          <h2>Make the next class more interactive.</h2>
-          <p>Create once, then switch between game modes whenever you need.</p>
-          <div className="studio-card-actions">
-            <Link className="button studio-primary-action" href="/create"><AppIcon name="plus-lg" /> New activity</Link>
-            <Link className="studio-link" href="/join">Join a room <AppIcon name="arrow-right" /></Link>
+        <div className="lib-hero-side">
+          <div className="lib-hero-actions">
+            <Link className="fx-btn fx-btn-primary" href="/create"><AppIcon name="plus-lg" /> New activity</Link>
+            <Link className="fx-btn fx-btn-glass" href="/join">Join a room</Link>
           </div>
-        </aside>
+          <dl className="lib-stats" aria-label="ClassPlay stats">
+            <div><dt>Activities</dt><dd>{loading ? "…" : activities.length}</dd></div>
+            <div><dt>Game modes</dt><dd>{loading ? "…" : totalGames}</dd></div>
+            <div><dt>Rounds played</dt><dd>{resultsCount}</dd></div>
+          </dl>
+        </div>
       </section>
 
       {cloud && localImportCount > 0 && (
-        <section className="migration-banner">
-          <div><span><AppIcon name="cloud-arrow-up" /></span><div><strong>Bring your MVP activities with you</strong><p>{localImportCount} local {localImportCount === 1 ? "activity is" : "activities are"} ready to move into your cloud library. Duplicates are skipped safely.</p>{importMessage && <small>{importMessage}</small>}</div></div>
-          <button className="button button-primary" onClick={() => void importLocal()}>Import local activities</button>
+        <section className="lib-banner glass">
+          <span className="lib-banner-icon"><AppIcon name="cloud-arrow-up" /></span>
+          <div>
+            <strong>Bring your local activities with you</strong>
+            <p>{localImportCount} local {localImportCount === 1 ? "activity is" : "activities are"} ready to move into your cloud library. Duplicates are skipped safely.</p>
+            {importMessage && <small>{importMessage}</small>}
+          </div>
+          <button className="fx-btn fx-btn-dark fx-btn-sm" onClick={() => void importLocal()}>Import</button>
         </section>
       )}
-      {error && <div className="alert-error">{error}</div>}
+      {error && <div className="lib-error" role="alert"><AppIcon name="exclamation-triangle" /> {error}</div>}
 
-      <section className="stats-grid studio-stats" aria-label="ClassPlay stats">
-        <div className="stat-card"><span className="stat-icon"><AppIcon name="collection-play" /></span><strong>{loading ? "…" : activities.length}</strong><span>Activity sets</span></div>
-        <div className="stat-card"><span className="stat-icon"><AppIcon name="controller" /></span><strong>{loading ? "…" : totalGames}</strong><span>Modes enabled</span></div>
-        <div className="stat-card"><span className="stat-icon"><AppIcon name="activity" /></span><strong>{resultsCount}</strong><span>Local rounds</span></div>
-      </section>
-
-      <section className="library-section studio-library">
-        <div className="section-toolbar">
-          <div><span className="eyebrow">My library</span><h2>Recent activities</h2><p className="section-subcopy">Jump back into a lesson or turn the same content into a different game.</p></div>
-          <span className={`storage-pill ${cloud ? "cloud" : ""}`}><AppIcon name={cloud ? "cloud-check" : "hdd"} /> {cloud ? "Cloud sync on" : isSupabaseConfigured ? "Local session" : "Local-first mode"}</span>
+      <section className="lib-library" aria-labelledby="library-title">
+        <div className="lib-toolbar">
+          <div>
+            <p className="fx-kicker">My library</p>
+            <h2 id="library-title">Your activities</h2>
+          </div>
+          <span className="fx-chip"><AppIcon name={cloud ? "cloud-check" : "hdd"} /> {cloud ? "Cloud sync on" : isSupabaseConfigured ? "Local session" : "Local-first mode"}</span>
         </div>
-        <div className="activity-grid studio-activity-grid">
-          {activities.map((activity) => {
-            const previewImage = previews[activity.id];
 
-            return (
-              <article className="activity-card" key={activity.id}>
-                <div
-                  className={`activity-visual ${previewImage ? "has-image" : ""}`}
-                  style={previewImage ? { backgroundImage: `linear-gradient(180deg, rgba(18,15,45,.08), rgba(18,15,45,.76)), url("${previewImage}")` } : undefined}
-                >
-                  <span className="activity-level">{activity.level}</span>
-                  <div className="activity-visual-copy">
-                    <small>{activity.kind === "mixed" ? "Mixed practice" : `${activity.kind} practice`}</small>
-                    <strong>{activity.topic}</strong>
-                  </div>
-                </div>
-                <div className="activity-card-body">
-                  <span className="activity-meta">{activity.grade} · {activity.items.length} items</span>
-                  <h3>{activity.title}</h3>
-                  <p>{activity.description}</p>
-                  <div className="activity-mode-summary" aria-label={`${activity.enabledGames.length} game modes enabled`}>
-                    <span>Game modes</span><b>{activity.enabledGames.length} enabled</b>
-                  </div>
-                  <div className="game-tags">
-                    {activity.enabledGames.slice(0, 4).map((game) => <span key={game}>{GAME_MODE_CATALOG[game].shortName}</span>)}
-                    {activity.enabledGames.length > 4 && <span>+{activity.enabledGames.length - 4}</span>}
-                  </div>
-                  <div className="activity-actions">
-                    <Link className="button button-dark" href={`/play/${activity.id}`}><AppIcon name="play-fill" /> Play</Link>
-                    <Link className="button button-soft" href={`/edit/${activity.id}`}>Edit</Link>
-                    <button className="button button-soft" onClick={() => void handleDuplicate(activity.id)}>Duplicate</button>
-                    {activity.id !== "daily-routine-present-simple" && <button className="text-danger" onClick={() => void handleDelete(activity.id)}>Delete</button>}
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-          <Link className="new-activity-card studio-create-card" href="/create">
-            <span><AppIcon name="plus-lg" /></span>
-            <small>CLASSPLAY STUDIO</small>
-            <strong>Create something<br />for your next class.</strong>
-            <p>Start with your content. Pick the game later.</p>
-            <b>New activity <AppIcon name="arrow-right" /></b>
+        <div className="lib-grid">
+          {activities.map((activity) => (
+            <ActivityCard
+              key={activity.id}
+              activity={activity}
+              previewImage={previews[activity.id]}
+              onDuplicate={() => void handleDuplicate(activity.id)}
+              onDelete={activity.id !== "daily-routine-present-simple" ? () => void handleDelete(activity.id) : undefined}
+            />
+          ))}
+          <Link className="lib-create" href="/create">
+            <span className="lib-create-icon"><AppIcon name="plus-lg" /></span>
+            <strong>New activity</strong>
+            <span>Start with your content. Pick the game later.</span>
           </Link>
         </div>
       </section>
     </main>
+  );
+}
+
+function closeMenu(event: React.MouseEvent<HTMLElement>) {
+  const menu = event.currentTarget.closest("details");
+  if (menu) menu.open = false;
+}
+
+function ActivityCard({ activity, previewImage, onDuplicate, onDelete }: { activity: ActivitySet; previewImage?: string; onDuplicate: () => void; onDelete?: () => void }) {
+  const games = activity.enabledGames.length;
+  return (
+    <article className={`lib-card glass fx-tone-${toneFor(activity.id)}`}>
+      <Link
+        className={`lib-cover ${previewImage ? "has-image" : ""}`}
+        href={`/play/${activity.id}`}
+        tabIndex={-1}
+        aria-hidden="true"
+        style={previewImage ? { backgroundImage: `url("${previewImage}")` } : undefined}
+      >
+        {activity.level && <span className="lib-level">{activity.level}</span>}
+        {!previewImage && <WordCover words={sampleWordsFrom(activity.items)} fallback={activity.topic} />}
+      </Link>
+      <div className="lib-card-body">
+        <h3>{activity.title}</h3>
+        <p className="lib-meta">{activity.items.length} items · {games} {games === 1 ? "game" : "games"}</p>
+      </div>
+      <div className="lib-card-actions">
+        <Link className="fx-btn fx-btn-dark fx-btn-sm" href={`/play/${activity.id}`}><AppIcon name="play-fill" /> Play</Link>
+        <Link className="fx-icon-btn" href={`/edit/${activity.id}`} aria-label={`Edit ${activity.title}`} title="Edit"><AppIcon name="pencil" /></Link>
+        <details className="fx-menu">
+          <summary className="fx-icon-btn" aria-label={`More actions for ${activity.title}`} title="More"><AppIcon name="three-dots" /></summary>
+          <div className="fx-menu-list">
+            <button type="button" onClick={(event) => { closeMenu(event); onDuplicate(); }}><AppIcon name="copy" /> Duplicate</button>
+            {onDelete && <button type="button" className="is-danger" onClick={(event) => { closeMenu(event); onDelete(); }}><AppIcon name="trash3" /> Delete</button>}
+          </div>
+        </details>
+      </div>
+    </article>
   );
 }

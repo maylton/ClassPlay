@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import "bootstrap-icons/font/bootstrap-icons.css";
+import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 import "./features.css";
 import "./studio.css";
+import "./glass.css";
 import "./smart-builder.css";
 import "./memory-game.css";
 import "./memory-editor.css";
@@ -28,8 +30,6 @@ import "./wildcard-grid.css";
 import "./leaderboard.css";
 import "./classes.css";
 import "./student-auth.css";
-import "./community.css";
-import "./community-actions.css";
 import "./public-entry.css";
 import "./account.css";
 

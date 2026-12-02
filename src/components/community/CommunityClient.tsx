@@ -2,9 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import "@/app/community.css";
 import { AppIcon } from "@/components/AppIcon";
+import { FrostBackdrop } from "@/components/frost/FrostBackdrop";
+import { PublicNav } from "@/components/frost/PublicNav";
+import { WordCover } from "@/components/frost/WordCover";
 import { useResolvedImageUrl } from "@/hooks/useResolvedImageUrl";
 import { GAME_MODE_CATALOG, GAME_MODE_ORDER } from "@/lib/game-catalog";
+import { toneFor } from "@/lib/card-cover";
 import { languageLabel } from "@/lib/languages";
 import { copyCommunityActivityToLibrary } from "@/lib/repositories/community-library-repository";
 import {
@@ -107,74 +112,121 @@ export function CommunityClient() {
     } finally { setCopyingId(null); }
   }
 
+  const filtering = Boolean(search || grade || level || mode);
+
   return (
-    <main className="community-screen">
-      <header className="community-header">
-        <Link href="/" className="community-brand"><b>C</b><span>ClassPlay</span></Link>
-        <nav><Link className="active" href="/community">Community</Link><Link href="/class/join">Join class</Link><Link href="/student">Student</Link><Link href="/dashboard">Teacher workspace</Link></nav>
-      </header>
+    <main className="cm frost-page">
+      <FrostBackdrop />
+      <PublicNav current="/community" />
 
-      <section className="community-hero">
-        <div><span className="eyebrow">ClassPlay Community</span><h1>Find something.<br /><em>Start playing.</em></h1><p>Free English activities shared by teachers. Choose a set, pick a game mode, and play instantly.</p></div>
-        <div className="community-hero-art" aria-hidden="true"><span><AppIcon name="controller" /></span><b>FREE TO PLAY</b><i><AppIcon name="stars" /></i></div>
-      </section>
-
-      <section className="community-toolbar">
-        <label className="community-search"><AppIcon name="search" /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search topic, activity or teacher…" /></label>
-        <select value={grade} onChange={(event) => setGrade(event.target.value)}><option value="">All grades</option>{grades.map((item) => <option value={item} key={item}>{item}</option>)}</select>
-        <select value={level} onChange={(event) => setLevel(event.target.value)}><option value="">All levels</option>{levels.map((item) => <option value={item} key={item}>{item}</option>)}</select>
-        <select value={mode} onChange={(event) => setMode(event.target.value as GameType | "")}><option value="">Any game mode</option>{GAME_MODE_ORDER.map((game) => <option value={game} key={game}>{GAME_MODE_CATALOG[game].name}</option>)}</select>
-        {(search || grade || level || mode) && <button className="community-clear" onClick={() => { setSearch(""); setGrade(""); setLevel(""); setMode(""); }}>Clear filters</button>}
+      <section className="cm-hero glass">
+        <div className="cm-hero-copy">
+          <p className="fx-kicker">ClassPlay Community</p>
+          <h1>Find something. <span>Start playing.</span></h1>
+          <p>Free language activities shared by teachers. Pick one and play instantly — no account needed.</p>
+        </div>
+        <div className="cm-finder">
+          <label className="cm-search">
+            <AppIcon name="search" />
+            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search topic, activity or teacher…" aria-label="Search activities" />
+          </label>
+          <div className="cm-filters">
+            <select value={level} onChange={(event) => setLevel(event.target.value)} aria-label="Level"><option value="">All levels</option>{levels.map((item) => <option value={item} key={item}>{item}</option>)}</select>
+            <select value={grade} onChange={(event) => setGrade(event.target.value)} aria-label="Grade"><option value="">All grades</option>{grades.map((item) => <option value={item} key={item}>{item}</option>)}</select>
+            <select value={mode} onChange={(event) => setMode(event.target.value as GameType | "")} aria-label="Game mode"><option value="">Any game mode</option>{GAME_MODE_ORDER.map((game) => <option value={game} key={game}>{GAME_MODE_CATALOG[game].name}</option>)}</select>
+            {filtering && <button className="cm-clear" onClick={() => { setSearch(""); setGrade(""); setLevel(""); setMode(""); }}>Clear</button>}
+          </div>
+        </div>
       </section>
 
       {teacherState.teacher && (
-        <section className="community-teacher-panel">
-          <div><span><AppIcon name="globe2" /></span><div><small>TEACHER TOOLS</small><strong>Share your Library with the Community.</strong><p>Publishing makes an activity discoverable here while keeping the same practice link and leaderboard.</p></div></div>
-          <button className="button button-dark" onClick={() => setManageOpen((value) => !value)}>{manageOpen ? "Close manager" : "Manage my activities"} <AppIcon name={manageOpen ? "chevron-up" : "chevron-down"} /></button>
+        <section className="cm-teacher glass">
+          <span className="cm-teacher-icon"><AppIcon name="globe2" /></span>
+          <div>
+            <strong>Share your activities</strong>
+            <p>Publishing makes an activity discoverable here, with the same practice link and leaderboard.</p>
+          </div>
+          <button className="fx-btn fx-btn-glass fx-btn-sm" onClick={() => setManageOpen((value) => !value)} aria-expanded={manageOpen}>
+            {manageOpen ? "Close" : "Manage"} <AppIcon name={manageOpen ? "chevron-up" : "chevron-down"} />
+          </button>
         </section>
       )}
 
       {manageOpen && teacherState.teacher && (
-        <section className="community-publish-panel">
-          <div className="community-section-title"><div><span className="eyebrow">My Library</span><h2>Choose what the Community can discover.</h2></div><span>{teacherState.library.length} activities</span></div>
-          <div className="community-publish-list">
-            {teacherState.library.map((activity) => {
-              const published = teacherState.publishedIds.has(activity.id);
-              return <article key={activity.id}><div><strong>{activity.title}</strong><span>{activity.topic} · {activity.grade} · {activity.enabledGames.length} modes</span></div>{published ? <button className="button button-soft button-small" disabled={workingId === activity.id} onClick={() => void remove(activity.id)}>{workingId === activity.id ? "Working…" : "Remove from Community"}</button> : <button className="button button-primary button-small" disabled={workingId === activity.id} onClick={() => void publish(activity.id)}>{workingId === activity.id ? "Publishing…" : <>Publish <AppIcon name="globe2" /></>}</button>}</article>;
-            })}
-            {!teacherState.library.length && <div className="community-empty compact">Create an activity in your Library first.</div>}
-          </div>
+        <section className="cm-publish glass" aria-label="Publish from your library">
+          {teacherState.library.map((activity) => {
+            const published = teacherState.publishedIds.has(activity.id);
+            const working = workingId === activity.id;
+            return (
+              <article key={activity.id}>
+                <div><strong>{activity.title}</strong><span>{activity.items.length} items · {activity.enabledGames.length} games</span></div>
+                {published
+                  ? <button className="fx-btn fx-btn-glass fx-btn-sm" disabled={working} onClick={() => void remove(activity.id)}>{working ? "Working…" : "Unpublish"}</button>
+                  : <button className="fx-btn fx-btn-primary fx-btn-sm" disabled={working} onClick={() => void publish(activity.id)}>{working ? "Publishing…" : "Publish"}</button>}
+              </article>
+            );
+          })}
+          {!teacherState.library.length && <p className="cm-publish-empty">Create an activity in your Library first.</p>}
         </section>
       )}
 
-      {notice && <div className="community-notice"><AppIcon name="check2-circle" /> {notice}</div>}
-      {error && <div className="community-error"><AppIcon name="exclamation-triangle" /> {error}</div>}
+      {notice && <div className="cm-notice" role="status"><AppIcon name="check2-circle" /> {notice}</div>}
+      {error && <div className="cm-error" role="alert"><AppIcon name="exclamation-triangle" /> {error}</div>}
 
-      <section className="community-catalog">
-        <div className="community-section-title"><div><span className="eyebrow">Explore</span><h2>{loading ? "Loading activities…" : `${filtered.length} activities ready to play`}</h2></div>{!loading && <span>{activities.length} shared total</span>}</div>
-        {!loading && filtered.length > 0 && <div className="community-grid">{filtered.map((activity) => <CommunityCard activity={activity} teacher={teacherState.teacher} ownActivity={teacherState.publishedIds.has(activity.activityId)} copying={copyingId === activity.activityId} onCopy={() => void copyToLibrary(activity)} key={activity.activityId} />)}</div>}
-        {!loading && filtered.length === 0 && <div className="community-empty"><span><AppIcon name="search" /></span><h3>No activities match those filters.</h3><p>Try a different level, grade or game mode.</p></div>}
+      <section className="cm-catalog" aria-labelledby="catalog-title">
+        <div className="cm-toolbar">
+          <h2 id="catalog-title">{loading ? "Loading activities…" : `${filtered.length} ${filtered.length === 1 ? "activity" : "activities"} ready to play`}</h2>
+          {!loading && filtering && <span className="fx-chip">{activities.length} shared in total</span>}
+        </div>
+        {!loading && filtered.length > 0 && (
+          <div className="cm-grid">
+            {filtered.map((activity) => (
+              <CommunityCard
+                key={activity.activityId}
+                activity={activity}
+                canCopy={teacherState.teacher && !teacherState.publishedIds.has(activity.activityId)}
+                copying={copyingId === activity.activityId}
+                onCopy={() => void copyToLibrary(activity)}
+              />
+            ))}
+          </div>
+        )}
+        {!loading && filtered.length === 0 && (
+          <div className="cm-empty glass">
+            <span className="fx-tile"><AppIcon name="search" /></span>
+            <h3>{activities.length ? "No activities match those filters." : "Nothing shared yet."}</h3>
+            <p>{activities.length ? "Try a different level, grade or game." : "Activities published by teachers will show up here."}</p>
+          </div>
+        )}
       </section>
     </main>
   );
 }
 
-function CommunityCard({ activity, teacher, ownActivity, copying, onCopy }: { activity: CommunityActivity; teacher: boolean; ownActivity: boolean; copying: boolean; onCopy: () => void }) {
+function CommunityCard({ activity, canCopy, copying, onCopy }: { activity: CommunityActivity; canCopy: boolean; copying: boolean; onCopy: () => void }) {
   const coverUrl = useResolvedImageUrl(activity.coverImageUrl);
+  const games = activity.gameModes.length;
+  const href = `/practice/${activity.activityId}`;
   return (
-    <article className="community-card">
-      <div className={`community-cover ${coverUrl ? "has-image" : ""}`} style={coverUrl ? { backgroundImage: `linear-gradient(180deg, rgba(27,20,73,.04), rgba(27,20,73,.76)), url("${coverUrl}")` } : undefined}>
-        <span className="community-kind">{activity.kind}</span>
-        {!coverUrl && <span className="community-cover-icon"><AppIcon name={activity.kind === "vocabulary" ? "type" : activity.kind === "grammar" ? "braces" : "layers"} /></span>}
-        <div><small>{activity.topic}</small><strong>{activity.grade}</strong></div>
-      </div>
-      <div className="community-card-body">
-        <div className="community-card-meta"><span>{languageLabel(activity.targetLanguage)}</span><span>{activity.level}</span><span>{activity.itemCount} items</span>{activity.aiGenerated && <span title="AI-generated content"><AppIcon name="stars" /> AI</span>}</div>
+    <article className={`cm-card glass fx-tone-${toneFor(activity.activityId)}`}>
+      <Link className={`cm-cover ${coverUrl ? "has-image" : ""}`} href={href} tabIndex={-1} aria-hidden="true" style={coverUrl ? { backgroundImage: `url("${coverUrl}")` } : undefined}>
+        <span className="cm-badges">
+          <span>{activity.level}</span>
+          {activity.aiGenerated && <span title="AI-generated content"><AppIcon name="stars" /> AI</span>}
+        </span>
+        {!coverUrl && <WordCover words={activity.sampleWords} fallback={activity.topic} />}
+      </Link>
+      <div className="cm-card-body">
         <h3>{activity.title}</h3>
-        <p>{activity.description}</p>
-        <div className="community-author"><span>{activity.authorName.slice(0, 1).toUpperCase()}</span><div><small>Shared by</small><strong>{activity.authorName}</strong></div></div>
-        <div className="community-game-tags">{activity.gameModes.slice(0, 4).map((game) => <span key={game}><AppIcon name={GAME_MODE_CATALOG[game].icon} /> {GAME_MODE_CATALOG[game].shortName}</span>)}{activity.gameModes.length > 4 && <span>+{activity.gameModes.length - 4}</span>}</div>
-        <div className="community-card-actions"><Link className="button button-primary community-play" href={`/practice/${activity.activityId}`}><AppIcon name="play-fill" /> Play free</Link>{teacher && !ownActivity && <button className="button button-soft community-copy" disabled={copying} onClick={onCopy}>{copying ? "Adding…" : <><AppIcon name="copy" /> Add to Library</>}</button>}</div>
+        <p className="cm-meta">by {activity.authorName} · {languageLabel(activity.targetLanguage)}{games > 0 && <> · {games} {games === 1 ? "game" : "games"}</>}</p>
+      </div>
+      <div className="cm-card-actions">
+        <Link className="fx-btn fx-btn-dark fx-btn-sm" href={href}><AppIcon name="play-fill" /> Play free</Link>
+        {canCopy && (
+          <button className="fx-icon-btn" disabled={copying} onClick={onCopy} aria-label={`Add ${activity.title} to my library`} title="Add to my library">
+            <AppIcon name={copying ? "hourglass-split" : "bookmark-plus"} />
+          </button>
+        )}
       </div>
     </article>
   );

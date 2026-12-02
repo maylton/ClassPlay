@@ -2,6 +2,7 @@
 
 import { compatibleEnabledGames } from "@/lib/activity-intelligence";
 import { ensureCloudActivity, listActivities } from "@/lib/repositories/activity-repository";
+import { sampleWordsFrom } from "@/lib/card-cover";
 import { getBrowserSupabaseClient } from "@/lib/supabase/client";
 import type { ActivityItem, ActivitySet, GameType } from "@/lib/types";
 
@@ -21,6 +22,8 @@ export interface CommunityActivity {
   gameModes: GameType[];
   aiGenerated: boolean;
   targetLanguage?: string;
+  /** First few prompts of the deck, shown on the card cover. */
+  sampleWords: string[];
 }
 
 export interface CommunityTeacherState {
@@ -56,6 +59,7 @@ function mapCatalog(row: Record<string, unknown>): CommunityActivity {
     gameModes: Array.isArray(row.game_modes) ? row.game_modes.map((mode) => String(mode) as GameType) : [],
     aiGenerated: row.ai_generated === true,
     targetLanguage: typeof row.target_language === "string" ? row.target_language : undefined,
+    sampleWords: [],
   };
 }
 
@@ -103,10 +107,14 @@ export async function listCommunityActivities(): Promise<CommunityActivity[]> {
     itemsByActivity.set(activityId, items);
   }
 
-  return catalog.map((activity) => ({
-    ...activity,
-    gameModes: compatibleEnabledGames(itemsByActivity.get(activity.activityId) ?? [], activity.gameModes),
-  }));
+  return catalog.map((activity) => {
+    const items = itemsByActivity.get(activity.activityId) ?? [];
+    return {
+      ...activity,
+      gameModes: compatibleEnabledGames(items, activity.gameModes),
+      sampleWords: sampleWordsFrom(items),
+    };
+  });
 }
 
 export async function loadCommunityTeacherState(): Promise<CommunityTeacherState> {

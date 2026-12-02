@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { Brand } from "./Brand";
 import { AuthStatus } from "./AuthStatus";
 import { AppIcon } from "./AppIcon";
+import { FxBrand } from "./frost/FxBrand";
 import { SettingsPanel } from "./settings/SettingsPanel";
 
 export function AppHeader() {
   return (
     <header className="app-header">
-      <Brand />
+      <FxBrand href="/dashboard" label="ClassPlay dashboard" />
       <nav className="header-nav" aria-label="Main navigation">
         <Link href="/dashboard">Library</Link>
         <Link href="/classes">Classes</Link>
@@ -15,7 +15,7 @@ export function AppHeader() {
         <Link href="/join">Live join</Link>
         <SettingsPanel />
         <AuthStatus />
-        <Link className="button button-primary button-small" href="/create"><AppIcon name="plus-lg" /> Create activity</Link>
+        <Link className="fx-btn fx-btn-primary fx-btn-sm" href="/create"><AppIcon name="plus-lg" /> Create activity</Link>
       </nav>
     </header>
   );

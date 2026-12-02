@@ -1,13 +1,13 @@
 import Link from "next/link";
-import "@fontsource-variable/archivo/wdth.css";
 import "./landing.css";
 import { AppIcon } from "@/components/AppIcon";
+import { FrostBackdrop } from "@/components/frost/FrostBackdrop";
+import { FxBrand } from "@/components/frost/FxBrand";
+import { PublicNav } from "@/components/frost/PublicNav";
 import { GameShelf } from "@/components/landing/GameShelf";
 import { HeroDeck } from "@/components/landing/HeroDeck";
 import { SHELF_GAMES } from "@/lib/landing-games";
 import { LANGUAGES } from "@/lib/languages";
-
-const BACKDROP_WORDS = ["hello", "olá", "hola", "bonjour", "ciao", "hallo", "привет", "こんにちは"];
 
 const GREETINGS = ["Hello", "Hola", "Bonjour", "Hallo", "Ciao", "Olá", "Hoi", "Привет", "こんにちは", "你好", "안녕하세요", "مرحبا"];
 
@@ -36,28 +36,15 @@ export default function Home() {
   const year = new Date().getFullYear();
 
   return (
-    <main className="lp">
-      <div className="lp-backdrop" aria-hidden="true">
-        {BACKDROP_WORDS.map((word) => <span key={word}>{word}</span>)}
-      </div>
+    <main className="lp frost-page">
+      <FrostBackdrop />
       <a className="lp-skip" href="#games">Skip to games</a>
 
-      <nav className="lp-nav" aria-label="Main">
-        <Link className="lp-brand" href="/" aria-label="ClassPlay home">
-          <span className="lp-brand-mark" aria-hidden="true">C</span>
-          <span className="lp-brand-word">ClassPlay</span>
-        </Link>
-        <div className="lp-nav-links">
-          <a href="#games">Games</a>
-          <Link href="/community">Community</Link>
-          <Link href="/class/join">Join a class</Link>
-          <Link className="lp-btn lp-btn-ink lp-btn-sm" href="/dashboard">Teacher<span className="lp-nav-full"> dashboard</span></Link>
-        </div>
-      </nav>
+      <PublicNav leading={[{ href: "#games", label: "Games" }]} />
 
       <header className="lp-hero">
         <div className="lp-hero-copy">
-          <p className="lp-kicker">Language games for real classrooms</p>
+          <p className="fx-kicker">Language games for real classrooms</p>
           <h1>
             Write it once.
             <span className="lp-hero-line2">Play it <span className="lp-count">{SHELF_GAMES.length}</span> ways.</span>
@@ -66,8 +53,8 @@ export default function Home() {
             ClassPlay turns one set of vocabulary and sentences into flashcards, memory, quizzes, arcade games and live rooms — so you plan the language, not the slides.
           </p>
           <div className="lp-actions">
-            <Link className="lp-btn lp-btn-blue" href="/dashboard">Start teaching <AppIcon name="arrow-right" /></Link>
-            <Link className="lp-btn lp-btn-paper" href="/join"><AppIcon name="phone" /> I have a room code</Link>
+            <Link className="fx-btn fx-btn-primary" href="/dashboard">Start teaching <AppIcon name="arrow-right" /></Link>
+            <Link className="fx-btn fx-btn-glass" href="/join"><AppIcon name="phone" /> I have a room code</Link>
           </div>
           <p className="lp-hero-note">Free community games · Students join with a code, no account needed</p>
         </div>
@@ -86,7 +73,7 @@ export default function Home() {
 
       <section className="lp-section" id="games" aria-labelledby="games-title">
         <div className="lp-section-head">
-          <p className="lp-kicker">The game shelf</p>
+          <p className="fx-kicker">The game shelf</p>
           <h2 id="games-title">Every game, from the same activity.</h2>
           <p>Classics for calm practice, arcade modes for energy, live rooms for the whole class at once. Flip through all {SHELF_GAMES.length}.</p>
         </div>
@@ -95,7 +82,7 @@ export default function Home() {
 
       <section className="lp-section lp-steps" aria-labelledby="steps-title">
         <div className="lp-section-head">
-          <p className="lp-kicker">How a lesson runs</p>
+          <p className="fx-kicker">How a lesson runs</p>
           <h2 id="steps-title">Three steps. No new slides.</h2>
         </div>
         <ol className="lp-sheet">
@@ -114,10 +101,10 @@ export default function Home() {
 
       <section className="lp-live" aria-labelledby="live-title">
         <div className="lp-live-copy">
-          <p className="lp-kicker">Live rooms</p>
+          <p className="fx-kicker">Live rooms</p>
           <h2 id="live-title">Phones out. Code on the board.</h2>
           <p>Open a room and students join with six digits and a nickname — no sign-up. Answers arrive in real time, teams are optional and you decide when the next question drops.</p>
-          <Link className="lp-btn lp-btn-yellow" href="/dashboard">Open a live room <AppIcon name="broadcast" /></Link>
+          <Link className="fx-btn fx-btn-lime" href="/dashboard">Open a live room <AppIcon name="broadcast" /></Link>
         </div>
         <div className="lp-live-board" aria-hidden="true">
           <span className="lp-live-label">Join at classplay · room</span>
@@ -133,10 +120,7 @@ export default function Home() {
       <footer className="lp-footer">
         <div className="lp-footer-main">
           <section className="lp-footer-intro">
-            <Link className="lp-brand" href="/" aria-label="ClassPlay home">
-              <span className="lp-brand-mark" aria-hidden="true">C</span>
-              <span className="lp-brand-word">ClassPlay</span>
-            </Link>
+            <FxBrand />
             <p>Playful language practice, built for teachers and made to keep students involved.</p>
             <a className="lp-footer-project" href="https://langspot.app" target="_blank" rel="noreferrer">A LangSpot project <AppIcon name="arrow-up-right" /></a>
           </section>

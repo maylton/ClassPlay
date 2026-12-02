@@ -1,0 +1,395 @@
+/* ClassPlay — teacher library (dashboard)
+   Built on the frosted-glass foundation in glass.css. */
+
+.lib {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.2rem);
+  width: min(var(--fx-max), 100% - 2 * var(--fx-gutter));
+  margin: clamp(1.4rem, 3vw, 2.4rem) auto 0;
+  padding-bottom: 5rem;
+}
+
+.lib :is(h1, h2, h3, p) {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Hero: greeting, primary actions, quiet stats
+   -------------------------------------------------------------------------- */
+.lib-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 2rem;
+  padding: clamp(1.6rem, 4vw, 3rem);
+  border-radius: 32px;
+}
+
+.lib-hero-copy {
+  display: grid;
+  gap: .9rem;
+}
+
+.lib-hero h1 {
+  font-stretch: 108%;
+  font-weight: 850;
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  line-height: 1.02;
+  letter-spacing: -.045em;
+}
+
+.lib-name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .3em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cp-violet);
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.lib-name-icon {
+  font-size: .38em;
+  opacity: 0;
+  transform: translateY(-.4em);
+  transition: opacity .2s ease;
+}
+
+.lib-name:hover .lib-name-icon,
+.lib-name:focus-visible .lib-name-icon {
+  opacity: .7;
+}
+
+.lib-name-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+
+.lib-name-form input {
+  min-width: min(100%, 18rem);
+  min-height: 3rem;
+  padding: .6rem 1rem;
+  border: 1px solid rgba(106, 90, 224, .35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .9);
+  font: 700 1.2rem var(--fx-font);
+  color: var(--cp-ink);
+}
+
+.lib-hero-copy > p:not(.fx-kicker) {
+  color: var(--cp-ink-soft);
+  font-size: 1.08rem;
+  line-height: 1.55;
+}
+
+.lib-hero-side {
+  display: grid;
+  justify-items: end;
+  gap: 1.2rem;
+}
+
+.lib-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .6rem;
+}
+
+.lib-stats {
+  display: flex;
+  gap: 1.6rem;
+  margin: 0;
+}
+
+.lib-stats div {
+  display: grid;
+  gap: .1rem;
+  text-align: right;
+}
+
+.lib-stats dt {
+  font-weight: 650;
+  font-size: .76rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--cp-ink-soft);
+}
+
+.lib-stats dd {
+  margin: 0;
+  font-stretch: 108%;
+  font-weight: 800;
+  font-size: 1.6rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.03em;
+}
+
+/* --------------------------------------------------------------------------
+   Banner and errors
+   -------------------------------------------------------------------------- */
+.lib-banner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border-radius: 24px;
+}
+
+.lib-banner-icon {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 14px;
+  background: rgba(106, 90, 224, .12);
+  color: var(--cp-violet);
+  font-size: 1.2rem;
+}
+
+.lib-banner p,
+.lib-banner small {
+  color: var(--cp-ink-soft);
+  font-size: .92rem;
+}
+
+.lib-error {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .9rem 1.1rem;
+  border-radius: 18px;
+  background: rgba(255, 132, 102, .16);
+  color: #9b2f17;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Library grid and cards
+   -------------------------------------------------------------------------- */
+.lib-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.lib-toolbar > div {
+  display: grid;
+  gap: .6rem;
+}
+
+.lib-toolbar h2 {
+  font-stretch: 108%;
+  font-weight: 850;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  letter-spacing: -.04em;
+}
+
+.lib-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.lib-card {
+  display: grid;
+  grid-template-rows: 168px 1fr auto;
+  padding: 8px;
+  border-radius: 28px;
+  transition: transform .35s var(--fx-ease), box-shadow .35s var(--fx-ease);
+}
+
+.lib-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.lib-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 21px;
+  background: linear-gradient(150deg, var(--tone), var(--tone-2));
+  background-size: cover;
+  background-position: center;
+  color: var(--cp-ink);
+  text-decoration: none;
+}
+
+.lib-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 55% 0;
+  background: linear-gradient(rgba(255, 255, 255, .3), transparent);
+}
+
+.lib-cover.has-image::before {
+  display: none;
+}
+
+.lib-level {
+  position: absolute;
+  top: .7rem;
+  left: .75rem;
+  z-index: 1;
+  padding: .28rem .65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .82);
+  backdrop-filter: blur(8px);
+  font-weight: 700;
+  font-size: .74rem;
+  color: var(--cp-ink);
+}
+
+.lib-cover .fx-cover-words {
+  margin-top: 1.2rem;
+  transition: transform .45s var(--fx-ease);
+}
+
+.lib-card:hover .lib-cover .fx-cover-words {
+  transform: translateY(-3px);
+}
+
+.lib-card-body {
+  display: grid;
+  align-content: start;
+  gap: .35rem;
+  padding: 1rem .8rem .4rem;
+}
+
+.lib-card-body h3 {
+  font-stretch: 106%;
+  font-weight: 800;
+  font-size: 1.3rem;
+  line-height: 1.12;
+  letter-spacing: -.03em;
+}
+
+.lib-meta {
+  color: var(--cp-ink-soft);
+  font-size: .9rem;
+}
+
+.lib-card-actions {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .7rem .8rem .6rem;
+}
+
+.lib-card-actions > .fx-btn {
+  margin-right: auto;
+}
+
+/* Create card */
+.lib-create {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .55rem;
+  min-height: 300px;
+  padding: 1.5rem;
+  border: 2px dashed rgba(106, 90, 224, .3);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, .35);
+  backdrop-filter: var(--glass-blur);
+  color: var(--cp-ink);
+  text-align: center;
+  text-decoration: none;
+  transition: background .25s ease, border-color .25s ease;
+}
+
+.lib-create:hover {
+  background: rgba(255, 255, 255, .65);
+  border-color: var(--cp-violet);
+}
+
+.lib-create-icon {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  margin-bottom: .3rem;
+  border-radius: 18px;
+  background: var(--cp-violet);
+  color: #fff;
+  font-size: 1.4rem;
+  box-shadow: 0 12px 24px -12px rgba(106, 90, 224, .9);
+}
+
+.lib-create strong {
+  font-stretch: 106%;
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -.02em;
+}
+
+.lib-create > span:last-child {
+  max-width: 14rem;
+  color: var(--cp-ink-soft);
+  font-size: .92rem;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .lib-hero {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .lib-hero-side {
+    justify-items: start;
+  }
+
+  .lib-hero-actions {
+    justify-content: flex-start;
+  }
+
+  .lib-stats div {
+    text-align: left;
+  }
+}
+
+@media (max-width: 720px) {
+  .lib-hero {
+    border-radius: 28px;
+  }
+
+  .lib-hero-actions,
+  .lib-hero-actions .fx-btn {
+    width: 100%;
+  }
+
+  .lib-banner {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .lib-banner > .fx-btn {
+    grid-column: 1 / -1;
+  }
+
+  .lib-create {
+    min-height: 200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lib-card,
+  .lib-cover .fx-cover-words,
+  .lib-name-icon {
+    transition: none;
+  }
+}
