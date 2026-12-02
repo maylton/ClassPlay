@@ -23,6 +23,7 @@ import {
   finalizeLiveSession,
   getHostRoom,
   movePlayerToTeam,
+  renameTeam,
   openLiveChannel,
   removeLivePlayer,
   subscribeHostChanges,
@@ -364,6 +365,18 @@ export function HostRoomClient({ sessionId }: { sessionId: string }) {
     await refresh();
   }
 
+  async function changeTeamName(teamId: string, name: string) {
+    if (!session) return;
+    setError("");
+    try {
+      await renameTeam(teamId, name);
+      await send("state", { locked: session.locked, state: session.state });
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not rename the team.");
+    }
+    await refresh();
+  }
+
   async function cycleTeam(player: LivePlayer) {
     if (!teams.length) return;
     const current = teams.findIndex((team) => team.id === player.teamId);
@@ -401,6 +414,7 @@ export function HostRoomClient({ sessionId }: { sessionId: string }) {
         isWildcardGrid={isWildcardGrid}
         onToggleLock={() => void toggleLock()}
         onCycleTeam={(player) => void cycleTeam(player)}
+        onRenameTeam={(teamId, name) => void changeTeamName(teamId, name)}
         onRemovePlayer={(playerId) => void removeLivePlayer(playerId)}
         onToggleSetting={(key) => void toggleSessionSetting(key)}
         onStart={() => void (isWildcardGrid ? wildcardGrid.start() : isDynamite ? startDynamite() : publishQuestion(0))}
@@ -422,6 +436,8 @@ export function HostRoomClient({ sessionId }: { sessionId: string }) {
         error={error}
         onTile={(tileNumber) => void wildcardGrid.selectTile(tileNumber)}
         onMark={(correct) => void wildcardGrid.markAnswer(correct)}
+        onPass={(teamId) => void wildcardGrid.passQuestion(teamId)}
+        onRevealAnswer={() => void wildcardGrid.revealAnswer()}
         onContinueResult={() => void wildcardGrid.continueResult()}
         onResolveWildcard={(targetTeamId) => void wildcardGrid.resolveWildcard(targetTeamId)}
         onTieWinner={(teamId) => void wildcardGrid.chooseTieWinner(teamId)}

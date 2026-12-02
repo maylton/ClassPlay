@@ -503,3 +503,59 @@ html:has(:is(.dynamite-host-screen, .dynamite-final-screen, .wildcard-host, .dyn
   border-radius: 22px;
   background: rgba(255, 255, 255, .1);
 }
+
+/* Lobby: team names the teacher can rename before starting. */
+.lobby-team-names {
+  margin-top: 1rem;
+  display: grid;
+  gap: .55rem;
+}
+
+.lobby-team-names > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: .55rem;
+}
+
+.lobby-team-names label {
+  --team-color: #6c7b73;
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .35rem .75rem .35rem .6rem;
+  border: 1px solid color-mix(in srgb, var(--team-color) 30%, rgba(28, 26, 41, .08));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--team-color) 8%, #fff);
+  cursor: text;
+}
+
+.lobby-team-names label:focus-within {
+  border-color: var(--team-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--team-color) 22%, transparent);
+}
+
+.lobby-team-names i {
+  flex: none;
+  width: .8rem;
+  height: .8rem;
+  border-radius: 50%;
+  background: var(--team-color);
+}
+
+.lobby-team-names input {
+  min-width: 0;
+  flex: 1;
+  padding: .4rem 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--cp-ink, #1c1a29);
+  font: 750 .95rem var(--fx-font, inherit);
+}
+
+.lobby-team-names label > .bi {
+  flex: none;
+  color: color-mix(in srgb, var(--team-color) 70%, #1c1a29);
+  opacity: .55;
+  font-size: .8rem;
+}

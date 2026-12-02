@@ -194,6 +194,13 @@
 .wildcard-targets button, .wildcard-tie-buttons button { --team-color: #6c7b73; border: 1px solid color-mix(in srgb, var(--team-color) 25%, #e2e8f0); border-top: 6px solid var(--team-color); border-radius: 18px; background: linear-gradient(145deg, color-mix(in srgb, var(--team-color) 10%, #fff), #fff); padding: 1rem; cursor: pointer; display: flex; flex-direction: column; gap: .25rem; font-weight: 850; box-shadow: 0 10px 25px rgba(20,30,60,.09); transition: transform .16s ease, box-shadow .16s ease; }
 .wildcard-targets button:hover:not(:disabled), .wildcard-tie-buttons button:hover:not(:disabled) { transform: translateY(-4px); box-shadow: 0 16px 32px color-mix(in srgb, var(--team-color) 18%, rgba(20,30,60,.12)); }
 .wildcard-targets button strong { font-size: .85rem; color: #667085; }
+/* After a miss: pass the same tile to a team that has not tried it, or show the answer. */
+.wildcard-pass { position: relative; z-index: 1; width: min(760px, 100%); display: grid; justify-items: center; gap: .9rem; }
+.wildcard-pass > small { color: #667085; font-weight: 900; letter-spacing: .12em; }
+.wildcard-targets-row { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
+.wildcard-targets-row button { --team-color: #6c7b73; min-width: 200px; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .95rem 1.2rem; border: 1px solid color-mix(in srgb, var(--team-color) 30%, #e2e8f0); border-top: 6px solid var(--team-color); border-radius: 18px; background: linear-gradient(145deg, color-mix(in srgb, var(--team-color) 12%, #fff), #fff); color: color-mix(in srgb, var(--team-color) 70%, #172038); font: inherit; font-size: 1.05rem; font-weight: 850; cursor: pointer; box-shadow: 0 10px 25px rgba(20,30,60,.09); transition: transform .16s ease, box-shadow .16s ease; }
+.wildcard-targets-row button:hover:not(:disabled) { transform: translateY(-4px); box-shadow: 0 16px 32px color-mix(in srgb, var(--team-color) 18%, rgba(20,30,60,.12)); }
+.wildcard-steal-tag { display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .65rem; border-radius: 999px; background: color-mix(in srgb, var(--active-team-color) 14%, #fff7e6); color: #9a5b00; font-style: normal; font-size: .8rem; font-weight: 900; }
 
 .wildcard-final-stage { background: radial-gradient(circle at 50% 0, rgba(255,208,70,.35), transparent 42%), linear-gradient(145deg, #fff, #fff9e8); }
 .wildcard-final-stage::before { background: #ffc936; opacity: .22; }

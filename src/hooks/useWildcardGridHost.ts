@@ -6,8 +6,10 @@ import {
   continueWildcardGridResult,
   createWildcardGridState,
   liveModeQuestionCount,
+  passWildcardGridQuestion,
   publicLiveQuestion,
   resolveWildcardGrid,
+  revealWildcardGridAnswer,
   resolveWildcardGridTie,
   scoreWildcardGridAnswer,
   selectWildcardGridTile,
@@ -118,6 +120,22 @@ export function useWildcardGridHost({
     finally { setBusy(false); }
   }, [persist, setError, state]);
 
+  const passQuestion = useCallback(async (teamId: string) => {
+    if (!state) return;
+    setBusy(true); setError("");
+    try { await persist(passWildcardGridQuestion(state, teamId)); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "Could not pass this question."); }
+    finally { setBusy(false); }
+  }, [persist, setError, state]);
+
+  const revealAnswer = useCallback(async () => {
+    if (!state) return;
+    setBusy(true); setError("");
+    try { await persist(revealWildcardGridAnswer(state)); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "Could not show the answer."); }
+    finally { setBusy(false); }
+  }, [persist, setError, state]);
+
   const continueResult = useCallback(async () => {
     if (!state) return;
     setBusy(true); setError("");
@@ -161,5 +179,5 @@ export function useWildcardGridHost({
     } finally { setBusy(false); }
   }, [refresh, send, session, setError]);
 
-  return { state, busy, start, selectTile, markAnswer, continueResult, resolveWildcard, chooseTieWinner, finish };
+  return { state, busy, start, selectTile, markAnswer, passQuestion, revealAnswer, continueResult, resolveWildcard, chooseTieWinner, finish };
 }

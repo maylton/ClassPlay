@@ -7,6 +7,39 @@ import { LIVE_MODE_CATALOG } from "@/lib/live/live-catalog";
 import type { ActivitySet, GameSession, LiveGameMode, LivePlayer, Team } from "@/lib/types";
 import { PlayerScoreboard, TeamScoreboard } from "./LiveScoreboards";
 
+/** Lobby editor for team names; a name is saved when the field loses focus or Enter is pressed. */
+function TeamNames({ teams, disabled, onRename }: { teams: Team[]; disabled: boolean; onRename: (teamId: string, name: string) => void }) {
+  const commit = (team: Team, input: HTMLInputElement) => {
+    const name = input.value.trim();
+    if (!name || name === team.name) { input.value = team.name; return; }
+    onRename(team.id, name);
+  };
+  return (
+    <div className="lobby-team-names">
+      <span className="eyebrow">Teams · click a name to rename it</span>
+      <div>
+        {teams.map((team) => (
+          <label key={`${team.id}-${team.name}`} style={{ "--team-color": team.color } as React.CSSProperties}>
+            <i aria-hidden="true" />
+            <input
+              defaultValue={team.name}
+              maxLength={24}
+              disabled={disabled}
+              aria-label={`Name of ${team.name}`}
+              onBlur={(event) => commit(team, event.currentTarget)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") event.currentTarget.blur();
+                if (event.key === "Escape") { event.currentTarget.value = team.name; event.currentTarget.blur(); }
+              }}
+            />
+            <AppIcon name="pencil-square" />
+          </label>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function HostLobby({
   session,
   activity,
@@ -22,6 +55,7 @@ export function HostLobby({
   isWildcardGrid,
   onToggleLock,
   onCycleTeam,
+  onRenameTeam,
   onRemovePlayer,
   onToggleSetting,
   onStart,
@@ -40,6 +74,7 @@ export function HostLobby({
   isWildcardGrid: boolean;
   onToggleLock: () => void;
   onCycleTeam: (player: LivePlayer) => void;
+  onRenameTeam: (teamId: string, name: string) => void;
   onRemovePlayer: (playerId: string) => void;
   onToggleSetting: (key: "leaderboardEnabled" | "timerEnabled") => void;
   onStart: () => void;
@@ -65,6 +100,7 @@ export function HostLobby({
             {players.map((player) => <div className="lobby-player" key={player.id} style={player.teamId ? { borderColor: teams.find((team) => team.id === player.teamId)?.color } : undefined}><span>{player.nickname.slice(0,1).toUpperCase()}</span><b>{player.nickname}</b>{session.mode === "team" && !isDynamite && <button onClick={() => onCycleTeam(player)}>{teams.find((team) => team.id === player.teamId)?.name ?? "Team"} <AppIcon name="arrow-repeat" /></button>}<button className="kick-player" onClick={() => onRemovePlayer(player.id)} aria-label={`Remove ${player.nickname}`}><AppIcon name="x-lg" /></button></div>)}
             {!players.length && <div className="empty-lobby"><span><AppIcon name={isWildcardGrid ? "display" : "people"} /></span><strong>{isWildcardGrid ? "Projector-only is ready." : "Waiting for students…"}</strong><p>{isWildcardGrid ? "You can start now. Phones are an optional companion for this game." : "Names will appear here as they join."}</p></div>}
           </div>
+          {session.mode === "team" && !isDynamite && <TeamNames teams={teams} disabled={busy} onRename={onRenameTeam} />}
           {session.mode === "team" && !specialMode && <TeamScoreboard teams={teams} players={players} compact />}
           {isDynamite && <div className="dynamite-lobby-rule"><AppIcon name="fire" /><div><b>{session.settings.dynamiteTimerSeconds ?? 10}s fuse · last survivor wins</b><span>The turn order will be shuffled when the game starts and will stay visible to everyone.</span></div></div>}
           {isWildcardGrid && <div className="dynamite-lobby-rule wildcard-lobby-rule"><AppIcon name="grid-3x3-gap-fill" /><div><b>{session.settings.wildcardGridSize ?? 12} tiles · {teams.length} teams · {session.settings.wildcardGridIntensity === "chaos" ? "Chaos" : "Balanced"}</b><span>Teams answer out loud. You control the whole game here; connected phones only mirror team status.</span></div></div>}

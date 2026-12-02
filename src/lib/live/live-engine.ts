@@ -228,17 +228,26 @@ export function createWildcardGridState(
   };
 }
 
+/** Per-tile answering state, cleared whenever a tile opens or the turn moves on. */
+const CLEAR_ATTEMPTS = { answeringTeamId: null, attemptedTeamIds: [], answerRevealed: false, lastScoredTeamId: null };
+
 export function selectWildcardGridTile(state: WildcardGridState, tileNumber: number) {
   if (state.phase !== "board") throw new Error("A Wildcard Grid tile can only be selected from the board.");
   const tile = state.tiles.find((candidate) => candidate.number === tileNumber);
   if (!tile || tile.opened) throw new Error("That Wildcard Grid tile is no longer available.");
-  return { ...state, phase: "question" as const, currentTileNumber: tileNumber, lastAnswerCorrect: null, lastBasePoints: 0, pendingWildcard: null };
+  return { ...state, phase: "question" as const, currentTileNumber: tileNumber, ...CLEAR_ATTEMPTS, lastAnswerCorrect: null, lastBasePoints: 0, pendingWildcard: null };
+}
+
+export function wildcardGridAnsweringTeamId(state: WildcardGridState) {
+  return state.answeringTeamId ?? state.activeTeamId;
 }
 
 export function scoreWildcardGridAnswer(state: WildcardGridState, correct: boolean) {
   if (state.phase !== "question" || !state.currentTileNumber) throw new Error("Wildcard Grid is not waiting for an answer.");
   const active = state.activeTeamId;
-  const double = correct && Boolean(state.teamDoubleNext[active]);
+  const answering = wildcardGridAnsweringTeamId(state);
+  // Double Trouble belongs to the team whose turn it is, not to a team answering a passed question.
+  const double = correct && answering === active && Boolean(state.teamDoubleNext[active]);
   const points = correct ? (double ? 40 : 20) : 0;
   const tile = state.tiles.find((candidate) => candidate.number === state.currentTileNumber);
   if (!tile) throw new Error("Wildcard Grid could not find the active tile.");
@@ -246,12 +255,33 @@ export function scoreWildcardGridAnswer(state: WildcardGridState, correct: boole
     ...state,
     phase: "result" as const,
     tiles: state.tiles.map((candidate) => candidate.number === tile.number ? { ...candidate, opened: true } : candidate),
-    teamScores: { ...state.teamScores, [active]: (state.teamScores[active] ?? 0) + points },
+    teamScores: { ...state.teamScores, [answering]: (state.teamScores[answering] ?? 0) + points },
     teamDoubleNext: double ? { ...state.teamDoubleNext, [active]: false } : state.teamDoubleNext,
+    attemptedTeamIds: [...(state.attemptedTeamIds ?? []), answering],
+    answerRevealed: correct,
+    lastScoredTeamId: answering,
     lastAnswerCorrect: correct,
     lastBasePoints: points,
     pendingWildcard: tile.wildcard ?? null,
   };
+}
+
+/** Teams that can still answer the open tile after a miss (none once the answer is shown). */
+export function wildcardGridPassTargets(state: WildcardGridState) {
+  if (state.phase !== "result" || state.lastAnswerCorrect !== false || state.answerRevealed) return [];
+  const attempted = new Set(state.attemptedTeamIds ?? [wildcardGridAnsweringTeamId(state)]);
+  return state.teamOrder.filter((teamId) => !attempted.has(teamId));
+}
+
+/** After a miss, gives another team the chance to answer the same tile. */
+export function passWildcardGridQuestion(state: WildcardGridState, teamId: string) {
+  if (!wildcardGridPassTargets(state).includes(teamId)) throw new Error("This question can only be passed to a team that has not tried it yet.");
+  return { ...state, phase: "question" as const, answeringTeamId: teamId, lastAnswerCorrect: null, lastBasePoints: 0 };
+}
+
+export function revealWildcardGridAnswer(state: WildcardGridState) {
+  if (state.phase !== "result") throw new Error("Wildcard Grid is not showing an answer result.");
+  return { ...state, answerRevealed: true };
 }
 
 function consumeShield(state: WildcardGridState, teamId: string) {
@@ -270,16 +300,16 @@ function finishOrAdvanceWildcardTurn(state: WildcardGridState): WildcardGridStat
   if (allDone) {
     const best = Math.max(...state.teamOrder.map((teamId) => state.teamScores[teamId] ?? 0));
     const tiedTeamIds = state.teamOrder.filter((teamId) => (state.teamScores[teamId] ?? 0) === best);
-    return { ...state, tiles, phase: "finished", completedTurns, currentTileNumber: null, pendingWildcard: null, tiedTeamIds, winnerTeamId: tiedTeamIds.length === 1 ? tiedTeamIds[0] : null };
+    return { ...state, tiles, phase: "finished", completedTurns, currentTileNumber: null, ...CLEAR_ATTEMPTS, pendingWildcard: null, tiedTeamIds, winnerTeamId: tiedTeamIds.length === 1 ? tiedTeamIds[0] : null };
   }
   const currentIndex = Math.max(0, state.teamOrder.indexOf(state.activeTeamId));
   const activeTeamId = state.teamOrder[(currentIndex + 1) % state.teamOrder.length];
-  return { ...state, tiles, phase: "board", activeTeamId, completedTurns, currentTileNumber: null, lastAnswerCorrect: null, lastBasePoints: 0, pendingWildcard: null };
+  return { ...state, tiles, phase: "board", activeTeamId, completedTurns, currentTileNumber: null, ...CLEAR_ATTEMPTS, lastAnswerCorrect: null, lastBasePoints: 0, pendingWildcard: null };
 }
 
 export function continueWildcardGridResult(state: WildcardGridState) {
   if (state.phase !== "result") throw new Error("Wildcard Grid is not showing an answer result.");
-  if (state.pendingWildcard) return { ...state, phase: "wildcard" as const };
+  if (state.pendingWildcard) return { ...state, phase: "wildcard" as const, answerRevealed: true };
   return finishOrAdvanceWildcardTurn(state);
 }
 

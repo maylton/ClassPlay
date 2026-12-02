@@ -21,6 +21,11 @@ export function StudentWildcardGridStage({
   const myTeam = teamById(state, playerTeamId);
   const activeTeam = teamById(state, state.activeTeamId);
   const myTurn = Boolean(playerTeamId && playerTeamId === state.activeTeamId && state.phase !== "finished");
+  const answeringTeamId = state.answeringTeamId ?? state.activeTeamId;
+  const answeringTeam = teamById(state, answeringTeamId);
+  const passed = answeringTeamId !== state.activeTeamId;
+  const myAnswer = Boolean(playerTeamId && playerTeamId === answeringTeamId);
+  const answerShown = Boolean(state.lastAnswerCorrect || state.answerRevealed);
   const winner = teamById(state, state.winnerTeamId);
 
   return (
@@ -36,9 +41,9 @@ export function StudentWildcardGridStage({
 
         {state.phase === "board" && <><span className="wildcard-phone-icon"><AppIcon name={myTurn ? "grid-3x3-gap-fill" : "eye"} /></span><span className="eyebrow">{myTurn ? "YOUR TEAM’S TURN" : `${activeTeam?.name ?? "Another team"} is choosing`}</span><h1>{myTurn ? "Pick a tile together!" : "Watch the board."}</h1><p>{myTurn ? "Talk with your team and tell the teacher which number you want." : "The next tile will appear on the projector."}</p></>}
 
-        {state.phase === "question" && <><span className="wildcard-phone-icon"><AppIcon name="chat-square-text" /></span><span className="eyebrow">TILE {state.currentTileNumber}</span><h1>{myTurn ? "Talk it through." : `${activeTeam?.name ?? "The team"} is answering.`}</h1><p>{myTurn ? "Discuss the question with your team and answer out loud. No need to tap anything here." : "Follow the question on the projector."}</p></>}
+        {state.phase === "question" && <><span className="wildcard-phone-icon"><AppIcon name="chat-square-text" /></span><span className="eyebrow">{passed ? `TILE ${state.currentTileNumber} · PASSED` : `TILE ${state.currentTileNumber}`}</span><h1>{myAnswer ? (passed ? "Your chance to steal!" : "Talk it through.") : `${answeringTeam?.name ?? "The team"} is answering.`}</h1><p>{myAnswer ? "Discuss the question with your team and answer out loud. No need to tap anything here." : "Follow the question on the projector."}</p></>}
 
-        {state.phase === "result" && <><span className={`wildcard-phone-icon ${state.lastAnswerCorrect ? "correct" : "wrong"}`}><AppIcon name={state.lastAnswerCorrect ? "check-circle-fill" : "x-circle-fill"} /></span><span className="eyebrow">ANSWER CHECKED</span><h1>{state.lastAnswerCorrect ? `+${state.lastBasePoints ?? 20} points` : "+0 points"}</h1><p>{state.pendingWildcard ? "Wait — there may be something under this tile…" : "The next team is almost up."}</p></>}
+        {state.phase === "result" && <><span className={`wildcard-phone-icon ${state.lastAnswerCorrect ? "correct" : "wrong"}`}><AppIcon name={state.lastAnswerCorrect ? "check-circle-fill" : "x-circle-fill"} /></span><span className="eyebrow">ANSWER CHECKED</span><h1>{state.lastAnswerCorrect ? `+${state.lastBasePoints ?? 20} points` : "+0 points"}</h1><p>{!answerShown ? "The teacher may pass this question to another team." : state.pendingWildcard ? "Wait — there may be something under this tile…" : "The next team is almost up."}</p></>}
 
         {state.phase === "wildcard" && state.pendingWildcard && <><span className="wildcard-phone-icon wildcard"><AppIcon name="stars" /></span><span className="eyebrow">WILDCARD!</span><h1>{state.pendingWildcard.title}</h1><p>{state.pendingWildcard.description}</p><small>Watch the projector while the teacher resolves it.</small></>}
 

@@ -142,6 +142,13 @@ export interface WildcardGridState {
   teamShields: Record<string, boolean>;
   teamDoubleNext: Record<string, boolean>;
   currentTileNumber?: number | null;
+  /** Team answering the open tile: the active team, or another team it was passed to. */
+  answeringTeamId?: string | null;
+  /** Teams that have already answered the open tile. */
+  attemptedTeamIds?: string[];
+  /** Whether the open tile's answer is shown; stays hidden after a miss so it can be passed. */
+  answerRevealed?: boolean;
+  lastScoredTeamId?: string | null;
   lastAnswerCorrect?: boolean | null;
   lastBasePoints?: number;
   pendingWildcard?: WildcardEffect | null;

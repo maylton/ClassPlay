@@ -1,6 +1,7 @@
 "use client";
 
 import type { RealtimeChannel } from "@supabase/supabase-js";
+import { validateNickname } from "@/lib/live/live-engine";
 import { getBrowserSupabaseClient } from "@/lib/supabase/client";
 import type {
   ActivitySet,
@@ -220,6 +221,16 @@ export async function movePlayerToTeam(playerId: string, teamId: string | null) 
   const supabase = requireSupabase();
   const { error } = await supabase.from("players").update({ team_id: teamId }).eq("id", playerId);
   if (error) throw error;
+}
+
+/** Renames a team in the host's room; names follow the nickname rules and are unique per room. */
+export async function renameTeam(teamId: string, name: string) {
+  const validation = validateNickname(name);
+  if (!validation.ok) throw new Error(`Team name: ${validation.message}`);
+  const supabase = requireSupabase();
+  const { error } = await supabase.from("teams").update({ name: validation.nickname }).eq("id", teamId);
+  if (error) throw new Error(error.code === "23505" ? "Another team in this room already has that name." : error.message);
+  return validation.nickname;
 }
 
 export async function removeLivePlayer(playerId: string) {

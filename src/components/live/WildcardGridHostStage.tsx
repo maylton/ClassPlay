@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AppIcon } from "@/components/AppIcon";
 import { ActivityImage } from "@/components/media/ActivityImage";
+import { wildcardGridAnsweringTeamId, wildcardGridPassTargets } from "@/lib/live/live-engine";
 import type { GameSession, WildcardGridQuestionSource, WildcardGridState } from "@/lib/types";
 
 function teamById(state: WildcardGridState, teamId: string) {
@@ -48,6 +49,8 @@ export function WildcardGridHostStage({
   error,
   onTile,
   onMark,
+  onPass,
+  onRevealAnswer,
   onContinueResult,
   onResolveWildcard,
   onTieWinner,
@@ -60,12 +63,20 @@ export function WildcardGridHostStage({
   error: string;
   onTile: (tileNumber: number) => void;
   onMark: (correct: boolean) => void;
+  onPass: (teamId: string) => void;
+  onRevealAnswer: () => void;
   onContinueResult: () => void;
   onResolveWildcard: (targetTeamId?: string) => void;
   onTieWinner: (teamId: string) => void;
   onFinish: () => void;
 }) {
   const activeTeam = teamById(state, state.activeTeamId);
+  const answeringTeamId = wildcardGridAnsweringTeamId(state);
+  const answeringTeam = teamById(state, answeringTeamId);
+  const isSteal = answeringTeamId !== state.activeTeamId;
+  const scoredTeam = teamById(state, state.lastScoredTeamId ?? answeringTeamId);
+  const passTargets = wildcardGridPassTargets(state);
+  const answerShown = Boolean(state.lastAnswerCorrect || state.answerRevealed);
   const pending = state.pendingWildcard;
   const rankings = [...state.teams].sort((a, b) => (state.teamScores[b.id] ?? 0) - (state.teamScores[a.id] ?? 0));
   const winner = state.winnerTeamId ? teamById(state, state.winnerTeamId) : null;
@@ -113,15 +124,15 @@ export function WildcardGridHostStage({
 
       {state.phase === "question" && session.currentQuestion && (
         <section className="wildcard-question-stage">
-          <div className="wildcard-question-kicker"><span>Tile {state.currentTileNumber}</span><b style={{ color: activeTeam?.color }}>{activeTeam?.name}</b></div>
+          <div className="wildcard-question-kicker"><span>Tile {state.currentTileNumber}</span><b style={{ color: answeringTeam?.color }}>{answeringTeam?.name}</b>{isSteal && <em className="wildcard-steal-tag"><AppIcon name="arrow-left-right" /> Passed question</em>}</div>
           <div className="wildcard-question-source"><AppIcon name={sourceIcon(visibleSource)} /> {sourceLabel(visibleSource)}</div>
           {session.currentQuestion.imageUrl && <ActivityImage refValue={session.currentQuestion.imageUrl} alt={session.currentQuestion.prompt} className="wildcard-question-image" />}
           <span className="eyebrow">ANSWER OUT LOUD</span>
           <h1>{session.currentQuestion.prompt}</h1>
-          <p>Talk it through as a team. The teacher marks the answer.</p>
+          <p>{isSteal ? `${activeTeam?.name ?? "The team"} missed it. ${answeringTeam?.name ?? "This team"} can win the points.` : "Talk it through as a team. The teacher marks the answer."}</p>
           <div className="wildcard-teacher-mark">
             <button className="wildcard-wrong" disabled={busy} onClick={() => onMark(false)}><AppIcon name="x-lg" /> Not quite <small>+0</small></button>
-            <button className="wildcard-correct" disabled={busy} onClick={() => onMark(true)}><AppIcon name="check-lg" /> Correct <small>{state.teamDoubleNext[state.activeTeamId] ? "+40" : "+20"}</small></button>
+            <button className="wildcard-correct" disabled={busy} onClick={() => onMark(true)}><AppIcon name="check-lg" /> Correct <small>{!isSteal && state.teamDoubleNext[state.activeTeamId] ? "+40" : "+20"}</small></button>
           </div>
         </section>
       )}
@@ -129,11 +140,21 @@ export function WildcardGridHostStage({
       {state.phase === "result" && (
         <section className={`wildcard-result-stage ${state.lastAnswerCorrect ? "correct" : "wrong"}`}>
           <span className="wildcard-result-icon"><AppIcon name={state.lastAnswerCorrect ? "check-circle-fill" : "x-circle-fill"} /></span>
-          <span className="eyebrow">{state.lastAnswerCorrect ? "NICE WORK" : "NOT THIS TIME"}</span>
+          <span className="eyebrow">{state.lastAnswerCorrect ? `NICE WORK, ${(scoredTeam?.name ?? "TEAM").toLocaleUpperCase()}` : "NOT THIS TIME"}</span>
           <h1 className="wildcard-score-pop">{state.lastAnswerCorrect ? `+${state.lastBasePoints ?? 20} points` : "+0 points"}</h1>
-          {currentCorrect && <div className="wildcard-answer-reveal"><small>Correct answer</small><strong>{currentCorrect}</strong></div>}
-          {pending && <div className="wildcard-hidden-tease"><AppIcon name="stars" /><span>There&apos;s something hidden under Tile {state.currentTileNumber}…</span></div>}
-          <button className="button button-primary button-large" disabled={busy} onClick={onContinueResult}>{pending ? <>Reveal the Wildcard <AppIcon name="arrow-right" /></> : <>Back to the board <AppIcon name="arrow-right" /></>}</button>
+          {answerShown && currentCorrect && <div className="wildcard-answer-reveal"><small>Correct answer</small><strong>{currentCorrect}</strong></div>}
+          {!answerShown ? (
+            <div className="wildcard-pass">
+              {passTargets.length > 0 && <>
+                <small>GIVE ANOTHER TEAM A CHANCE</small>
+                <div className="wildcard-targets-row">{passTargets.map((teamId) => { const team = teamById(state, teamId); return <button disabled={busy} style={{ "--team-color": team?.color ?? "#6c7b73" } as React.CSSProperties} onClick={() => onPass(teamId)} key={teamId}><AppIcon name="arrow-left-right" /> Pass to {team?.name ?? "Team"}</button>; })}</div>
+              </>}
+              <button className="button button-primary button-large" disabled={busy} onClick={onRevealAnswer}>Show the answer <AppIcon name="eye" /></button>
+            </div>
+          ) : <>
+            {pending && <div className="wildcard-hidden-tease"><AppIcon name="stars" /><span>There&apos;s something hidden under Tile {state.currentTileNumber}…</span></div>}
+            <button className="button button-primary button-large" disabled={busy} onClick={onContinueResult}>{pending ? <>Reveal the Wildcard <AppIcon name="arrow-right" /></> : <>Back to the board <AppIcon name="arrow-right" /></>}</button>
+          </>}
         </section>
       )}
 
