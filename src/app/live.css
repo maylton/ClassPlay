@@ -1,0 +1,325 @@
+/* ClassPlay — live rooms on the frosted-glass foundation (glass.css).
+   Covers the host projector (lobby, question, results), the live setup and
+   the student phone. Dynamite and Wildcard Grid keep their own game worlds.
+   Components keep their classes; this file re-skins them. */
+
+/* ==========================================================================
+   Host projector
+   ========================================================================== */
+.frost-page .host-room:not(.dynamite-host-screen):not(.dynamite-final-screen) {
+  min-height: 100vh;
+  padding-bottom: 3rem;
+  background: transparent !important;
+  color: var(--cp-ink) !important;
+  font-family: var(--fx-font);
+}
+
+.frost-page .host-room :is(h1, h2, p) {
+  margin: 0;
+}
+
+/* Header: the floating glass bar. */
+.frost-page .host-room:not(.dynamite-host-screen) .live-host-header {
+  position: sticky;
+  top: 12px;
+  z-index: 40;
+  width: min(1400px, 100% - 2 * var(--fx-gutter));
+  height: auto;
+  min-height: 60px;
+  margin: 12px auto 1.2rem;
+  padding: .45rem .55rem .45rem .9rem;
+  border: 1px solid var(--glass-line) !important;
+  border-radius: 999px;
+  background: var(--glass) !important;
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur) !important;
+  color: var(--cp-ink) !important;
+}
+
+.frost-page .host-room:not(.dynamite-host-screen) .live-host-header :is(.play-brand span, > div > span) {
+  color: var(--cp-ink) !important;
+}
+
+.frost-page .host-room .play-brand b {
+  border-radius: 12px;
+  background: var(--cp-violet) !important;
+  box-shadow: 0 8px 18px -8px rgba(106, 90, 224, .9) !important;
+  font-family: var(--fx-font);
+}
+
+.frost-page .host-room .play-brand span {
+  font-stretch: 108%;
+  font-weight: 800;
+}
+
+.frost-page .host-round-meta span,
+.frost-page .live-presence {
+  padding: .3rem .7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .75);
+  color: var(--cp-ink) !important;
+  font-weight: 650;
+  font-size: .85rem;
+}
+
+.frost-page .live-presence {
+  color: #0f6b4e;
+}
+
+/* Panels: frosted sheets. */
+.frost-page :is(.join-panel, .lobby-players-panel, .host-question-panel, .live-score-panel, .final-live-card) {
+  border: 1px solid var(--glass-line) !important;
+  border-radius: 30px !important;
+  background: rgba(255, 255, 255, .78) !important;
+  box-shadow: var(--glass-shadow) !important;
+  backdrop-filter: var(--glass-blur);
+  color: var(--cp-ink) !important;
+}
+
+.frost-page .host-room .eyebrow {
+  color: var(--cp-violet);
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+/* Lobby: the room code is the hero of the projector. */
+.frost-page .join-domain {
+  font-stretch: 106%;
+  font-weight: 750;
+}
+
+.frost-page .room-code-display {
+  font-family: var(--fx-font);
+  font-stretch: 112%;
+  font-weight: 900;
+  letter-spacing: .04em;
+  color: var(--cp-ink);
+}
+
+.frost-page .room-code-display span {
+  color: var(--cp-violet);
+}
+
+.frost-page .qr-shell {
+  border: 0;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(28, 26, 41, .06), 0 12px 28px -18px rgba(55, 40, 150, .5);
+}
+
+.frost-page .lobby-heading h1 {
+  font-stretch: 108%;
+  font-weight: 850;
+  letter-spacing: -.04em;
+}
+
+.frost-page .player-count-badge {
+  border-radius: 999px;
+  background: rgba(79, 209, 168, .2);
+  color: #0f6b4e;
+}
+
+.frost-page .lobby-player {
+  border: 1px solid rgba(28, 26, 41, .07);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(28, 26, 41, .05);
+}
+
+.frost-page .lobby-player > span {
+  border-radius: 12px;
+  background: rgba(106, 90, 224, .12);
+  color: var(--cp-violet);
+}
+
+.frost-page .toggle-chip {
+  border: 1px solid rgba(28, 26, 41, .1);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--cp-ink);
+  font-family: var(--fx-font);
+  font-weight: 650;
+}
+
+.frost-page .toggle-chip.on {
+  border-color: transparent;
+  background: rgba(182, 234, 74, .35);
+}
+
+/* Question on the projector. */
+.frost-page .host-question-panel h1 {
+  font-stretch: 108%;
+  font-weight: 850;
+  letter-spacing: -.045em;
+}
+
+.frost-page .host-room .game-progress {
+  background: rgba(106, 90, 224, .12) !important;
+}
+
+.frost-page .host-room .game-progress span {
+  background: linear-gradient(90deg, var(--cp-violet), #8f84ff) !important;
+}
+
+.frost-page .host-options-grid > div {
+  border: 1px solid rgba(28, 26, 41, .07) !important;
+  border-radius: 20px !important;
+  background: #fff !important;
+  box-shadow: 0 1px 2px rgba(28, 26, 41, .05), 0 10px 24px -18px rgba(55, 40, 150, .45);
+  font-family: var(--fx-font);
+}
+
+.frost-page .host-options-grid > div.revealed-correct {
+  border-color: var(--cp-mint) !important;
+  background: #dcf7ec !important;
+  color: #0f5c44;
+}
+
+.frost-page .round-answer-reveal {
+  border-radius: 999px;
+  background: #dcf7ec !important;
+  color: #0f5c44 !important;
+  font-weight: 700;
+}
+
+/* Scoreboards. */
+.frost-page .host-room :is(.player-scoreboard, .team-scoreboard) li,
+.frost-page .final-live-card :is(.player-scoreboard, .team-scoreboard) li {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .8) !important;
+}
+
+/* Final screen: make the trophy and title visible on the light card. */
+.frost-page .final-live-card .completion-burst {
+  display: grid;
+  place-items: center;
+  width: 4.6rem;
+  height: 4.6rem;
+  margin: 0 auto 1rem;
+  border-radius: 22px;
+  background: linear-gradient(150deg, var(--cp-sun), #ffe49b);
+  color: #7a5200;
+  font-size: 2rem;
+}
+
+.frost-page .final-live-card h1 {
+  color: var(--cp-ink) !important;
+  font-stretch: 108%;
+  font-weight: 850;
+  letter-spacing: -.045em;
+}
+
+.frost-page .final-live-card p {
+  color: var(--cp-ink-soft);
+}
+
+.frost-page .host-room .text-danger {
+  border: 0;
+  background: none;
+  color: #b33b22;
+  font-family: var(--fx-font);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Live setup (/host/new)
+   ========================================================================== */
+.frost-page :is(.live-setup-main, .cloud-setup-screen) {
+  background: transparent !important;
+  font-family: var(--fx-font);
+}
+
+.frost-page :is(.cloud-setup-card, .live-activity-preview, .live-options-card) {
+  border: 1px solid var(--glass-line) !important;
+  border-radius: 28px !important;
+  background: var(--glass) !important;
+  box-shadow: var(--glass-shadow) !important;
+  backdrop-filter: var(--glass-blur);
+  color: var(--cp-ink) !important;
+}
+
+.frost-page .live-activity-preview :is(h1, h2, p, span, small, strong) {
+  color: inherit;
+}
+
+.frost-page .mode-segmented button {
+  border-radius: 16px;
+  font-family: var(--fx-font);
+}
+
+.frost-page .mode-segmented button.active {
+  border-color: var(--cp-violet) !important;
+  background: rgba(106, 90, 224, .08) !important;
+  box-shadow: 0 0 0 3px rgba(106, 90, 224, .14) !important;
+}
+
+.frost-page .live-setting-summary span {
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .8);
+}
+
+/* ==========================================================================
+   Student phone (/join)
+   ========================================================================== */
+.frost-page :is(.student-join-screen, .student-live-screen):not(.dynamite-student-screen):not(.wildcard-student-screen) {
+  background: transparent !important;
+  color: var(--cp-ink);
+  font-family: var(--fx-font);
+}
+
+.frost-page :is(.student-join-card, .student-question-card, .student-result-card, .student-waiting-card) {
+  border: 1px solid var(--glass-line) !important;
+  border-radius: 28px !important;
+  background: rgba(255, 255, 255, .82) !important;
+  box-shadow: var(--glass-shadow) !important;
+  backdrop-filter: var(--glass-blur);
+  color: var(--cp-ink) !important;
+}
+
+.frost-page .student-join-card input {
+  border: 1px solid rgba(28, 26, 41, .12);
+  border-radius: 16px;
+  background: #fff;
+  font-family: var(--fx-font);
+}
+
+.frost-page .student-join-card input:focus {
+  border-color: var(--cp-violet);
+  outline: 0;
+  box-shadow: 0 0 0 4px rgba(106, 90, 224, .15);
+}
+
+.frost-page .student-brand b {
+  border-radius: 10px;
+  background: var(--cp-violet) !important;
+  box-shadow: none !important;
+}
+
+.frost-page .student-live-header {
+  border-radius: 999px;
+  background: var(--glass);
+  backdrop-filter: var(--glass-blur);
+}
+
+.frost-page .student-answer-grid button {
+  border: 1px solid rgba(28, 26, 41, .07);
+  border-radius: 20px;
+  background: #fff;
+  font-family: var(--fx-font);
+}
+
+.frost-page .student-join-card .student-brand {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  width: 100%;
+  margin-bottom: .9rem;
+  font-family: var(--fx-font);
+  font-weight: 800;
+}
+
+.frost-page .student-join-card > .eyebrow {
+  display: block;
+  color: var(--cp-violet);
+}

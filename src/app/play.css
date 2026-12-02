@@ -32,25 +32,6 @@
   gap: .4rem;
 }
 
-.frost-page .icon-settings-button {
-  width: 2.6rem;
-  height: 2.6rem;
-  border: 1px solid var(--glass-line) !important;
-  border-radius: 50% !important;
-  background: rgba(255, 255, 255, .75) !important;
-  box-shadow: none !important;
-  color: var(--cp-ink);
-}
-
-.frost-page .settings-popover {
-  border: 1px solid var(--glass-line) !important;
-  border-radius: 22px !important;
-  background: rgba(255, 255, 255, .96) !important;
-  box-shadow: var(--glass-shadow-hover) !important;
-  backdrop-filter: var(--glass-blur);
-  font-family: var(--fx-font);
-}
-
 /* Hero ------------------------------------------------------------------- */
 .hub-hero {
   display: grid;
