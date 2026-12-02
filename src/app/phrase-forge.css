@@ -1,21 +1,443 @@
-.mode-card.forge { --mode-bg:#ea5a2a; --mode-fg:#fff; --mode-shadow:#7f2d1d; }
-.compatible-variant-card.forge { --variant-accent:#ea5a2a; }
-.phrase-forge { --forge-orange:#ff6b2c; --forge-gold:#ffc83d; --forge-hot:#ff3d2e; --forge-metal:#30364a; --forge-dark:#141824; }
-.forge-hud > div:nth-child(2) strong { color:#ffc83d; }.forge-hud > div:nth-child(3) strong { color:#ff8b5a; }
-.forge-heat-panel { margin-bottom:.85rem; padding:.75rem 1rem; display:grid; grid-template-columns:auto minmax(120px,1fr) auto; gap:.8rem; align-items:center; border:2px solid #51596f; border-radius:16px; background:#202635; color:#fff; box-shadow:0 5px 0 #0d1019; }
-.forge-heat-panel small{display:block;color:#aeb6c9;font-size:.55rem;font-weight:900;letter-spacing:.14em}.forge-heat-panel strong{display:block;color:#ffc83d;font-size:.85rem;letter-spacing:.08em}.forge-heat-panel>b{font-size:1rem}.forge-heat-track{height:13px;overflow:hidden;border-radius:999px;background:#101522;box-shadow:inset 0 2px 3px rgba(0,0,0,.5)}.forge-heat-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ffb12e,#ff6b2c,#ff342d);box-shadow:0 0 15px rgba(255,93,38,.55);transition:width .35s ease}
-.forge-workshop { position:relative; min-height:560px; overflow:hidden; padding:1rem; border:3px solid #454b5e; border-radius:28px; background:linear-gradient(180deg,#242a37 0 23%,#191e29 23% 100%); box-shadow:inset 0 -60px 100px rgba(0,0,0,.35),0 9px 0 #0d1018; isolation:isolate; }
-.forge-backdrop{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px);background-size:36px 36px}.forge-pipe{position:absolute;top:8%;height:26px;border:5px solid #4b5263;background:#2d3341;box-shadow:inset 0 4px 0 rgba(255,255,255,.08)}.forge-pipe::after{content:"";position:absolute;right:-19px;top:-12px;width:20px;height:42px;border:5px solid #4b5263;border-left:0;border-radius:0 11px 11px 0}.pipe-a{left:-2%;width:31%}.pipe-b{right:-2%;width:22%;transform:scaleX(-1)}
-.forge-furnace{position:absolute;left:50%;top:20%;width:190px;height:175px;transform:translateX(-50%);border:8px solid #555d70;border-radius:82px 82px 16px 16px;background:#272c39;box-shadow:0 12px 0 #11151e}.forge-furnace::before{content:"";position:absolute;inset:38px 32px 24px;border:6px solid #6b5360;border-radius:50% 50% 14px 14px;background:radial-gradient(circle at 50% 80%,#fff18b 0 10%,#ff9c32 30%,#e84128 55%,#3b1c29 78%);box-shadow:0 0 34px rgba(255,83,39,.55);animation:forge-furnace-pulse 1.2s ease-in-out infinite alternate}.forge-furnace i,.forge-furnace b{position:absolute;bottom:28px;width:34px;height:70px;border-radius:50% 50% 35% 35%;background:#ffd451;filter:blur(1px);animation:forge-flame .6s ease-in-out infinite alternate}.forge-furnace i{left:58px;transform:rotate(-8deg)}.forge-furnace b{right:55px;height:54px;animation-delay:-.3s}
-.forge-spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffd75a;box-shadow:0 0 8px #ff9e34;animation:forge-spark-rise 2s linear infinite}.spark-a{left:42%;top:43%}.spark-b{left:55%;top:39%;animation-delay:-.7s}.spark-c{left:61%;top:45%;animation-delay:-1.25s}
-.forge-instruction{position:relative;z-index:3;max-width:760px;margin:0 auto 11rem;padding:.85rem 1rem;text-align:center;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(13,17,27,.78);backdrop-filter:blur(5px);color:#fff}.forge-instruction small{display:block;color:#ffc83d;font-size:.56rem;font-weight:950;letter-spacing:.18em}.forge-instruction strong{display:block;margin:.2rem 0;font-size:clamp(1.05rem,2vw,1.55rem)}.forge-instruction span{color:#b9c1d2;font-size:.76rem}
-.forge-hammer{position:absolute;z-index:5;left:calc(50% + 175px);top:185px;width:90px;height:155px;transform:rotate(24deg);transform-origin:50% 100%;filter:drop-shadow(0 8px 6px rgba(0,0,0,.35))}.forge-hammer span{position:absolute;left:37px;top:32px;width:18px;height:125px;border-radius:10px;background:linear-gradient(90deg,#875126,#c67a37,#75431f);border:2px solid #57351d}.forge-hammer i{position:absolute;left:6px;top:8px;width:78px;height:47px;border-radius:10px 13px 8px 8px;background:linear-gradient(180deg,#747d91,#3c4354);border:4px solid #292e3c;box-shadow:inset 0 5px 0 rgba(255,255,255,.14)}.forge-hammer.is-hammering{animation:forge-hammer-hit .52s cubic-bezier(.35,.8,.3,1)}
-.forge-anvil{position:absolute;z-index:2;left:50%;top:306px;width:230px;height:100px;transform:translateX(-50%);filter:drop-shadow(0 14px 8px rgba(0,0,0,.45))}.forge-anvil span{position:absolute;left:7px;right:7px;top:0;height:42px;border-radius:8px 22px 8px 8px;background:linear-gradient(180deg,#788195,#41495b);border:4px solid #2b3040}.forge-anvil span::after{content:"";position:absolute;right:-42px;top:5px;border-left:48px solid #545d70;border-top:14px solid transparent;border-bottom:14px solid transparent}.forge-anvil i{position:absolute;left:78px;top:38px;width:78px;height:63px;clip-path:polygon(15% 0,85% 0,100% 100%,0 100%);background:#3e4658;border-bottom:8px solid #252a37}
-.forge-assembly{position:relative;z-index:7;min-height:118px;margin:0 auto 1rem;padding:1rem;max-width:900px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:.55rem;border:2px solid #687084;border-radius:18px;background:rgba(20,24,36,.94);box-shadow:inset 0 0 35px rgba(255,97,42,.08),0 7px 0 #0d111a}.forge-placeholder{align-self:center;color:#8e98ad;font-weight:750}
-.forge-token{display:flex;align-items:stretch;overflow:hidden;border:2px solid #717b91;border-radius:9px;background:linear-gradient(180deg,#596176,#343b4d);box-shadow:0 4px 0 #1c2130,0 0 0 2px rgba(255,177,57,.08);transition:transform .15s ease,box-shadow .15s ease}.forge-token.dragging{box-shadow:0 9px 16px rgba(0,0,0,.4),0 0 18px rgba(255,168,52,.45)}.forge-grip,.forge-token-text{border:0;background:transparent;color:#fff;cursor:pointer}.forge-grip{padding:.45rem .32rem;color:#aeb6c8;border-right:1px solid rgba(255,255,255,.13)}.forge-token-text{padding:.55rem .65rem;font-weight:900;font-size:.88rem}.forge-token button:disabled{cursor:default}
-.forge-conveyor-wrap{position:relative;z-index:4;max-width:960px;margin:0 auto}.forge-conveyor-label{display:flex;justify-content:space-between;margin:0 .5rem .35rem;color:#c4cbd8}.forge-conveyor-label span{font-size:.57rem;font-weight:950;letter-spacing:.15em}.forge-conveyor-label small{font-weight:750}.forge-conveyor{position:relative;min-height:112px;padding:.75rem;overflow:hidden;border:5px solid #3e4555;border-radius:18px;background:#171b25;box-shadow:0 7px 0 #0c0f15}.forge-belt{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#272d3b 0 32px,#313848 32px 62px);opacity:.85;animation:forge-conveyor 2s linear infinite}.forge-belt::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:15px;background:repeating-radial-gradient(circle at 9px 7px,#697287 0 5px,#242a36 6px 10px);background-size:28px 15px}.forge-pool{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem}.forge-pool button{padding:.62rem .78rem;border:2px solid #8a7651;border-radius:8px;background:linear-gradient(180deg,#d9943e,#9e572c);color:#fff4d6;font-weight:900;box-shadow:0 4px 0 #5c321f,0 0 12px rgba(255,119,40,.16);cursor:pointer;transition:transform .12s ease}.forge-pool button:hover:not(:disabled){transform:translateY(-3px)}.forge-pool button:disabled{opacity:.45;cursor:default}
-.forge-feedback{position:relative;z-index:8;min-height:54px;margin:.8rem 0 .25rem;display:grid;place-items:center;text-align:center}.forge-feedback span{padding:.7rem 1rem;display:inline-flex;align-items:center;gap:.45rem;border-radius:999px;font-weight:950;box-shadow:0 5px 0 rgba(0,0,0,.3);animation:forge-feedback-pop .3s ease-out}.forge-feedback .master{background:#ffc83d;color:#312313}.forge-feedback .correct{background:#7cf0c7;color:#173b31}.forge-feedback .wrong{background:#ff8b72;color:#512218}.forge-workshop.feedback-wrong .forge-assembly{animation:forge-shake .36s ease-in-out}.forge-workshop.feedback-master::after{content:"";position:absolute;inset:0;z-index:10;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(255,224,99,.34),transparent 45%);animation:forge-master-flash .8s ease-out both}
-.forge-strike{width:min(420px,100%);margin:.95rem auto 0;display:flex;justify-content:center}.heat-blazing .forge-furnace::before,.heat-molten .forge-furnace::before{box-shadow:0 0 55px rgba(255,75,39,.85)}.heat-molten .forge-workshop{border-color:#ff7849;box-shadow:inset 0 -60px 100px rgba(0,0,0,.35),0 9px 0 #0d1018,0 0 30px rgba(255,81,38,.28)}
-@keyframes forge-furnace-pulse{to{filter:brightness(1.18);transform:scale(1.025)}}@keyframes forge-flame{to{transform:translateY(-8px) scaleY(1.18)}}@keyframes forge-spark-rise{0%{opacity:0;transform:translateY(20px)}20%{opacity:1}100%{opacity:0;transform:translateY(-90px) translateX(20px)}}@keyframes forge-conveyor{to{background-position:62px 0}}@keyframes forge-hammer-hit{0%,100%{transform:rotate(24deg)}46%{transform:translate(-92px,92px) rotate(-38deg)}62%{transform:translate(-88px,86px) rotate(-34deg)}}@keyframes forge-feedback-pop{from{opacity:0;transform:translateY(7px) scale(.9)}to{opacity:1;transform:none}}@keyframes forge-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}@keyframes forge-master-flash{from{opacity:1}to{opacity:0}}
-.phrase-forge.reduced-motion .forge-furnace::before,.phrase-forge.reduced-motion .forge-furnace i,.phrase-forge.reduced-motion .forge-furnace b,.phrase-forge.reduced-motion .forge-spark,.phrase-forge.reduced-motion .forge-belt,.phrase-forge.reduced-motion .forge-hammer,.phrase-forge.reduced-motion .forge-feedback span,.phrase-forge.reduced-motion .forge-assembly{animation:none!important;transition:none!important}
-@media(max-width:760px){.forge-workshop{min-height:530px;border-radius:22px}.forge-furnace{width:155px;height:148px}.forge-instruction{margin-bottom:9rem}.forge-hammer{left:calc(50% + 105px);top:175px;transform:scale(.8) rotate(24deg)}.forge-anvil{top:286px;transform:translateX(-50%) scale(.82)}.forge-assembly{min-height:105px;padding:.75rem}.forge-heat-panel{grid-template-columns:1fr auto}.forge-heat-track{grid-column:1/-1;grid-row:2}.forge-heat-panel>b{grid-column:2;grid-row:1}}
+/* Phrase Forge — the anvil is the answer (night stage)
+   Cool steel ingots wait on a tray; placed on the anvil they glow hot. The
+   forge heat is a thermometer in the workshop header and the furnace is an
+   ambient glow, not a separate illustration. Markup and logic are unchanged. */
+
+.phrase-forge {
+  --forge-hot: #ff6b2c;
+  --forge-gold: #ffc83d;
+  --forge-steel: #5b6478;
+  --forge-steel-2: #3a4152;
+  --forge-iron: #23283a;
+  --forge-glow: rgba(255, 107, 44, .22);
+  color: #fff;
+  font-family: var(--fx-font, inherit);
+}
+
+.phrase-forge.heat-hot { --forge-glow: rgba(255, 107, 44, .32); }
+.phrase-forge.heat-blazing { --forge-glow: rgba(255, 90, 40, .45); }
+.phrase-forge.heat-molten { --forge-glow: rgba(255, 70, 30, .6); }
+
+/* ==========================================================================
+   Workshop
+   ========================================================================== */
+.phrase-forge .forge-heat-panel,
+.phrase-forge .forge-workshop {
+  width: min(1040px, 100%);
+  margin-inline: auto;
+}
+
+/* Heat: a thermometer strip above the workshop. */
+.phrase-forge .forge-heat-panel {
+  display: grid;
+  grid-template-columns: auto minmax(120px, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  margin-top: .8rem;
+  margin-bottom: .8rem;
+  padding: .7rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .06);
+  box-shadow: none;
+  backdrop-filter: blur(24px) saturate(150%);
+}
+
+.forge-heat-panel small {
+  display: block;
+  color: rgba(255, 255, 255, .6);
+  font-weight: 700;
+  font-size: .7rem;
+  letter-spacing: .14em;
+}
+
+.forge-heat-panel strong {
+  display: block;
+  color: var(--forge-gold);
+  font-stretch: 108%;
+  font-weight: 850;
+  font-size: 1rem;
+  letter-spacing: .04em;
+}
+
+.forge-heat-panel > b {
+  font-stretch: 108%;
+  font-weight: 850;
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.forge-heat-track {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .08);
+}
+
+.forge-heat-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffc83d, #ff6b2c 60%, #ff3d2e);
+  box-shadow: 0 0 16px rgba(255, 107, 44, .6);
+  transition: width .4s ease;
+}
+
+.phrase-forge .forge-workshop {
+  position: relative;
+  display: grid;
+  gap: 1.2rem;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 30px;
+  background:
+    radial-gradient(60% 55% at 50% 0%, var(--forge-glow), transparent 70%),
+    linear-gradient(180deg, #1d2130, #151823);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 30px 60px -36px rgba(0, 0, 0, .9);
+  transition: box-shadow .4s ease;
+}
+
+/* The old illustration layer (pipes, furnace, loose sparks) is retired. */
+.forge-backdrop,
+.forge-anvil {
+  display: none;
+}
+
+.forge-instruction {
+  display: grid;
+  justify-items: center;
+  gap: .35rem;
+  text-align: center;
+}
+
+.forge-instruction small {
+  color: var(--forge-gold);
+  font-weight: 700;
+  font-size: .74rem;
+  letter-spacing: .14em;
+}
+
+.forge-instruction strong {
+  font-stretch: 108%;
+  font-weight: 850;
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  letter-spacing: -.03em;
+}
+
+.forge-instruction span {
+  color: rgba(255, 255, 255, .65);
+  font-size: .92rem;
+}
+
+/* ==========================================================================
+   The anvil: answer zone
+   ========================================================================== */
+.forge-assembly {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: .55rem;
+  width: min(880px, 100%);
+  min-height: 112px;
+  margin: 0 auto 64px;
+  padding: 1.1rem 1.4rem;
+  border: 0;
+  border-radius: 14px 14px 10px 10px;
+  background: linear-gradient(180deg, #6b7489, #4a5266 30%, #343a4b);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, .22),
+    inset 0 -4px 0 rgba(0, 0, 0, .3),
+    0 18px 30px -14px rgba(0, 0, 0, .8);
+}
+
+/* Horn on the left, waist and base below: the zone reads as an anvil. */
+.forge-assembly::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: -46px;
+  width: 58px;
+  height: 46px;
+  border-radius: 50% 0 0 50% / 60% 0 0 40%;
+  background: linear-gradient(180deg, #5d667b, #3b4254);
+  clip-path: polygon(0 30%, 100% 0, 100% 100%, 30% 70%);
+}
+
+.forge-assembly::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -60px;
+  width: 46%;
+  height: 58px;
+  transform: translateX(-50%);
+  border-radius: 0 0 10px 10px;
+  background:
+    linear-gradient(180deg, #2c3241, #222735) center bottom / 100% 22px no-repeat,
+    linear-gradient(180deg, #3a4152, #2c3241) center top / 62% 100% no-repeat;
+}
+
+.forge-placeholder {
+  color: rgba(255, 255, 255, .55);
+  font-size: .95rem;
+}
+
+/* Ingots placed on the anvil glow hot. */
+.forge-token {
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ffd56a, #ff8a3c 55%, #f0592a);
+  box-shadow: 0 0 0 1px rgba(255, 220, 140, .5), 0 0 18px rgba(255, 120, 50, .55), 0 4px 0 #a8391a;
+  color: #2b1206;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.forge-token.dragging {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 2px #fff, 0 0 26px rgba(255, 120, 50, .8);
+}
+
+.forge-grip,
+.forge-token-text {
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--fx-font, inherit);
+  cursor: pointer;
+}
+
+.forge-grip {
+  display: grid;
+  place-items: center;
+  padding: 0 .3rem;
+  border-right: 1px solid rgba(43, 18, 6, .18);
+  opacity: .6;
+  cursor: grab;
+}
+
+.forge-token-text {
+  padding: .6rem .85rem;
+  font-weight: 800;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+}
+
+/* ==========================================================================
+   Ingot tray: the word pool
+   ========================================================================== */
+.forge-conveyor-wrap {
+  display: grid;
+  gap: .5rem;
+  width: min(940px, 100%);
+  margin: 0 auto;
+}
+
+.forge-conveyor-label {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 .3rem;
+}
+
+.forge-conveyor-label span {
+  color: rgba(255, 255, 255, .6);
+  font-weight: 700;
+  font-size: .72rem;
+  letter-spacing: .14em;
+}
+
+.forge-conveyor-label small {
+  color: rgba(255, 255, 255, .55);
+  font-size: .8rem;
+}
+
+.forge-conveyor {
+  position: relative;
+  padding: 1rem;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, .28);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, .45), inset 0 -1px 0 rgba(255, 255, 255, .06);
+}
+
+.forge-belt {
+  display: none;
+}
+
+.forge-pool {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 3rem;
+}
+
+/* Cool steel ingots: bevelled bars. */
+.forge-pool button {
+  margin: 0;
+  padding: .65rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #8d97ab, #5b6478 55%, #474f62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 4px 0 #2b3040, 0 8px 14px -6px rgba(0, 0, 0, .7);
+  color: #fff;
+  font: 800 clamp(1rem, 1.6vw, 1.2rem) var(--fx-font, inherit);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .35);
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, background .2s ease;
+}
+
+.forge-pool button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #a2abbd, #69738a 55%, #535c70);
+}
+
+.forge-pool button:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 1px 0 #2b3040;
+}
+
+.forge-pool button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+/* ==========================================================================
+   Hammer, feedback, strike
+   ========================================================================== */
+/* The hammer only appears while striking, over the anvil's right shoulder. */
+.forge-hammer {
+  position: absolute;
+  z-index: 3;
+  right: calc(50% - min(440px, 46%) - 10px);
+  top: 38%;
+  width: 70px;
+  height: 120px;
+  opacity: 0;
+  transform: rotate(40deg);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+.forge-hammer.is-hammering {
+  opacity: 1;
+  animation: forge-strike .32s ease-in 2;
+}
+
+.forge-hammer span {
+  position: absolute;
+  left: 29px;
+  top: 30px;
+  width: 12px;
+  height: 90px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #8a5a32, #b07a46);
+}
+
+.forge-hammer i {
+  position: absolute;
+  left: 4px;
+  top: 0;
+  width: 62px;
+  height: 34px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #9aa3b6, #5b6478);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .3);
+}
+
+@keyframes forge-strike {
+  0% { transform: rotate(40deg); }
+  60% { transform: rotate(-8deg); }
+  100% { transform: rotate(40deg); }
+}
+
+.forge-feedback {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+}
+
+.forge-feedback span {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .6rem 1rem;
+  border-radius: 999px;
+  font-weight: 750;
+}
+
+.forge-feedback .master { background: linear-gradient(90deg, #ffc83d, #ff6b2c); color: #2b1206; }
+.forge-feedback .correct { background: #dcf7ec; color: #0f5c44; }
+.forge-feedback .wrong { background: rgba(255, 255, 255, .1); color: #ffd3c4; }
+
+.phrase-forge .forge-strike {
+  display: flex;
+  justify-content: center;
+  width: min(420px, 100%);
+  margin: 1rem auto 0;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, #ffb13d, #ff6b2c) !important;
+  box-shadow: 0 14px 30px -14px rgba(255, 107, 44, .9) !important;
+  color: #2b1206 !important;
+  font-family: var(--fx-font, inherit);
+  font-weight: 800;
+}
+
+.phrase-forge .forge-strike:disabled {
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+  background: rgba(255, 255, 255, .08) !important;
+  box-shadow: none !important;
+  color: rgba(255, 255, 255, .7) !important;
+}
+
+.phrase-forge .arcade-key-help {
+  margin-top: .8rem;
+  color: rgba(255, 255, 255, .55);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Responsive and motion
+   ========================================================================== */
+@media (max-width: 760px) {
+  .forge-assembly {
+    margin-bottom: 52px;
+    padding: .9rem;
+  }
+
+  .forge-assembly::before {
+    display: none;
+  }
+
+  .forge-hammer {
+    display: none;
+  }
+}
+
+.phrase-forge.reduced-motion .forge-hammer,
+.phrase-forge.reduced-motion .forge-heat-track > span,
+.phrase-forge.reduced-motion .forge-pool button {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forge-hammer.is-hammering {
+    animation: none;
+  }
+}
+
+/* No reserved gap when there is no message yet. */
+.forge-feedback:empty {
+  display: none;
+}
+
+.phrase-forge .forge-workshop {
+  gap: 1rem;
+}
