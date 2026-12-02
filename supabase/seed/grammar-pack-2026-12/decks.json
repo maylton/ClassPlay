@@ -1,2606 +1,2981 @@
 [
- {
-  "title": "Verb To Be — Am, Is, Are",
-  "level": "A1",
-  "grade": "6th grade",
-  "kind": "grammar",
-  "topic": "Verb to be · Present (am, is, are)",
-  "description": "Introduce people, places and feelings with am, is and are.",
-  "items": [
-   {
-    "prompt": "I · a student",
-    "answer": "am a student",
-    "example": "I am a student at Santos Dumont School.",
-    "gapSentence": "I _____ at Santos Dumont School.",
-    "distractors": [
-     "is a student",
-     "are a student",
-     "be a student"
-    ]
-   },
-   {
-    "prompt": "My mother · a nurse",
-    "answer": "is a nurse",
-    "example": "My mother is a nurse at the city hospital.",
-    "gapSentence": "My mother _____ at the city hospital.",
-    "distractors": [
-     "are a nurse",
-     "am a nurse",
-     "be a nurse"
-    ]
-   },
-   {
-    "prompt": "We · classmates",
-    "answer": "are classmates",
-    "example": "We are classmates this year.",
-    "gapSentence": "We _____ this year.",
-    "distractors": [
-     "is classmates",
-     "am classmates",
-     "be classmates"
-    ]
-   },
-   {
-    "prompt": "You · very kind",
-    "answer": "are very kind",
-    "example": "You are very kind to everyone.",
-    "gapSentence": "You _____ to everyone.",
-    "distractors": [
-     "is very kind",
-     "am very kind",
-     "be very kind"
-    ]
-   },
-   {
-    "prompt": "The dog · in the garden",
-    "answer": "is in the garden",
-    "example": "The dog is in the garden right now.",
-    "gapSentence": "The dog _____ right now.",
-    "distractors": [
-     "are in the garden",
-     "am in the garden",
-     "be in the garden"
-    ]
-   },
-   {
-    "prompt": "My friends · at the park",
-    "answer": "are at the park",
-    "example": "My friends are at the park after school.",
-    "gapSentence": "My friends _____ after school.",
-    "distractors": [
-     "is at the park",
-     "am at the park",
-     "be at the park"
-    ]
-   },
-   {
-    "prompt": "I · twelve years old",
-    "answer": "am twelve years old",
-    "example": "I am twelve years old.",
-    "gapSentence": "I _____.",
-    "distractors": [
-     "have twelve years",
-     "is twelve years old",
-     "are twelve years old"
-    ]
-   },
-   {
-    "prompt": "It · cold today",
-    "answer": "is cold today",
-    "example": "It is cold today, so wear a jacket.",
-    "gapSentence": "It _____, so wear a jacket.",
-    "distractors": [
-     "are cold today",
-     "am cold today",
-     "be cold today"
-    ]
-   },
-   {
-    "prompt": "They · from Argentina",
-    "answer": "are from Argentina",
-    "example": "They are from Argentina, but they live in Brazil.",
-    "gapSentence": "They _____, but they live in Brazil.",
-    "distractors": [
-     "is from Argentina",
-     "am from Argentina",
-     "be from Argentina"
-    ]
-   },
-   {
-    "prompt": "She · my best friend",
-    "answer": "is my best friend",
-    "example": "She is my best friend.",
-    "gapSentence": "She _____.",
-    "distractors": [
-     "are my best friend",
-     "am my best friend",
-     "be my best friend"
-    ]
-   },
-   {
-    "prompt": "The books · on the desk",
-    "answer": "are on the desk",
-    "example": "The books are on the desk.",
-    "gapSentence": "The books _____.",
-    "distractors": [
-     "is on the desk",
-     "am on the desk",
-     "be on the desk"
-    ]
-   },
-   {
-    "prompt": "I · hungry",
-    "answer": "am hungry",
-    "example": "I am hungry, can we eat now?",
-    "gapSentence": "I _____, can we eat now?",
-    "distractors": [
-     "have hungry",
-     "is hungry",
-     "are hungry"
-    ]
-   },
-   {
-    "prompt": "My brother · tall",
-    "answer": "is tall",
-    "example": "My brother is tall and very fast.",
-    "gapSentence": "My brother _____ and very fast.",
-    "distractors": [
-     "are tall",
-     "am tall",
-     "has tall"
-    ]
-   },
-   {
-    "prompt": "You and Ana · late",
-    "answer": "are late",
-    "example": "You and Ana are late again!",
-    "gapSentence": "You and Ana _____ again!",
-    "distractors": [
-     "is late",
-     "am late",
-     "be late"
-    ]
-   },
-   {
-    "prompt": "Our school · big",
-    "answer": "is big",
-    "example": "Our school is big and modern.",
-    "gapSentence": "Our school _____ and modern.",
-    "distractors": [
-     "are big",
-     "am big",
-     "be big"
-    ]
-   },
-   {
-    "prompt": "We · happy",
-    "answer": "are happy",
-    "example": "We are happy because it's Friday.",
-    "gapSentence": "We _____ because it's Friday.",
-    "distractors": [
-     "is happy",
-     "am happy",
-     "be happy"
-    ]
-   }
-  ]
- },
- {
-  "title": "Verb To Be — Negatives & Questions",
-  "level": "A1",
-  "grade": "6th grade",
-  "kind": "grammar",
-  "topic": "Verb to be · Negatives and questions",
-  "description": "Say what is not true and ask questions with am, is and are.",
-  "items": [
-   {
-    "prompt": "I · not tired (✗)",
-    "answer": "am not tired",
-    "example": "I am not tired, I can keep studying.",
-    "gapSentence": "I _____, I can keep studying.",
-    "distractors": [
-     "amn't tired",
-     "isn't tired",
-     "not am tired"
-    ]
-   },
-   {
-    "prompt": "She · not at home (✗)",
-    "answer": "isn't at home",
-    "example": "She isn't at home, she's at school.",
-    "gapSentence": "She _____, she's at school.",
-    "distractors": [
-     "aren't at home",
-     "not is at home",
-     "don't at home"
-    ]
-   },
-   {
-    "prompt": "They · not ready (✗)",
-    "answer": "aren't ready",
-    "example": "They aren't ready for the test yet.",
-    "gapSentence": "They _____ for the test yet.",
-    "distractors": [
-     "isn't ready",
-     "not are ready",
-     "don't ready"
-    ]
-   },
-   {
-    "prompt": "The movie · not boring (✗)",
-    "answer": "isn't boring",
-    "example": "The movie isn't boring, it's really fun.",
-    "gapSentence": "The movie _____, it's really fun.",
-    "distractors": [
-     "aren't boring",
-     "doesn't boring",
-     "not boring is"
-    ]
-   },
-   {
-    "prompt": "We · not in the same group (✗)",
-    "answer": "aren't in the same group",
-    "example": "We aren't in the same group this time.",
-    "gapSentence": "We _____ this time.",
-    "distractors": [
-     "isn't in the same group",
-     "don't in the same group",
-     "not are in the same group"
-    ]
-   },
-   {
-    "prompt": "you · ready? (?)",
-    "answer": "Are you ready",
-    "example": "Are you ready for the trip?",
-    "gapSentence": "_____ for the trip?",
-    "distractors": [
-     "Is you ready",
-     "You are ready",
-     "Do you ready"
-    ]
-   },
-   {
-    "prompt": "she · your sister? (?)",
-    "answer": "Is she your sister",
-    "example": "Is she your sister or your cousin?",
-    "gapSentence": "_____ or your cousin?",
-    "distractors": [
-     "Are she your sister",
-     "She is your sister",
-     "Does she your sister"
-    ]
-   },
-   {
-    "prompt": "they · at the library? (?)",
-    "answer": "Are they at the library",
-    "example": "Are they at the library now?",
-    "gapSentence": "_____ now?",
-    "distractors": [
-     "Is they at the library",
-     "They are at the library",
-     "Do they at the library"
-    ]
-   },
-   {
-    "prompt": "it · expensive? (?)",
-    "answer": "Is it expensive",
-    "example": "Is it expensive to visit the museum?",
-    "gapSentence": "_____ to visit the museum?",
-    "distractors": [
-     "Are it expensive",
-     "It is expensive",
-     "Does it expensive"
-    ]
-   },
-   {
-    "prompt": "I · late? (?)",
-    "answer": "Am I late",
-    "example": "Am I late for the meeting?",
-    "gapSentence": "_____ for the meeting?",
-    "distractors": [
-     "Is I late",
-     "I am late",
-     "Are I late"
-    ]
-   },
-   {
-    "prompt": "Is he Brazilian? (✓)",
-    "answer": "Yes, he is",
-    "example": "Is he Brazilian? Yes, he is.",
-    "gapSentence": "Is he Brazilian? _____.",
-    "distractors": [
-     "Yes, he's",
-     "Yes, he are",
-     "Yes, he does"
-    ]
-   },
-   {
-    "prompt": "Are you hungry? (✗)",
-    "answer": "No, I'm not",
-    "example": "Are you hungry? No, I'm not.",
-    "gapSentence": "Are you hungry? _____.",
-    "distractors": [
-     "No, I amn't",
-     "No, I don't",
-     "No, I isn't"
-    ]
-   },
-   {
-    "prompt": "Are they your friends? (✓)",
-    "answer": "Yes, they are",
-    "example": "Are they your friends? Yes, they are.",
-    "gapSentence": "Are they your friends? _____.",
-    "distractors": [
-     "Yes, they're",
-     "Yes, they is",
-     "Yes, they do"
-    ]
-   },
-   {
-    "prompt": "Is it raining? (✗)",
-    "answer": "No, it isn't",
-    "example": "Is it raining? No, it isn't.",
-    "gapSentence": "Is it raining? _____.",
-    "distractors": [
-     "No, it aren't",
-     "No, it doesn't",
-     "No, it not"
-    ]
-   },
-   {
-    "prompt": "where · the bathroom?",
-    "answer": "Where is the bathroom",
-    "example": "Excuse me. Where is the bathroom?",
-    "gapSentence": "Excuse me. _____?",
-    "distractors": [
-     "Where are the bathroom",
-     "Where the bathroom is",
-     "Where does the bathroom"
-    ]
-   },
-   {
-    "prompt": "how old · you?",
-    "answer": "How old are you",
-    "example": "How old are you, Pedro?",
-    "gapSentence": "_____, Pedro?",
-    "distractors": [
-     "How old is you",
-     "How many years you have",
-     "How old you are"
-    ]
-   }
-  ]
- },
- {
-  "title": "Was / Were — The Past of To Be",
-  "level": "A1–A2",
-  "grade": "7th grade",
-  "kind": "grammar",
-  "topic": "Verb to be · Past (was, were)",
-  "description": "Talk about yesterday, last week and when you were a child with was, were, wasn't and weren't.",
-  "items": [
-   {
-    "prompt": "I · tired · last night",
-    "answer": "was tired",
-    "example": "I was tired last night, so I went to bed early.",
-    "gapSentence": "I _____ last night, so I went to bed early.",
-    "distractors": [
-     "were tired",
-     "am tired",
-     "be tired"
-    ]
-   },
-   {
-    "prompt": "My grandparents · teachers · in 1990",
-    "answer": "were teachers",
-    "example": "My grandparents were teachers in 1990.",
-    "gapSentence": "My grandparents _____ in 1990.",
-    "distractors": [
-     "was teachers",
-     "are teachers",
-     "be teachers"
-    ]
-   },
-   {
-    "prompt": "The test · easy · yesterday",
-    "answer": "was easy",
-    "example": "The test was easy yesterday.",
-    "gapSentence": "The test _____ yesterday.",
-    "distractors": [
-     "were easy",
-     "is easy",
-     "did easy"
-    ]
-   },
-   {
-    "prompt": "We · at the beach · last Sunday",
-    "answer": "were at the beach",
-    "example": "We were at the beach last Sunday.",
-    "gapSentence": "We _____ last Sunday.",
-    "distractors": [
-     "was at the beach",
-     "are at the beach",
-     "went at the beach"
-    ]
-   },
-   {
-    "prompt": "You · very quiet · in class today",
-    "answer": "were very quiet",
-    "example": "You were very quiet in class today.",
-    "gapSentence": "You _____ in class today.",
-    "distractors": [
-     "was very quiet",
-     "are very quiet",
-     "did very quiet"
-    ]
-   },
-   {
-    "prompt": "It · sunny · yesterday",
-    "answer": "was sunny",
-    "example": "It was sunny yesterday, but today it's raining.",
-    "gapSentence": "It _____ yesterday, but today it's raining.",
-    "distractors": [
-     "were sunny",
-     "is sunny",
-     "had sunny"
-    ]
-   },
-   {
-    "prompt": "The shops · closed · on Sunday (✗ open)",
-    "answer": "were closed",
-    "example": "The shops were closed on Sunday.",
-    "gapSentence": "The shops _____ on Sunday.",
-    "distractors": [
-     "was closed",
-     "are closed",
-     "did closed"
-    ]
-   },
-   {
-    "prompt": "My phone · not in my bag (✗)",
-    "answer": "wasn't in my bag",
-    "example": "My phone wasn't in my bag, it was on the table.",
-    "gapSentence": "My phone _____, it was on the table.",
-    "distractors": [
-     "weren't in my bag",
-     "didn't in my bag",
-     "not was in my bag"
-    ]
-   },
-   {
-    "prompt": "They · not at the party (✗)",
-    "answer": "weren't at the party",
-    "example": "They weren't at the party last night.",
-    "gapSentence": "They _____ last night.",
-    "distractors": [
-     "wasn't at the party",
-     "didn't at the party",
-     "not were at the party"
-    ]
-   },
-   {
-    "prompt": "The movie · not good (✗)",
-    "answer": "wasn't good",
-    "example": "The movie wasn't good, it was too long.",
-    "gapSentence": "The movie _____, it was too long.",
-    "distractors": [
-     "weren't good",
-     "didn't good",
-     "not was good"
-    ]
-   },
-   {
-    "prompt": "you · at school yesterday? (?)",
-    "answer": "Were you at school",
-    "example": "Were you at school yesterday?",
-    "gapSentence": "_____ yesterday?",
-    "distractors": [
-     "Was you at school",
-     "Did you at school",
-     "You were at school"
-    ]
-   },
-   {
-    "prompt": "she · happy with the result? (?)",
-    "answer": "Was she happy",
-    "example": "Was she happy with the result?",
-    "gapSentence": "_____ with the result?",
-    "distractors": [
-     "Were she happy",
-     "Did she happy",
-     "She was happy"
-    ]
-   },
-   {
-    "prompt": "Was it hot? (✓)",
-    "answer": "Yes, it was",
-    "example": "Was it hot in Rio? Yes, it was.",
-    "gapSentence": "Was it hot in Rio? _____.",
-    "distractors": [
-     "Yes, it were",
-     "Yes, it did",
-     "Yes, it is"
-    ]
-   },
-   {
-    "prompt": "Were they late? (✗)",
-    "answer": "No, they weren't",
-    "example": "Were they late? No, they weren't.",
-    "gapSentence": "Were they late? _____.",
-    "distractors": [
-     "No, they wasn't",
-     "No, they didn't",
-     "No, they aren't"
-    ]
-   },
-   {
-    "prompt": "where · you · last night?",
-    "answer": "Where were you",
-    "example": "Where were you last night?",
-    "gapSentence": "_____ last night?",
-    "distractors": [
-     "Where was you",
-     "Where did you",
-     "Where you were"
-    ]
-   },
-   {
-    "prompt": "When I · a child · scared of the dark",
-    "answer": "was scared of the dark",
-    "example": "When I was a child, I was scared of the dark.",
-    "gapSentence": "When I was a child, I _____.",
-    "distractors": [
-     "were scared of the dark",
-     "am scared of the dark",
-     "had scared of the dark"
-    ]
-   }
-  ]
- },
- {
-  "title": "There Was / There Were",
-  "level": "A2",
-  "grade": "7th grade",
-  "kind": "grammar",
-  "topic": "There was · There were · Places in the past",
-  "description": "Describe how places looked in the past with there was, there were, there wasn't and there weren't.",
-  "items": [
-   {
-    "prompt": "old town · a cinema",
-    "answer": "There was a cinema",
-    "example": "There was a cinema in the old town.",
-    "gapSentence": "_____ in the old town.",
-    "distractors": [
-     "There were a cinema",
-     "There is a cinema",
-     "It had a cinema"
-    ]
-   },
-   {
-    "prompt": "the party · lots of people",
-    "answer": "There were lots of people",
-    "example": "There were lots of people at the party.",
-    "gapSentence": "_____ at the party.",
-    "distractors": [
-     "There was lots of people",
-     "There are lots of people",
-     "Had lots of people"
-    ]
-   },
-   {
-    "prompt": "the fridge · no milk (✗)",
-    "answer": "There wasn't any milk",
-    "example": "There wasn't any milk in the fridge this morning.",
-    "gapSentence": "_____ in the fridge this morning.",
-    "distractors": [
-     "There weren't any milk",
-     "There wasn't no milk",
-     "Didn't have any milk"
-    ]
-   },
-   {
-    "prompt": "the class · twenty students",
-    "answer": "There were twenty students",
-    "example": "There were twenty students in the class yesterday.",
-    "gapSentence": "_____ in the class yesterday.",
-    "distractors": [
-     "There was twenty students",
-     "There are twenty students",
-     "It had twenty students"
-    ]
-   },
-   {
-    "prompt": "the road · an accident",
-    "answer": "There was an accident",
-    "example": "There was an accident on the main road last night.",
-    "gapSentence": "_____ on the main road last night.",
-    "distractors": [
-     "There were an accident",
-     "There is an accident",
-     "Had an accident"
-    ]
-   },
-   {
-    "prompt": "the zoo · no elephants (✗)",
-    "answer": "There weren't any elephants",
-    "example": "There weren't any elephants at the zoo.",
-    "gapSentence": "_____ at the zoo.",
-    "distractors": [
-     "There wasn't any elephants",
-     "There weren't no elephants",
-     "Didn't have any elephants"
-    ]
-   },
-   {
-    "prompt": "the test · two difficult questions",
-    "answer": "There were two difficult questions",
-    "example": "There were two difficult questions on the test.",
-    "gapSentence": "_____ on the test.",
-    "distractors": [
-     "There was two difficult questions",
-     "There are two difficult questions",
-     "It had two difficult questions"
-    ]
-   },
-   {
-    "prompt": "my grandparents' house · a big garden",
-    "answer": "There was a big garden",
-    "example": "There was a big garden at my grandparents' house.",
-    "gapSentence": "_____ at my grandparents' house.",
-    "distractors": [
-     "There were a big garden",
-     "There is a big garden",
-     "It was a big garden"
-    ]
-   },
-   {
-    "prompt": "the bus · no free seats (✗)",
-    "answer": "There weren't any free seats",
-    "example": "There weren't any free seats on the bus.",
-    "gapSentence": "_____ on the bus.",
-    "distractors": [
-     "There wasn't any free seats",
-     "There weren't no free seats",
-     "Didn't have any free seats"
-    ]
-   },
-   {
-    "prompt": "the street · no light (✗)",
-    "answer": "There wasn't any light",
-    "example": "There wasn't any light in the street during the storm.",
-    "gapSentence": "_____ in the street during the storm.",
-    "distractors": [
-     "There weren't any light",
-     "There wasn't no light",
-     "Didn't have any light"
-    ]
-   },
-   {
-    "prompt": "the box · old photos",
-    "answer": "There were some old photos",
-    "example": "There were some old photos in the box.",
-    "gapSentence": "_____ in the box.",
-    "distractors": [
-     "There was some old photos",
-     "There are some old photos",
-     "Had some old photos"
-    ]
-   },
-   {
-    "prompt": "the beach · a strong wind",
-    "answer": "There was a strong wind",
-    "example": "There was a strong wind at the beach.",
-    "gapSentence": "_____ at the beach.",
-    "distractors": [
-     "There were a strong wind",
-     "There is a strong wind",
-     "Had a strong wind"
-    ]
-   },
-   {
-    "prompt": "the party · music? (?)",
-    "answer": "Was there any music",
-    "example": "Was there any music at the party?",
-    "gapSentence": "_____ at the party?",
-    "distractors": [
-     "Were there any music",
-     "There was any music",
-     "Had any music"
-    ]
-   },
-   {
-    "prompt": "the museum · many visitors? (?)",
-    "answer": "Were there many visitors",
-    "example": "Were there many visitors at the museum?",
-    "gapSentence": "_____ at the museum?",
-    "distractors": [
-     "Was there many visitors",
-     "There were many visitors",
-     "Had many visitors"
-    ]
-   },
-   {
-    "prompt": "Was there a problem? (✗)",
-    "answer": "No, there wasn't",
-    "example": "Was there a problem with the computer? No, there wasn't.",
-    "gapSentence": "Was there a problem with the computer? _____.",
-    "distractors": [
-     "No, there weren't",
-     "No, it wasn't",
-     "No, there didn't"
-    ]
-   },
-   {
-    "prompt": "Were there any tickets? (✓)",
-    "answer": "Yes, there were",
-    "example": "Were there any tickets left? Yes, there were.",
-    "gapSentence": "Were there any tickets left? _____.",
-    "distractors": [
-     "Yes, there was",
-     "Yes, they were",
-     "Yes, there did"
-    ]
-   }
-  ]
- },
- {
-  "title": "Must / Mustn't — Rules and Signs",
-  "level": "A2",
-  "grade": "8th grade",
-  "kind": "grammar",
-  "topic": "Must · Mustn't · Rules",
-  "description": "Explain rules and signs at school, in public places and on the road with must and mustn't.",
-  "items": [
-   {
-    "prompt": "library · no talking",
-    "answer": "mustn't talk",
-    "example": "You mustn't talk in the library.",
-    "gapSentence": "You _____ in the library.",
-    "distractors": [
-     "must talk",
-     "mustn't to talk",
-     "don't must talk"
-    ]
-   },
-   {
-    "prompt": "school · wear the uniform",
-    "answer": "must wear your uniform",
-    "example": "You must wear your uniform at school.",
-    "gapSentence": "You _____ at school.",
-    "distractors": [
-     "mustn't wear your uniform",
-     "must to wear your uniform",
-     "must wearing your uniform"
-    ]
-   },
-   {
-    "prompt": "pool · no running",
-    "answer": "mustn't run",
-    "example": "You mustn't run near the swimming pool.",
-    "gapSentence": "You _____ near the swimming pool.",
-    "distractors": [
-     "must run",
-     "mustn't to run",
-     "don't must run"
-    ]
-   },
-   {
-    "prompt": "car · wear a seatbelt",
-    "answer": "must wear a seatbelt",
-    "example": "You must wear a seatbelt in the car.",
-    "gapSentence": "You _____ in the car.",
-    "distractors": [
-     "mustn't wear a seatbelt",
-     "must to wear a seatbelt",
-     "must wears a seatbelt"
-    ]
-   },
-   {
-    "prompt": "test · no phones",
-    "answer": "mustn't use your phone",
-    "example": "You mustn't use your phone during the test.",
-    "gapSentence": "You _____ during the test.",
-    "distractors": [
-     "must use your phone",
-     "mustn't to use your phone",
-     "don't must use your phone"
-    ]
-   },
-   {
-    "prompt": "red light · stop",
-    "answer": "must stop",
-    "example": "Drivers must stop at a red light.",
-    "gapSentence": "Drivers _____ at a red light.",
-    "distractors": [
-     "mustn't stop",
-     "must to stop",
-     "must stops"
-    ]
-   },
-   {
-    "prompt": "museum · no touching",
-    "answer": "mustn't touch the paintings",
-    "example": "Visitors mustn't touch the paintings.",
-    "gapSentence": "Visitors _____.",
-    "distractors": [
-     "must touch the paintings",
-     "mustn't to touch the paintings",
-     "don't must touch the paintings"
-    ]
-   },
-   {
-    "prompt": "bike · wear a helmet",
-    "answer": "must wear a helmet",
-    "example": "Cyclists must wear a helmet.",
-    "gapSentence": "Cyclists _____.",
-    "distractors": [
-     "mustn't wear a helmet",
-     "must to wear a helmet",
-     "must wearing a helmet"
-    ]
-   },
-   {
-    "prompt": "forest · no fires",
-    "answer": "mustn't light a fire",
-    "example": "Campers mustn't light a fire in the forest.",
-    "gapSentence": "Campers _____ in the forest.",
-    "distractors": [
-     "must light a fire",
-     "mustn't to light a fire",
-     "don't must light a fire"
-    ]
-   },
-   {
-    "prompt": "plane · switch off phones",
-    "answer": "must switch off their phones",
-    "example": "Passengers must switch off their phones before take-off.",
-    "gapSentence": "Passengers _____ before take-off.",
-    "distractors": [
-     "mustn't switch off their phones",
-     "must to switch off their phones",
-     "must switches off their phones"
-    ]
-   },
-   {
-    "prompt": "hospital · be quiet",
-    "answer": "must be quiet",
-    "example": "You must be quiet in the hospital.",
-    "gapSentence": "You _____ in the hospital.",
-    "distractors": [
-     "mustn't be quiet",
-     "must to be quiet",
-     "must are quiet"
-    ]
-   },
-   {
-    "prompt": "medicine · not for children",
-    "answer": "mustn't give this medicine to children",
-    "example": "You mustn't give this medicine to children.",
-    "gapSentence": "You _____.",
-    "distractors": [
-     "must give this medicine to children",
-     "mustn't to give this medicine to children",
-     "don't must give this medicine to children"
-    ]
-   },
-   {
-    "prompt": "classroom · raise your hand",
-    "answer": "must raise their hand",
-    "example": "Students must raise their hand to speak.",
-    "gapSentence": "Students _____ to speak.",
-    "distractors": [
-     "mustn't raise their hand",
-     "must to raise their hand",
-     "must raising their hand"
-    ]
-   },
-   {
-    "prompt": "bus · no eating",
-    "answer": "mustn't eat on the bus",
-    "example": "Passengers mustn't eat on the bus.",
-    "gapSentence": "Passengers _____.",
-    "distractors": [
-     "must eat on the bus",
-     "mustn't to eat on the bus",
-     "don't must eat on the bus"
-    ]
-   },
-   {
-    "prompt": "homework · hand it in on Friday",
-    "answer": "must hand in your homework",
-    "example": "You must hand in your homework on Friday.",
-    "gapSentence": "You _____ on Friday.",
-    "distractors": [
-     "mustn't hand in your homework",
-     "must to hand in your homework",
-     "must hands in your homework"
-    ]
-   },
-   {
-    "prompt": "park · no feeding the ducks",
-    "answer": "mustn't feed the ducks",
-    "example": "You mustn't feed the ducks in this park.",
-    "gapSentence": "You _____ in this park.",
-    "distractors": [
-     "must feed the ducks",
-     "mustn't to feed the ducks",
-     "don't must feed the ducks"
-    ]
-   }
-  ]
- },
- {
-  "title": "Have To / Don't Have To",
-  "level": "A2",
-  "grade": "8th grade",
-  "kind": "grammar",
-  "topic": "Have to · Don't have to · Obligation",
-  "description": "Talk about what is necessary and what is optional with have to, has to, don't have to and doesn't have to.",
-  "items": [
-   {
-    "prompt": "I · wake up at 6 on weekdays",
-    "answer": "have to wake up",
-    "example": "I have to wake up at 6 on weekdays.",
-    "gapSentence": "I _____ at 6 on weekdays.",
-    "distractors": [
-     "has to wake up",
-     "have wake up",
-     "have to woke up"
-    ]
-   },
-   {
-    "prompt": "She · work on Saturdays",
-    "answer": "has to work",
-    "example": "She has to work on Saturdays.",
-    "gapSentence": "She _____ on Saturdays.",
-    "distractors": [
-     "have to work",
-     "has work",
-     "has to works"
-    ]
-   },
-   {
-    "prompt": "We · wear a uniform at school",
-    "answer": "have to wear a uniform",
-    "example": "We have to wear a uniform at school.",
-    "gapSentence": "We _____ at school.",
-    "distractors": [
-     "has to wear a uniform",
-     "have wear a uniform",
-     "have to wearing a uniform"
-    ]
-   },
-   {
-    "prompt": "Sunday · no school (not necessary)",
-    "answer": "don't have to get up early",
-    "example": "On Sundays, I don't have to get up early.",
-    "gapSentence": "On Sundays, I _____.",
-    "distractors": [
-     "mustn't get up early",
-     "doesn't have to get up early",
-     "don't have get up early"
-    ]
-   },
-   {
-    "prompt": "He · not necessary to pay · it's free",
-    "answer": "doesn't have to pay",
-    "example": "He doesn't have to pay because the concert is free.",
-    "gapSentence": "He _____ because the concert is free.",
-    "distractors": [
-     "don't have to pay",
-     "mustn't pay",
-     "doesn't has to pay"
-    ]
-   },
-   {
-    "prompt": "You · not necessary to bring food",
-    "answer": "don't have to bring food",
-    "example": "You don't have to bring food, there's a lot here.",
-    "gapSentence": "You _____, there's a lot here.",
-    "distractors": [
-     "mustn't bring food",
-     "doesn't have to bring food",
-     "haven't to bring food"
-    ]
-   },
-   {
-    "prompt": "My dad · drive to work every day",
-    "answer": "has to drive to work",
-    "example": "My dad has to drive to work every day.",
-    "gapSentence": "My dad _____ every day.",
-    "distractors": [
-     "have to drive to work",
-     "has drive to work",
-     "has to drives to work"
-    ]
-   },
-   {
-    "prompt": "Students · study for the exam",
-    "answer": "have to study",
-    "example": "Students have to study for the final exam.",
-    "gapSentence": "Students _____ for the final exam.",
-    "distractors": [
-     "has to study",
-     "have study",
-     "have to studying"
-    ]
-   },
-   {
-    "prompt": "She · not necessary to cook tonight",
-    "answer": "doesn't have to cook",
-    "example": "She doesn't have to cook tonight, we're ordering pizza.",
-    "gapSentence": "She _____ tonight, we're ordering pizza.",
-    "distractors": [
-     "don't have to cook",
-     "mustn't cook",
-     "doesn't has to cook"
-    ]
-   },
-   {
-    "prompt": "you · work tomorrow? (?)",
-    "answer": "Do you have to work",
-    "example": "Do you have to work tomorrow?",
-    "gapSentence": "_____ tomorrow?",
-    "distractors": [
-     "Have you to work",
-     "Does you have to work",
-     "You have to work"
-    ]
-   },
-   {
-    "prompt": "she · wear glasses? (?)",
-    "answer": "Does she have to wear glasses",
-    "example": "Does she have to wear glasses to read?",
-    "gapSentence": "_____ to read?",
-    "distractors": [
-     "Do she have to wear glasses",
-     "Has she to wear glasses",
-     "She has to wear glasses"
-    ]
-   },
-   {
-    "prompt": "Do you have to cook? (✗)",
-    "answer": "No, I don't",
-    "example": "Do you have to cook today? No, I don't.",
-    "gapSentence": "Do you have to cook today? _____.",
-    "distractors": [
-     "No, I haven't",
-     "No, I mustn't",
-     "No, I doesn't"
-    ]
-   },
-   {
-    "prompt": "Does he have to study? (✓)",
-    "answer": "Yes, he does",
-    "example": "Does he have to study tonight? Yes, he does.",
-    "gapSentence": "Does he have to study tonight? _____.",
-    "distractors": [
-     "Yes, he has",
-     "Yes, he do",
-     "Yes, he must"
-    ]
-   },
-   {
-    "prompt": "Yesterday · I · walk home (past)",
-    "answer": "had to walk home",
-    "example": "Yesterday I had to walk home because there was no bus.",
-    "gapSentence": "Yesterday I _____ because there was no bus.",
-    "distractors": [
-     "have to walk home",
-     "has to walk home",
-     "had to walked home"
-    ]
-   },
-   {
-    "prompt": "We · not necessary to wait (past)",
-    "answer": "didn't have to wait",
-    "example": "We didn't have to wait, the doctor saw us at once.",
-    "gapSentence": "We _____, the doctor saw us at once.",
-    "distractors": [
-     "don't have to wait",
-     "didn't had to wait",
-     "hadn't to wait"
-    ]
-   },
-   {
-    "prompt": "Tickets · buy them online",
-    "answer": "have to buy the tickets",
-    "example": "You have to buy the tickets online.",
-    "gapSentence": "You _____ online.",
-    "distractors": [
-     "has to buy the tickets",
-     "have buy the tickets",
-     "have to bought the tickets"
-    ]
-   }
-  ]
- },
- {
-  "title": "Could / Couldn't — Past Abilities",
-  "level": "A2",
-  "grade": "7th grade",
-  "kind": "grammar",
-  "topic": "Could · Couldn't · Past ability",
-  "description": "Compare what you could and couldn't do in the past, as a child or yesterday.",
-  "items": [
-   {
-    "prompt": "At 5 · I · ride a bike",
-    "answer": "could ride a bike",
-    "example": "When I was five, I could ride a bike.",
-    "gapSentence": "When I was five, I _____.",
-    "distractors": [
-     "can ride a bike",
-     "could rode a bike",
-     "could to ride a bike"
-    ]
-   },
-   {
-    "prompt": "My grandma · speak three languages · when she was young",
-    "answer": "could speak three languages",
-    "example": "My grandma could speak three languages when she was young.",
-    "gapSentence": "My grandma _____ when she was young.",
-    "distractors": [
-     "can speak three languages",
-     "could spoke three languages",
-     "could to speak three languages"
-    ]
-   },
-   {
-    "prompt": "Yesterday · I · not sleep (✗)",
-    "answer": "couldn't sleep",
-    "example": "I couldn't sleep last night because of the noise.",
-    "gapSentence": "I _____ last night because of the noise.",
-    "distractors": [
-     "can't sleep",
-     "couldn't slept",
-     "didn't could sleep"
-    ]
-   },
-   {
-    "prompt": "The baby · walk · at ten months",
-    "answer": "could walk",
-    "example": "The baby could walk at ten months.",
-    "gapSentence": "The baby _____ at ten months.",
-    "distractors": [
-     "can walk",
-     "could walked",
-     "could to walk"
-    ]
-   },
-   {
-    "prompt": "We · not find the keys (✗)",
-    "answer": "couldn't find the keys",
-    "example": "We couldn't find the keys this morning.",
-    "gapSentence": "We _____ this morning.",
-    "distractors": [
-     "can't find the keys",
-     "couldn't found the keys",
-     "didn't could find the keys"
-    ]
-   },
-   {
-    "prompt": "At school · he · run very fast",
-    "answer": "could run very fast",
-    "example": "At school, he could run very fast.",
-    "gapSentence": "At school, he _____.",
-    "distractors": [
-     "can run very fast",
-     "could ran very fast",
-     "could to run very fast"
-    ]
-   },
-   {
-    "prompt": "She · not swim · as a child (✗)",
-    "answer": "couldn't swim",
-    "example": "She couldn't swim when she was a child.",
-    "gapSentence": "She _____ when she was a child.",
-    "distractors": [
-     "can't swim",
-     "couldn't swam",
-     "didn't could swim"
-    ]
-   },
-   {
-    "prompt": "They · not see the screen (✗)",
-    "answer": "couldn't see the screen",
-    "example": "They couldn't see the screen from the back row.",
-    "gapSentence": "They _____ from the back row.",
-    "distractors": [
-     "can't see the screen",
-     "couldn't saw the screen",
-     "didn't could see the screen"
-    ]
-   },
-   {
-    "prompt": "Last year · I · not play the guitar (✗)",
-    "answer": "couldn't play the guitar",
-    "example": "Last year I couldn't play the guitar, but now I can.",
-    "gapSentence": "Last year I _____, but now I can.",
-    "distractors": [
-     "can't play the guitar",
-     "couldn't played the guitar",
-     "didn't could play the guitar"
-    ]
-   },
-   {
-    "prompt": "My cat · open the door",
-    "answer": "could open the door",
-    "example": "My old cat could open the door by herself.",
-    "gapSentence": "My old cat _____ by herself.",
-    "distractors": [
-     "can open the door",
-     "could opened the door",
-     "could to open the door"
-    ]
-   },
-   {
-    "prompt": "you · read at four? (?)",
-    "answer": "Could you read",
-    "example": "Could you read when you were four?",
-    "gapSentence": "_____ when you were four?",
-    "distractors": [
-     "Can you read",
-     "Did you could read",
-     "You could read"
-    ]
-   },
-   {
-    "prompt": "he · understand the teacher? (?)",
-    "answer": "Could he understand",
-    "example": "Could he understand the teacher?",
-    "gapSentence": "_____ the teacher?",
-    "distractors": [
-     "Can he understand",
-     "Did he could understand",
-     "He could understand"
-    ]
-   },
-   {
-    "prompt": "Could you hear me? (✓)",
-    "answer": "Yes, I could",
-    "example": "Could you hear me? Yes, I could.",
-    "gapSentence": "Could you hear me? _____.",
-    "distractors": [
-     "Yes, I can",
-     "Yes, I did",
-     "Yes, I could hear"
-    ]
-   },
-   {
-    "prompt": "Could she come? (✗)",
-    "answer": "No, she couldn't",
-    "example": "Could she come to the party? No, she couldn't.",
-    "gapSentence": "Could she come to the party? _____.",
-    "distractors": [
-     "No, she can't",
-     "No, she didn't",
-     "No, she couldn't come"
-    ]
-   },
-   {
-    "prompt": "The storm · we · not go out (✗)",
-    "answer": "couldn't go out",
-    "example": "Because of the storm, we couldn't go out.",
-    "gapSentence": "Because of the storm, we _____.",
-    "distractors": [
-     "can't go out",
-     "couldn't went out",
-     "didn't could go out"
-    ]
-   },
-   {
-    "prompt": "Mozart · write music · at five",
-    "answer": "could write music",
-    "example": "Mozart could write music at the age of five.",
-    "gapSentence": "Mozart _____ at the age of five.",
-    "distractors": [
-     "can write music",
-     "could wrote music",
-     "could to write music"
-    ]
-   }
-  ]
- },
- {
-  "title": "Will / Won't — Predictions & Promises",
-  "level": "A2",
-  "grade": "8th grade",
-  "kind": "grammar",
-  "topic": "Will · Won't · Future predictions and promises",
-  "description": "Make predictions, promises and quick decisions about the future with will and won't.",
-  "items": [
-   {
-    "prompt": "Prediction · rain tomorrow",
-    "answer": "will rain",
-    "example": "I think it will rain tomorrow.",
-    "gapSentence": "I think it _____ tomorrow.",
-    "distractors": [
-     "rains",
-     "will rains",
-     "is rain"
-    ]
-   },
-   {
-    "prompt": "Promise · I · call you later",
-    "answer": "will call you",
-    "example": "Don't worry, I will call you later.",
-    "gapSentence": "Don't worry, I _____ later.",
-    "distractors": [
-     "call you",
-     "will calling you",
-     "will to call you"
-    ]
-   },
-   {
-    "prompt": "Prediction · robots · do housework",
-    "answer": "will do the housework",
-    "example": "In the future, robots will do the housework.",
-    "gapSentence": "In the future, robots _____.",
-    "distractors": [
-     "do the housework",
-     "will doing the housework",
-     "will does the housework"
-    ]
-   },
-   {
-    "prompt": "Prediction · the test · not be difficult (✗)",
-    "answer": "won't be difficult",
-    "example": "Relax, the test won't be difficult.",
-    "gapSentence": "Relax, the test _____.",
-    "distractors": [
-     "will be not difficult",
-     "won't is difficult",
-     "doesn't will be difficult"
-    ]
-   },
-   {
-    "prompt": "Decision · I · have the pizza",
-    "answer": "I'll have the pizza",
-    "example": "I'm hungry. I'll have the pizza, please.",
-    "gapSentence": "I'm hungry. _____, please.",
-    "distractors": [
-     "I have the pizza",
-     "I'll having the pizza",
-     "I'll to have the pizza"
-    ]
-   },
-   {
-    "prompt": "Promise · I · not tell anyone (✗)",
-    "answer": "won't tell anyone",
-    "example": "I promise I won't tell anyone.",
-    "gapSentence": "I promise I _____.",
-    "distractors": [
-     "will not to tell anyone",
-     "don't tell anyone",
-     "won't telling anyone"
-    ]
-   },
-   {
-    "prompt": "Offer · I · help you with the bags",
-    "answer": "I'll help you",
-    "example": "Those bags look heavy. I'll help you.",
-    "gapSentence": "Those bags look heavy. _____.",
-    "distractors": [
-     "I help you",
-     "I'll helping you",
-     "I'll to help you"
-    ]
-   },
-   {
-    "prompt": "Prediction · Brazil · win the game",
-    "answer": "will win the game",
-    "example": "I'm sure Brazil will win the game.",
-    "gapSentence": "I'm sure Brazil _____.",
-    "distractors": [
-     "wins the game",
-     "will wins the game",
-     "will won the game"
-    ]
-   },
-   {
-    "prompt": "Prediction · she · not come (✗)",
-    "answer": "won't come",
-    "example": "She's sick, so she won't come to class.",
-    "gapSentence": "She's sick, so she _____ to class.",
-    "distractors": [
-     "will not comes",
-     "doesn't will come",
-     "won't coming"
-    ]
-   },
-   {
-    "prompt": "Prediction · people · live on Mars",
-    "answer": "will live on Mars",
-    "example": "One day, people will live on Mars.",
-    "gapSentence": "One day, people _____.",
-    "distractors": [
-     "live on Mars",
-     "will living on Mars",
-     "will lives on Mars"
-    ]
-   },
-   {
-    "prompt": "you · help me? (?)",
-    "answer": "Will you help me",
-    "example": "Will you help me with my homework?",
-    "gapSentence": "_____ with my homework?",
-    "distractors": [
-     "Do you will help me",
-     "You will help me",
-     "Will you helping me"
-    ]
-   },
-   {
-    "prompt": "it · be cold? (?)",
-    "answer": "Will it be cold",
-    "example": "Will it be cold in Gramado?",
-    "gapSentence": "_____ in Gramado?",
-    "distractors": [
-     "Is it will be cold",
-     "It will be cold",
-     "Will it is cold"
-    ]
-   },
-   {
-    "prompt": "Will they arrive on time? (✗)",
-    "answer": "No, they won't",
-    "example": "Will they arrive on time? No, they won't.",
-    "gapSentence": "Will they arrive on time? _____.",
-    "distractors": [
-     "No, they don't",
-     "No, they willn't",
-     "No, they aren't"
-    ]
-   },
-   {
-    "prompt": "Will you be there? (✓)",
-    "answer": "Yes, I will",
-    "example": "Will you be at the party? Yes, I will.",
-    "gapSentence": "Will you be at the party? _____.",
-    "distractors": [
-     "Yes, I'll",
-     "Yes, I am",
-     "Yes, I do"
-    ]
-   },
-   {
-    "prompt": "Prediction · prices · go up",
-    "answer": "will go up",
-    "example": "Prices will go up next year.",
-    "gapSentence": "Prices _____ next year.",
-    "distractors": [
-     "go up",
-     "will goes up",
-     "will going up"
-    ]
-   },
-   {
-    "prompt": "Promise · we · not be late (✗)",
-    "answer": "won't be late",
-    "example": "We won't be late, we promise!",
-    "gapSentence": "We _____, we promise!",
-    "distractors": [
-     "will be not late",
-     "don't be late",
-     "won't are late"
-    ]
-   }
-  ]
- },
- {
-  "title": "Irregular Verbs — Past Simple (Set 2)",
-  "level": "A2",
-  "grade": "7th grade",
-  "kind": "vocabulary",
-  "topic": "Past simple · Irregular verbs · Set 2",
-  "description": "Sixteen more everyday irregular verbs in the past simple: say, tell, know, think, bring and more.",
-  "items": [
-   {
-    "prompt": "say",
-    "answer": "said",
-    "example": "She said hello to everyone.",
-    "gapSentence": "She _____ hello to everyone.",
-    "distractors": [
-     "sayed",
-     "says",
-     "sad"
-    ]
-   },
-   {
-    "prompt": "tell",
-    "answer": "told",
-    "example": "My dad told me a funny story.",
-    "gapSentence": "My dad _____ me a funny story.",
-    "distractors": [
-     "telled",
-     "tolled",
-     "tells"
-    ]
-   },
-   {
-    "prompt": "know",
-    "answer": "knew",
-    "example": "I knew the answer to the last question.",
-    "gapSentence": "I _____ the answer to the last question.",
-    "distractors": [
-     "knowed",
-     "known",
-     "new"
-    ]
-   },
-   {
-    "prompt": "think",
-    "answer": "thought",
-    "example": "We thought the movie was great.",
-    "gapSentence": "We _____ the movie was great.",
-    "distractors": [
-     "thinked",
-     "taught",
-     "thank"
-    ]
-   },
-   {
-    "prompt": "bring",
-    "answer": "brought",
-    "example": "Ana brought a cake to the party.",
-    "gapSentence": "Ana _____ a cake to the party.",
-    "distractors": [
-     "bringed",
-     "brang",
-     "bought"
-    ]
-   },
-   {
-    "prompt": "sleep",
-    "answer": "slept",
-    "example": "I slept for ten hours last night.",
-    "gapSentence": "I _____ for ten hours last night.",
-    "distractors": [
-     "sleeped",
-     "sleept",
-     "slipped"
-    ]
-   },
-   {
-    "prompt": "feel",
-    "answer": "felt",
-    "example": "He felt sick after lunch.",
-    "gapSentence": "He _____ sick after lunch.",
-    "distractors": [
-     "feeled",
-     "fell",
-     "felled"
-    ]
-   },
-   {
-    "prompt": "meet",
-    "answer": "met",
-    "example": "I met my best friend at school.",
-    "gapSentence": "I _____ my best friend at school.",
-    "distractors": [
-     "meeted",
-     "meat",
-     "mett"
-    ]
-   },
-   {
-    "prompt": "lend",
-    "answer": "lent",
-    "example": "My sister lent me her bike.",
-    "gapSentence": "My sister _____ me her bike.",
-    "distractors": [
-     "lended",
-     "lends",
-     "loaned"
-    ]
-   },
-   {
-    "prompt": "run",
-    "answer": "ran",
-    "example": "The children ran to the playground.",
-    "gapSentence": "The children _____ to the playground.",
-    "distractors": [
-     "runned",
-     "run",
-     "runs"
-    ]
-   },
-   {
-    "prompt": "sit",
-    "answer": "sat",
-    "example": "We sat in the front row.",
-    "gapSentence": "We _____ in the front row.",
-    "distractors": [
-     "sitted",
-     "set",
-     "sited"
-    ]
-   },
-   {
-    "prompt": "stand",
-    "answer": "stood",
-    "example": "Everyone stood up when the teacher arrived.",
-    "gapSentence": "Everyone _____ up when the teacher arrived.",
-    "distractors": [
-     "standed",
-     "stand",
-     "stud"
-    ]
-   },
-   {
-    "prompt": "speak",
-    "answer": "spoke",
-    "example": "He spoke English with the tourists.",
-    "gapSentence": "He _____ English with the tourists.",
-    "distractors": [
-     "speaked",
-     "spoken",
-     "spoked"
-    ]
-   },
-   {
-    "prompt": "swim",
-    "answer": "swam",
-    "example": "We swam in the lake last summer.",
-    "gapSentence": "We _____ in the lake last summer.",
-    "distractors": [
-     "swimmed",
-     "swum",
-     "swimed"
-    ]
-   },
-   {
-    "prompt": "sing",
-    "answer": "sang",
-    "example": "She sang a song at the school festival.",
-    "gapSentence": "She _____ a song at the school festival.",
-    "distractors": [
-     "singed",
-     "sung",
-     "sanged"
-    ]
-   },
-   {
-    "prompt": "win",
-    "answer": "won",
-    "example": "Our team won the final game.",
-    "gapSentence": "Our team _____ the final game.",
-    "distractors": [
-     "winned",
-     "wan",
-     "wined"
-    ]
-   }
-  ]
- },
- {
-  "title": "Irregular Verbs — Past Simple (Set 3)",
-  "level": "A2–B1",
-  "grade": "8th grade",
-  "kind": "vocabulary",
-  "topic": "Past simple · Irregular verbs · Set 3",
-  "description": "Practise break, catch, choose, drive, fly, forget and other irregular verbs in real past-simple sentences.",
-  "items": [
-   {
-    "prompt": "break",
-    "answer": "broke",
-    "example": "I broke my phone screen last week.",
-    "gapSentence": "I _____ my phone screen last week.",
-    "distractors": [
-     "breaked",
-     "broken",
-     "brake"
-    ]
-   },
-   {
-    "prompt": "catch",
-    "answer": "caught",
-    "example": "The goalkeeper caught the ball.",
-    "gapSentence": "The goalkeeper _____ the ball.",
-    "distractors": [
-     "catched",
-     "cought",
-     "caughted"
-    ]
-   },
-   {
-    "prompt": "choose",
-    "answer": "chose",
-    "example": "She chose the blue dress.",
-    "gapSentence": "She _____ the blue dress.",
-    "distractors": [
-     "choosed",
-     "chosen",
-     "choiced"
-    ]
-   },
-   {
-    "prompt": "drive",
-    "answer": "drove",
-    "example": "My mom drove us to the airport.",
-    "gapSentence": "My mom _____ us to the airport.",
-    "distractors": [
-     "drived",
-     "driven",
-     "droved"
-    ]
-   },
-   {
-    "prompt": "fall",
-    "answer": "fell",
-    "example": "He fell off his bike yesterday.",
-    "gapSentence": "He _____ off his bike yesterday.",
-    "distractors": [
-     "falled",
-     "fallen",
-     "felt"
-    ]
-   },
-   {
-    "prompt": "fly",
-    "answer": "flew",
-    "example": "We flew to Salvador for the holidays.",
-    "gapSentence": "We _____ to Salvador for the holidays.",
-    "distractors": [
-     "flied",
-     "flown",
-     "flyed"
-    ]
-   },
-   {
-    "prompt": "forget",
-    "answer": "forgot",
-    "example": "I forgot my homework at home.",
-    "gapSentence": "I _____ my homework at home.",
-    "distractors": [
-     "forgetted",
-     "forgotten",
-     "forgeted"
-    ]
-   },
-   {
-    "prompt": "hear",
-    "answer": "heard",
-    "example": "I heard a strange noise outside.",
-    "gapSentence": "I _____ a strange noise outside.",
-    "distractors": [
-     "heared",
-     "hearded",
-     "herd"
-    ]
-   },
-   {
-    "prompt": "hide",
-    "answer": "hid",
-    "example": "The cat hid under the bed.",
-    "gapSentence": "The cat _____ under the bed.",
-    "distractors": [
-     "hided",
-     "hidden",
-     "hiden"
-    ]
-   },
-   {
-    "prompt": "keep",
-    "answer": "kept",
-    "example": "She kept all her old letters.",
-    "gapSentence": "She _____ all her old letters.",
-    "distractors": [
-     "keeped",
-     "kepted",
-     "kep"
-    ]
-   },
-   {
-    "prompt": "lose",
-    "answer": "lost",
-    "example": "We lost the game by one point.",
-    "gapSentence": "We _____ the game by one point.",
-    "distractors": [
-     "losed",
-     "loosed",
-     "lossed"
-    ]
-   },
-   {
-    "prompt": "pay",
-    "answer": "paid",
-    "example": "He paid for the tickets online.",
-    "gapSentence": "He _____ for the tickets online.",
-    "distractors": [
-     "payed",
-     "pain",
-     "paided"
-    ]
-   },
-   {
-    "prompt": "ride",
-    "answer": "rode",
-    "example": "They rode their bikes to the beach.",
-    "gapSentence": "They _____ their bikes to the beach.",
-    "distractors": [
-     "rided",
-     "ridden",
-     "road"
-    ]
-   },
-   {
-    "prompt": "sell",
-    "answer": "sold",
-    "example": "My uncle sold his old car.",
-    "gapSentence": "My uncle _____ his old car.",
-    "distractors": [
-     "selled",
-     "seld",
-     "sould"
-    ]
-   },
-   {
-    "prompt": "send",
-    "answer": "sent",
-    "example": "I sent you a message this morning.",
-    "gapSentence": "I _____ you a message this morning.",
-    "distractors": [
-     "sended",
-     "sant",
-     "sendt"
-    ]
-   },
-   {
-    "prompt": "teach",
-    "answer": "taught",
-    "example": "Mrs. Costa taught us how to draw.",
-    "gapSentence": "Mrs. Costa _____ us how to draw.",
-    "distractors": [
-     "teached",
-     "thought",
-     "tought"
-    ]
-   }
-  ]
- },
- {
-  "title": "Irregular Verbs — Past Participles",
-  "level": "B1",
-  "grade": "9th grade",
-  "kind": "vocabulary",
-  "topic": "Irregular verbs · Past participle · Present perfect",
-  "description": "Learn the third form of common irregular verbs and use it in the present perfect.",
-  "items": [
-   {
-    "prompt": "go · went",
-    "answer": "gone",
-    "example": "She has gone to the bank, she'll be back soon.",
-    "gapSentence": "She has _____ to the bank, she'll be back soon.",
-    "distractors": [
-     "went",
-     "goed",
-     "going"
-    ]
-   },
-   {
-    "prompt": "be · was/were",
-    "answer": "been",
-    "example": "Have you ever been to Bahia?",
-    "gapSentence": "Have you ever _____ to Bahia?",
-    "distractors": [
-     "was",
-     "be",
-     "being"
-    ]
-   },
-   {
-    "prompt": "do · did",
-    "answer": "done",
-    "example": "I have already done my homework.",
-    "gapSentence": "I have already _____ my homework.",
-    "distractors": [
-     "did",
-     "doed",
-     "doing"
-    ]
-   },
-   {
-    "prompt": "eat · ate",
-    "answer": "eaten",
-    "example": "We have never eaten Japanese food.",
-    "gapSentence": "We have never _____ Japanese food.",
-    "distractors": [
-     "ate",
-     "eated",
-     "eat"
-    ]
-   },
-   {
-    "prompt": "see · saw",
-    "answer": "seen",
-    "example": "Have you seen my glasses?",
-    "gapSentence": "Have you _____ my glasses?",
-    "distractors": [
-     "saw",
-     "seed",
-     "seeing"
-    ]
-   },
-   {
-    "prompt": "take · took",
-    "answer": "taken",
-    "example": "He has taken the dog for a walk.",
-    "gapSentence": "He has _____ the dog for a walk.",
-    "distractors": [
-     "took",
-     "taked",
-     "tooken"
-    ]
-   },
-   {
-    "prompt": "write · wrote",
-    "answer": "written",
-    "example": "She has written three short stories.",
-    "gapSentence": "She has _____ three short stories.",
-    "distractors": [
-     "wrote",
-     "writed",
-     "writen"
-    ]
-   },
-   {
-    "prompt": "drink · drank",
-    "answer": "drunk",
-    "example": "Have you drunk enough water today?",
-    "gapSentence": "Have you _____ enough water today?",
-    "distractors": [
-     "drank",
-     "drinked",
-     "drinken"
-    ]
-   },
-   {
-    "prompt": "give · gave",
-    "answer": "given",
-    "example": "The teacher has given us a lot of homework.",
-    "gapSentence": "The teacher has _____ us a lot of homework.",
-    "distractors": [
-     "gave",
-     "gived",
-     "giving"
-    ]
-   },
-   {
-    "prompt": "speak · spoke",
-    "answer": "spoken",
-    "example": "I have spoken to the principal about it.",
-    "gapSentence": "I have _____ to the principal about it.",
-    "distractors": [
-     "spoke",
-     "speaked",
-     "spoked"
-    ]
-   },
-   {
-    "prompt": "break · broke",
-    "answer": "broken",
-    "example": "Oh no, I have broken the window!",
-    "gapSentence": "Oh no, I have _____ the window!",
-    "distractors": [
-     "broke",
-     "breaked",
-     "brokened"
-    ]
-   },
-   {
-    "prompt": "forget · forgot",
-    "answer": "forgotten",
-    "example": "I have forgotten her name again.",
-    "gapSentence": "I have _____ her name again.",
-    "distractors": [
-     "forgot",
-     "forgetted",
-     "forgeted"
-    ]
-   },
-   {
-    "prompt": "know · knew",
-    "answer": "known",
-    "example": "We have known each other since 2019.",
-    "gapSentence": "We have _____ each other since 2019.",
-    "distractors": [
-     "knew",
-     "knowed",
-     "knowen"
-    ]
-   },
-   {
-    "prompt": "ride · rode",
-    "answer": "ridden",
-    "example": "Have you ever ridden a horse?",
-    "gapSentence": "Have you ever _____ a horse?",
-    "distractors": [
-     "rode",
-     "rided",
-     "riden"
-    ]
-   },
-   {
-    "prompt": "swim · swam",
-    "answer": "swum",
-    "example": "She has swum in three different oceans.",
-    "gapSentence": "She has _____ in three different oceans.",
-    "distractors": [
-     "swam",
-     "swimmed",
-     "swimmen"
-    ]
-   },
-   {
-    "prompt": "wear · wore",
-    "answer": "worn",
-    "example": "He has never worn a suit before.",
-    "gapSentence": "He has never _____ a suit before.",
-    "distractors": [
-     "wore",
-     "weared",
-     "wored"
-    ]
-   }
-  ]
- },
- {
-  "title": "Present Simple — He, She, It",
-  "level": "A1",
-  "grade": "6th grade",
-  "kind": "grammar",
-  "topic": "Present simple · Third person (-s, -es, -ies)",
-  "description": "Describe routines and facts about other people with the -s, -es and -ies endings.",
-  "items": [
-   {
-    "prompt": "She · play volleyball",
-    "answer": "plays volleyball",
-    "example": "She plays volleyball every Tuesday.",
-    "gapSentence": "She _____ every Tuesday.",
-    "distractors": [
-     "play volleyball",
-     "playes volleyball",
-     "is play volleyball"
-    ]
-   },
-   {
-    "prompt": "He · watch TV",
-    "answer": "watches TV",
-    "example": "He watches TV after dinner.",
-    "gapSentence": "He _____ after dinner.",
-    "distractors": [
-     "watchs TV",
-     "watch TV",
-     "is watch TV"
-    ]
-   },
-   {
-    "prompt": "My dad · go to work by bus",
-    "answer": "goes to work",
-    "example": "My dad goes to work by bus.",
-    "gapSentence": "My dad _____ by bus.",
-    "distractors": [
-     "gos to work",
-     "go to work",
-     "is go to work"
-    ]
-   },
-   {
-    "prompt": "Ana · study English",
-    "answer": "studies English",
-    "example": "Ana studies English on Mondays and Wednesdays.",
-    "gapSentence": "Ana _____ on Mondays and Wednesdays.",
-    "distractors": [
-     "studys English",
-     "study English",
-     "is study English"
-    ]
-   },
-   {
-    "prompt": "The shop · open at 9",
-    "answer": "opens at 9",
-    "example": "The shop opens at 9 a.m.",
-    "gapSentence": "The shop _____ a.m.",
-    "distractors": [
-     "open at 9",
-     "openes at 9",
-     "is open at 9"
-    ]
-   },
-   {
-    "prompt": "My brother · have a dog",
-    "answer": "has a dog",
-    "example": "My brother has a dog and two cats.",
-    "gapSentence": "My brother _____ and two cats.",
-    "distractors": [
-     "haves a dog",
-     "have a dog",
-     "is have a dog"
-    ]
-   },
-   {
-    "prompt": "It · rain a lot in April",
-    "answer": "rains a lot",
-    "example": "It rains a lot in April.",
-    "gapSentence": "It _____ in April.",
-    "distractors": [
-     "rain a lot",
-     "raines a lot",
-     "is rain a lot"
-    ]
-   },
-   {
-    "prompt": "She · do her homework after lunch",
-    "answer": "does her homework",
-    "example": "She does her homework after lunch.",
-    "gapSentence": "She _____ after lunch.",
-    "distractors": [
-     "dos her homework",
-     "do her homework",
-     "is do her homework"
-    ]
-   },
-   {
-    "prompt": "The baby · cry at night",
-    "answer": "cries at night",
-    "example": "The baby cries at night.",
-    "gapSentence": "The baby _____.",
-    "distractors": [
-     "crys at night",
-     "cry at night",
-     "is cry at night"
-    ]
-   },
-   {
-    "prompt": "He · fix computers",
-    "answer": "fixes computers",
-    "example": "My uncle fixes computers for a living.",
-    "gapSentence": "My uncle _____ for a living.",
-    "distractors": [
-     "fixs computers",
-     "fix computers",
-     "is fix computers"
-    ]
-   },
-   {
-    "prompt": "She · not like coffee (✗)",
-    "answer": "doesn't like coffee",
-    "example": "She doesn't like coffee, she prefers tea.",
-    "gapSentence": "She _____, she prefers tea.",
-    "distractors": [
-     "don't like coffee",
-     "doesn't likes coffee",
-     "not likes coffee"
-    ]
-   },
-   {
-    "prompt": "He · not live here (✗)",
-    "answer": "doesn't live here",
-    "example": "He doesn't live here anymore.",
-    "gapSentence": "He _____ anymore.",
-    "distractors": [
-     "don't live here",
-     "doesn't lives here",
-     "not lives here"
-    ]
-   },
-   {
-    "prompt": "she · speak Spanish? (?)",
-    "answer": "Does she speak Spanish",
-    "example": "Does she speak Spanish?",
-    "gapSentence": "_____?",
-    "distractors": [
-     "Do she speak Spanish",
-     "Does she speaks Spanish",
-     "She speaks Spanish"
-    ]
-   },
-   {
-    "prompt": "he · work on Saturdays? (?)",
-    "answer": "Does he work on Saturdays",
-    "example": "Does he work on Saturdays?",
-    "gapSentence": "_____?",
-    "distractors": [
-     "Do he work on Saturdays",
-     "Does he works on Saturdays",
-     "Is he work on Saturdays"
-    ]
-   },
-   {
-    "prompt": "Does it bite? (✗)",
-    "answer": "No, it doesn't",
-    "example": "Does your dog bite? No, it doesn't.",
-    "gapSentence": "Does your dog bite? _____.",
-    "distractors": [
-     "No, it don't",
-     "No, it isn't",
-     "No, it not"
-    ]
-   },
-   {
-    "prompt": "Does she play the piano? (✓)",
-    "answer": "Yes, she does",
-    "example": "Does she play the piano? Yes, she does.",
-    "gapSentence": "Does she play the piano? _____.",
-    "distractors": [
-     "Yes, she do",
-     "Yes, she plays",
-     "Yes, she is"
-    ]
-   }
-  ]
- },
- {
-  "title": "Prepositions of Time — In, On, At",
-  "level": "A1–A2",
-  "grade": "6th grade",
-  "kind": "grammar",
-  "topic": "Prepositions of time · in · on · at",
-  "description": "Choose in, on or at for times, days, dates, months, seasons and years.",
-  "items": [
-   {
-    "prompt": "7 o'clock",
-    "answer": "at 7 o'clock",
-    "example": "I wake up at 7 o'clock.",
-    "gapSentence": "I wake up _____.",
-    "distractors": [
-     "in 7 o'clock",
-     "on 7 o'clock",
-     "to 7 o'clock"
-    ]
-   },
-   {
-    "prompt": "Monday",
-    "answer": "on Monday",
-    "example": "We have English on Monday.",
-    "gapSentence": "We have English _____.",
-    "distractors": [
-     "in Monday",
-     "at Monday",
-     "Monday's"
-    ]
-   },
-   {
-    "prompt": "July",
-    "answer": "in July",
-    "example": "My birthday is in July.",
-    "gapSentence": "My birthday is _____.",
-    "distractors": [
-     "on July",
-     "at July",
-     "to July"
-    ]
-   },
-   {
-    "prompt": "2010",
-    "answer": "in 2010",
-    "example": "My brother was born in 2010.",
-    "gapSentence": "My brother was born _____.",
-    "distractors": [
-     "on 2010",
-     "at 2010",
-     "for 2010"
-    ]
-   },
-   {
-    "prompt": "the morning",
-    "answer": "in the morning",
-    "example": "I study in the morning.",
-    "gapSentence": "I study _____.",
-    "distractors": [
-     "on the morning",
-     "at the morning",
-     "by the morning"
-    ]
-   },
-   {
-    "prompt": "night",
-    "answer": "at night",
-    "example": "Owls hunt at night.",
-    "gapSentence": "Owls hunt _____.",
-    "distractors": [
-     "in night",
-     "on night",
-     "to night"
-    ]
-   },
-   {
-    "prompt": "Christmas Day",
-    "answer": "on Christmas Day",
-    "example": "We open presents on Christmas Day.",
-    "gapSentence": "We open presents _____.",
-    "distractors": [
-     "in Christmas Day",
-     "at Christmas Day",
-     "for Christmas Day"
-    ]
-   },
-   {
-    "prompt": "the evening",
-    "answer": "in the evening",
-    "example": "We watch TV together in the evening.",
-    "gapSentence": "We watch TV together _____.",
-    "distractors": [
-     "on the evening",
-     "at the evening",
-     "by the evening"
-    ]
-   },
-   {
-    "prompt": "summer",
-    "answer": "in summer",
-    "example": "It's very hot in summer.",
-    "gapSentence": "It's very hot _____.",
-    "distractors": [
-     "on summer",
-     "at summer",
-     "by summer"
-    ]
-   },
-   {
-    "prompt": "March 15th",
-    "answer": "on March 15th",
-    "example": "The test is on March 15th.",
-    "gapSentence": "The test is _____.",
-    "distractors": [
-     "in March 15th",
-     "at March 15th",
-     "for March 15th"
-    ]
-   },
-   {
-    "prompt": "lunchtime",
-    "answer": "at lunchtime",
-    "example": "Let's talk at lunchtime.",
-    "gapSentence": "Let's talk _____.",
-    "distractors": [
-     "in lunchtime",
-     "on lunchtime",
-     "for lunchtime"
-    ]
-   },
-   {
-    "prompt": "the afternoon",
-    "answer": "in the afternoon",
-    "example": "She plays football in the afternoon.",
-    "gapSentence": "She plays football _____.",
-    "distractors": [
-     "on the afternoon",
-     "at the afternoon",
-     "by the afternoon"
-    ]
-   },
-   {
-    "prompt": "my birthday",
-    "answer": "on my birthday",
-    "example": "I got a new phone on my birthday.",
-    "gapSentence": "I got a new phone _____.",
-    "distractors": [
-     "in my birthday",
-     "at my birthday",
-     "to my birthday"
-    ]
-   },
-   {
-    "prompt": "the 1990s",
-    "answer": "in the 1990s",
-    "example": "My parents met in the 1990s.",
-    "gapSentence": "My parents met _____.",
-    "distractors": [
-     "on the 1990s",
-     "at the 1990s",
-     "for the 1990s"
-    ]
-   },
-   {
-    "prompt": "midnight",
-    "answer": "at midnight",
-    "example": "The party ended at midnight.",
-    "gapSentence": "The party ended _____.",
-    "distractors": [
-     "in midnight",
-     "on midnight",
-     "to midnight"
-    ]
-   },
-   {
-    "prompt": "Friday night",
-    "answer": "on Friday night",
-    "example": "Are you free on Friday night?",
-    "gapSentence": "Are you free _____?",
-    "distractors": [
-     "in Friday night",
-     "at Friday night",
-     "for Friday night"
-    ]
-   }
-  ]
- },
- {
-  "title": "Used To — Past Habits",
-  "level": "B1",
-  "grade": "9th grade",
-  "kind": "grammar",
-  "topic": "Used to · Didn't use to · Past habits and states",
-  "description": "Compare your past habits and states with your life now using used to and didn't use to.",
-  "items": [
-   {
-    "prompt": "As a child · I · play with dolls",
-    "answer": "used to play with dolls",
-    "example": "As a child, I used to play with dolls.",
-    "gapSentence": "As a child, I _____.",
-    "distractors": [
-     "use to play with dolls",
-     "used to playing with dolls",
-     "was used to play with dolls"
-    ]
-   },
-   {
-    "prompt": "My dad · have long hair",
-    "answer": "used to have long hair",
-    "example": "My dad used to have long hair.",
-    "gapSentence": "My dad _____.",
-    "distractors": [
-     "use to have long hair",
-     "used to having long hair",
-     "used to had long hair"
-    ]
-   },
-   {
-    "prompt": "We · live in a small town",
-    "answer": "used to live in a small town",
-    "example": "We used to live in a small town.",
-    "gapSentence": "We _____.",
-    "distractors": [
-     "use to live in a small town",
-     "used to living in a small town",
-     "used to lived in a small town"
-    ]
-   },
-   {
-    "prompt": "She · not like vegetables (✗)",
-    "answer": "didn't use to like vegetables",
-    "example": "She didn't use to like vegetables, but now she loves them.",
-    "gapSentence": "She _____, but now she loves them.",
-    "distractors": [
-     "didn't used to like vegetables",
-     "used not like vegetables",
-     "doesn't use to like vegetables"
-    ]
-   },
-   {
-    "prompt": "I · walk to school",
-    "answer": "used to walk to school",
-    "example": "I used to walk to school every day.",
-    "gapSentence": "I _____ every day.",
-    "distractors": [
-     "use to walk to school",
-     "used to walking to school",
-     "used to walked to school"
-    ]
-   },
-   {
-    "prompt": "He · not play video games (✗)",
-    "answer": "didn't use to play video games",
-    "example": "He didn't use to play video games.",
-    "gapSentence": "He _____.",
-    "distractors": [
-     "didn't used to play video games",
-     "used not play video games",
-     "doesn't use to play video games"
-    ]
-   },
-   {
-    "prompt": "This building · be a cinema",
-    "answer": "used to be a cinema",
-    "example": "This building used to be a cinema.",
-    "gapSentence": "This building _____.",
-    "distractors": [
-     "use to be a cinema",
-     "used to being a cinema",
-     "was used to be a cinema"
-    ]
-   },
-   {
-    "prompt": "My grandparents · write letters",
-    "answer": "used to write letters",
-    "example": "My grandparents used to write letters to each other.",
-    "gapSentence": "My grandparents _____ to each other.",
-    "distractors": [
-     "use to write letters",
-     "used to writing letters",
-     "used to wrote letters"
-    ]
-   },
-   {
-    "prompt": "They · not have a car (✗)",
-    "answer": "didn't use to have a car",
-    "example": "They didn't use to have a car.",
-    "gapSentence": "They _____.",
-    "distractors": [
-     "didn't used to have a car",
-     "used not have a car",
-     "don't use to have a car"
-    ]
-   },
-   {
-    "prompt": "you · watch cartoons? (?)",
-    "answer": "Did you use to watch cartoons",
-    "example": "Did you use to watch cartoons on Saturday mornings?",
-    "gapSentence": "_____ on Saturday mornings?",
-    "distractors": [
-     "Did you used to watch cartoons",
-     "Used you to watch cartoons",
-     "Do you use to watch cartoons"
-    ]
-   },
-   {
-    "prompt": "she · wear glasses? (?)",
-    "answer": "Did she use to wear glasses",
-    "example": "Did she use to wear glasses?",
-    "gapSentence": "_____?",
-    "distractors": [
-     "Did she used to wear glasses",
-     "Used she to wear glasses",
-     "Does she use to wear glasses"
-    ]
-   },
-   {
-    "prompt": "Did you use to cry? (✓)",
-    "answer": "Yes, I did",
-    "example": "Did you use to cry a lot as a baby? Yes, I did.",
-    "gapSentence": "Did you use to cry a lot as a baby? _____.",
-    "distractors": [
-     "Yes, I used",
-     "Yes, I used to cry",
-     "Yes, I do"
-    ]
-   },
-   {
-    "prompt": "People · listen to music on cassette tapes",
-    "answer": "used to listen to music",
-    "example": "People used to listen to music on cassette tapes.",
-    "gapSentence": "People _____ on cassette tapes.",
-    "distractors": [
-     "use to listen to music",
-     "used to listening to music",
-     "used to listened to music"
-    ]
-   },
-   {
-    "prompt": "I · be shy",
-    "answer": "used to be shy",
-    "example": "I used to be shy, but now I talk to everyone.",
-    "gapSentence": "I _____, but now I talk to everyone.",
-    "distractors": [
-     "use to be shy",
-     "used to being shy",
-     "was used to be shy"
-    ]
-   },
-   {
-    "prompt": "My city · not have a metro (✗)",
-    "answer": "didn't use to have a metro",
-    "example": "My city didn't use to have a metro.",
-    "gapSentence": "My city _____.",
-    "distractors": [
-     "didn't used to have a metro",
-     "used not have a metro",
-     "doesn't use to have a metro"
-    ]
-   },
-   {
-    "prompt": "She · eat fast food every day",
-    "answer": "used to eat fast food",
-    "example": "She used to eat fast food every day, but she stopped.",
-    "gapSentence": "She _____ every day, but she stopped.",
-    "distractors": [
-     "use to eat fast food",
-     "used to eating fast food",
-     "used to ate fast food"
-    ]
-   }
-  ]
- }
+  {
+    "title": "Verb To Be — Am, Is, Are",
+    "level": "A1",
+    "grade": "6th grade",
+    "kind": "grammar",
+    "topic": "Verb to be · Present (am, is, are)",
+    "description": "Introduce people, places and feelings with am, is and are.",
+    "items": [
+      {
+        "prompt": "I · a student",
+        "answer": "am a student",
+        "example": "I am a student at Santos Dumont School.",
+        "gapSentence": "I _____ at Santos Dumont School.",
+        "distractors": [
+          "is a student",
+          "are a student",
+          "be a student"
+        ]
+      },
+      {
+        "prompt": "My mother · a nurse",
+        "answer": "is a nurse",
+        "example": "My mother is a nurse at the city hospital.",
+        "gapSentence": "My mother _____ at the city hospital.",
+        "distractors": [
+          "are a nurse",
+          "am a nurse",
+          "be a nurse"
+        ]
+      },
+      {
+        "prompt": "We · classmates",
+        "answer": "are classmates",
+        "example": "We are classmates this year.",
+        "gapSentence": "We _____ this year.",
+        "distractors": [
+          "is classmates",
+          "am classmates",
+          "be classmates"
+        ]
+      },
+      {
+        "prompt": "You · very kind",
+        "answer": "are very kind",
+        "example": "You are very kind to everyone.",
+        "gapSentence": "You _____ to everyone.",
+        "distractors": [
+          "is very kind",
+          "am very kind",
+          "be very kind"
+        ]
+      },
+      {
+        "prompt": "The dog · in the garden",
+        "answer": "is in the garden",
+        "example": "The dog is in the garden right now.",
+        "gapSentence": "The dog _____ right now.",
+        "distractors": [
+          "are in the garden",
+          "am in the garden",
+          "be in the garden"
+        ]
+      },
+      {
+        "prompt": "My friends · at the park",
+        "answer": "are at the park",
+        "example": "My friends are at the park after school.",
+        "gapSentence": "My friends _____ after school.",
+        "distractors": [
+          "is at the park",
+          "am at the park",
+          "be at the park"
+        ]
+      },
+      {
+        "prompt": "I · twelve years old",
+        "answer": "am twelve years old",
+        "example": "I am twelve years old.",
+        "gapSentence": "I _____.",
+        "distractors": [
+          "have twelve years",
+          "is twelve years old",
+          "are twelve years old"
+        ]
+      },
+      {
+        "prompt": "It · cold today",
+        "answer": "is cold today",
+        "example": "It is cold today, so wear a jacket.",
+        "gapSentence": "It _____, so wear a jacket.",
+        "distractors": [
+          "are cold today",
+          "am cold today",
+          "be cold today"
+        ]
+      },
+      {
+        "prompt": "They · from Argentina",
+        "answer": "are from Argentina",
+        "example": "They are from Argentina, but they live in Brazil.",
+        "gapSentence": "They _____, but they live in Brazil.",
+        "distractors": [
+          "is from Argentina",
+          "am from Argentina",
+          "be from Argentina"
+        ]
+      },
+      {
+        "prompt": "She · my best friend",
+        "answer": "is my best friend",
+        "example": "She is my best friend.",
+        "gapSentence": "She _____.",
+        "distractors": [
+          "are my best friend",
+          "am my best friend",
+          "be my best friend"
+        ]
+      },
+      {
+        "prompt": "The books · on the desk",
+        "answer": "are on the desk",
+        "example": "The books are on the desk.",
+        "gapSentence": "The books _____.",
+        "distractors": [
+          "is on the desk",
+          "am on the desk",
+          "be on the desk"
+        ]
+      },
+      {
+        "prompt": "I · hungry",
+        "answer": "am hungry",
+        "example": "I am hungry, can we eat now?",
+        "gapSentence": "I _____, can we eat now?",
+        "distractors": [
+          "have hungry",
+          "is hungry",
+          "are hungry"
+        ]
+      },
+      {
+        "prompt": "My brother · tall",
+        "answer": "is tall",
+        "example": "My brother is tall and very fast.",
+        "gapSentence": "My brother _____ and very fast.",
+        "distractors": [
+          "are tall",
+          "am tall",
+          "has tall"
+        ]
+      },
+      {
+        "prompt": "You and Ana · late",
+        "answer": "are late",
+        "example": "You and Ana are late again!",
+        "gapSentence": "You and Ana _____ again!",
+        "distractors": [
+          "is late",
+          "am late",
+          "be late"
+        ]
+      },
+      {
+        "prompt": "Our school · big",
+        "answer": "is big",
+        "example": "Our school is big and modern.",
+        "gapSentence": "Our school _____ and modern.",
+        "distractors": [
+          "are big",
+          "am big",
+          "be big"
+        ]
+      },
+      {
+        "prompt": "We · happy",
+        "answer": "are happy",
+        "example": "We are happy because it's Friday.",
+        "gapSentence": "We _____ because it's Friday.",
+        "distractors": [
+          "is happy",
+          "am happy",
+          "be happy"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Verb To Be — Negatives & Questions",
+    "level": "A1",
+    "grade": "6th grade",
+    "kind": "grammar",
+    "topic": "Verb to be · Negatives and questions",
+    "description": "Say what is not true and ask questions with am, is and are.",
+    "items": [
+      {
+        "prompt": "I · not tired (✗)",
+        "answer": "am not tired",
+        "example": "I am not tired, I can keep studying.",
+        "gapSentence": "I _____, I can keep studying.",
+        "distractors": [
+          "amn't tired",
+          "isn't tired",
+          "not am tired"
+        ]
+      },
+      {
+        "prompt": "She · not at home (✗)",
+        "answer": "isn't at home",
+        "example": "She isn't at home, she's at school.",
+        "gapSentence": "She _____, she's at school.",
+        "distractors": [
+          "aren't at home",
+          "not is at home",
+          "don't at home"
+        ]
+      },
+      {
+        "prompt": "They · not ready (✗)",
+        "answer": "aren't ready",
+        "example": "They aren't ready for the test yet.",
+        "gapSentence": "They _____ for the test yet.",
+        "distractors": [
+          "isn't ready",
+          "not are ready",
+          "don't ready"
+        ]
+      },
+      {
+        "prompt": "The movie · not boring (✗)",
+        "answer": "isn't boring",
+        "example": "The movie isn't boring, it's really fun.",
+        "gapSentence": "The movie _____, it's really fun.",
+        "distractors": [
+          "aren't boring",
+          "doesn't boring",
+          "not boring is"
+        ]
+      },
+      {
+        "prompt": "We · not in the same group (✗)",
+        "answer": "aren't in the same group",
+        "example": "We aren't in the same group this time.",
+        "gapSentence": "We _____ this time.",
+        "distractors": [
+          "isn't in the same group",
+          "don't in the same group",
+          "not are in the same group"
+        ]
+      },
+      {
+        "prompt": "you · ready? (?)",
+        "answer": "Are you ready",
+        "example": "Are you ready for the trip?",
+        "gapSentence": "_____ for the trip?",
+        "distractors": [
+          "Is you ready",
+          "You are ready",
+          "Do you ready"
+        ]
+      },
+      {
+        "prompt": "she · your sister? (?)",
+        "answer": "Is she your sister",
+        "example": "Is she your sister or your cousin?",
+        "gapSentence": "_____ or your cousin?",
+        "distractors": [
+          "Are she your sister",
+          "She is your sister",
+          "Does she your sister"
+        ]
+      },
+      {
+        "prompt": "they · at the library? (?)",
+        "answer": "Are they at the library",
+        "example": "Are they at the library now?",
+        "gapSentence": "_____ now?",
+        "distractors": [
+          "Is they at the library",
+          "They are at the library",
+          "Do they at the library"
+        ]
+      },
+      {
+        "prompt": "it · expensive? (?)",
+        "answer": "Is it expensive",
+        "example": "Is it expensive to visit the museum?",
+        "gapSentence": "_____ to visit the museum?",
+        "distractors": [
+          "Are it expensive",
+          "It is expensive",
+          "Does it expensive"
+        ]
+      },
+      {
+        "prompt": "I · late? (?)",
+        "answer": "Am I late",
+        "example": "Am I late for the meeting?",
+        "gapSentence": "_____ for the meeting?",
+        "distractors": [
+          "Is I late",
+          "I am late",
+          "Are I late"
+        ]
+      },
+      {
+        "prompt": "Is he Brazilian? (✓)",
+        "answer": "Yes, he is",
+        "example": "Is he Brazilian? Yes, he is.",
+        "gapSentence": "Is he Brazilian? _____.",
+        "distractors": [
+          "Yes, he's",
+          "Yes, he are",
+          "Yes, he does"
+        ]
+      },
+      {
+        "prompt": "Are you hungry? (✗)",
+        "answer": "No, I'm not",
+        "example": "Are you hungry? No, I'm not.",
+        "gapSentence": "Are you hungry? _____.",
+        "distractors": [
+          "No, I amn't",
+          "No, I don't",
+          "No, I isn't"
+        ]
+      },
+      {
+        "prompt": "Are they your friends? (✓)",
+        "answer": "Yes, they are",
+        "example": "Are they your friends? Yes, they are.",
+        "gapSentence": "Are they your friends? _____.",
+        "distractors": [
+          "Yes, they're",
+          "Yes, they is",
+          "Yes, they do"
+        ]
+      },
+      {
+        "prompt": "Is it raining? (✗)",
+        "answer": "No, it isn't",
+        "example": "Is it raining? No, it isn't.",
+        "gapSentence": "Is it raining? _____.",
+        "distractors": [
+          "No, it aren't",
+          "No, it doesn't",
+          "No, it not"
+        ]
+      },
+      {
+        "prompt": "where · the bathroom?",
+        "answer": "Where is the bathroom",
+        "example": "Excuse me. Where is the bathroom?",
+        "gapSentence": "Excuse me. _____?",
+        "distractors": [
+          "Where are the bathroom",
+          "Where the bathroom is",
+          "Where does the bathroom"
+        ]
+      },
+      {
+        "prompt": "how old · you?",
+        "answer": "How old are you",
+        "example": "How old are you, Pedro?",
+        "gapSentence": "_____, Pedro?",
+        "distractors": [
+          "How old is you",
+          "How many years you have",
+          "How old you are"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Was / Were — The Past of To Be",
+    "level": "A1–A2",
+    "grade": "7th grade",
+    "kind": "grammar",
+    "topic": "Verb to be · Past (was, were)",
+    "description": "Talk about yesterday, last week and when you were a child with was, were, wasn't and weren't.",
+    "items": [
+      {
+        "prompt": "I · tired · last night",
+        "answer": "was tired",
+        "example": "I was tired last night, so I went to bed early.",
+        "gapSentence": "I _____ last night, so I went to bed early.",
+        "distractors": [
+          "were tired",
+          "am tired",
+          "be tired"
+        ]
+      },
+      {
+        "prompt": "My grandparents · teachers · in 1990",
+        "answer": "were teachers",
+        "example": "My grandparents were teachers in 1990.",
+        "gapSentence": "My grandparents _____ in 1990.",
+        "distractors": [
+          "was teachers",
+          "are teachers",
+          "be teachers"
+        ]
+      },
+      {
+        "prompt": "The test · easy · yesterday",
+        "answer": "was easy",
+        "example": "The test was easy yesterday.",
+        "gapSentence": "The test _____ yesterday.",
+        "distractors": [
+          "were easy",
+          "is easy",
+          "did easy"
+        ]
+      },
+      {
+        "prompt": "We · at the beach · last Sunday",
+        "answer": "were at the beach",
+        "example": "We were at the beach last Sunday.",
+        "gapSentence": "We _____ last Sunday.",
+        "distractors": [
+          "was at the beach",
+          "are at the beach",
+          "went at the beach"
+        ]
+      },
+      {
+        "prompt": "You · very quiet · in class today",
+        "answer": "were very quiet",
+        "example": "You were very quiet in class today.",
+        "gapSentence": "You _____ in class today.",
+        "distractors": [
+          "was very quiet",
+          "are very quiet",
+          "did very quiet"
+        ]
+      },
+      {
+        "prompt": "It · sunny · yesterday",
+        "answer": "was sunny",
+        "example": "It was sunny yesterday, but today it's raining.",
+        "gapSentence": "It _____ yesterday, but today it's raining.",
+        "distractors": [
+          "were sunny",
+          "is sunny",
+          "had sunny"
+        ]
+      },
+      {
+        "prompt": "The shops · closed · on Sunday (✗ open)",
+        "answer": "were closed",
+        "example": "The shops were closed on Sunday.",
+        "gapSentence": "The shops _____ on Sunday.",
+        "distractors": [
+          "was closed",
+          "are closed",
+          "did closed"
+        ]
+      },
+      {
+        "prompt": "My phone · not in my bag (✗)",
+        "answer": "wasn't in my bag",
+        "example": "My phone wasn't in my bag, it was on the table.",
+        "gapSentence": "My phone _____, it was on the table.",
+        "distractors": [
+          "weren't in my bag",
+          "didn't in my bag",
+          "not was in my bag"
+        ]
+      },
+      {
+        "prompt": "They · not at the party (✗)",
+        "answer": "weren't at the party",
+        "example": "They weren't at the party last night.",
+        "gapSentence": "They _____ last night.",
+        "distractors": [
+          "wasn't at the party",
+          "didn't at the party",
+          "not were at the party"
+        ]
+      },
+      {
+        "prompt": "The movie · not good (✗)",
+        "answer": "wasn't good",
+        "example": "The movie wasn't good, it was too long.",
+        "gapSentence": "The movie _____, it was too long.",
+        "distractors": [
+          "weren't good",
+          "didn't good",
+          "not was good"
+        ]
+      },
+      {
+        "prompt": "you · at school yesterday? (?)",
+        "answer": "Were you at school",
+        "example": "Were you at school yesterday?",
+        "gapSentence": "_____ yesterday?",
+        "distractors": [
+          "Was you at school",
+          "Did you at school",
+          "You were at school"
+        ]
+      },
+      {
+        "prompt": "she · happy with the result? (?)",
+        "answer": "Was she happy",
+        "example": "Was she happy with the result?",
+        "gapSentence": "_____ with the result?",
+        "distractors": [
+          "Were she happy",
+          "Did she happy",
+          "She was happy"
+        ]
+      },
+      {
+        "prompt": "Was it hot? (✓)",
+        "answer": "Yes, it was",
+        "example": "Was it hot in Rio? Yes, it was.",
+        "gapSentence": "Was it hot in Rio? _____.",
+        "distractors": [
+          "Yes, it were",
+          "Yes, it did",
+          "Yes, it is"
+        ]
+      },
+      {
+        "prompt": "Were they late? (✗)",
+        "answer": "No, they weren't",
+        "example": "Were they late? No, they weren't.",
+        "gapSentence": "Were they late? _____.",
+        "distractors": [
+          "No, they wasn't",
+          "No, they didn't",
+          "No, they aren't"
+        ]
+      },
+      {
+        "prompt": "where · you · last night?",
+        "answer": "Where were you",
+        "example": "Where were you last night?",
+        "gapSentence": "_____ last night?",
+        "distractors": [
+          "Where was you",
+          "Where did you",
+          "Where you were"
+        ]
+      },
+      {
+        "prompt": "When I · a child · scared of the dark",
+        "answer": "was scared of the dark",
+        "example": "When I was a child, I was scared of the dark.",
+        "gapSentence": "When I was a child, I _____.",
+        "distractors": [
+          "were scared of the dark",
+          "am scared of the dark",
+          "had scared of the dark"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "There Was / There Were",
+    "level": "A2",
+    "grade": "7th grade",
+    "kind": "grammar",
+    "topic": "There was · There were · Places in the past",
+    "description": "Describe how places looked in the past with there was, there were, there wasn't and there weren't.",
+    "items": [
+      {
+        "prompt": "old town · a cinema",
+        "answer": "There was a cinema",
+        "example": "There was a cinema in the old town.",
+        "gapSentence": "_____ in the old town.",
+        "distractors": [
+          "There were a cinema",
+          "There is a cinema",
+          "It had a cinema"
+        ]
+      },
+      {
+        "prompt": "the party · lots of people",
+        "answer": "There were lots of people",
+        "example": "There were lots of people at the party.",
+        "gapSentence": "_____ at the party.",
+        "distractors": [
+          "There was lots of people",
+          "There are lots of people",
+          "Had lots of people"
+        ]
+      },
+      {
+        "prompt": "the fridge · no milk (✗)",
+        "answer": "There wasn't any milk",
+        "example": "There wasn't any milk in the fridge this morning.",
+        "gapSentence": "_____ in the fridge this morning.",
+        "distractors": [
+          "There weren't any milk",
+          "There wasn't no milk",
+          "Didn't have any milk"
+        ]
+      },
+      {
+        "prompt": "the class · twenty students",
+        "answer": "There were twenty students",
+        "example": "There were twenty students in the class yesterday.",
+        "gapSentence": "_____ in the class yesterday.",
+        "distractors": [
+          "There was twenty students",
+          "There are twenty students",
+          "It had twenty students"
+        ]
+      },
+      {
+        "prompt": "the road · an accident",
+        "answer": "There was an accident",
+        "example": "There was an accident on the main road last night.",
+        "gapSentence": "_____ on the main road last night.",
+        "distractors": [
+          "There were an accident",
+          "There is an accident",
+          "Had an accident"
+        ]
+      },
+      {
+        "prompt": "the zoo · no elephants (✗)",
+        "answer": "There weren't any elephants",
+        "example": "There weren't any elephants at the zoo.",
+        "gapSentence": "_____ at the zoo.",
+        "distractors": [
+          "There wasn't any elephants",
+          "There weren't no elephants",
+          "Didn't have any elephants"
+        ]
+      },
+      {
+        "prompt": "the test · two difficult questions",
+        "answer": "There were two difficult questions",
+        "example": "There were two difficult questions on the test.",
+        "gapSentence": "_____ on the test.",
+        "distractors": [
+          "There was two difficult questions",
+          "There are two difficult questions",
+          "It had two difficult questions"
+        ]
+      },
+      {
+        "prompt": "my grandparents' house · a big garden",
+        "answer": "There was a big garden",
+        "example": "There was a big garden at my grandparents' house.",
+        "gapSentence": "_____ at my grandparents' house.",
+        "distractors": [
+          "There were a big garden",
+          "There is a big garden",
+          "It was a big garden"
+        ]
+      },
+      {
+        "prompt": "the bus · no free seats (✗)",
+        "answer": "There weren't any free seats",
+        "example": "There weren't any free seats on the bus.",
+        "gapSentence": "_____ on the bus.",
+        "distractors": [
+          "There wasn't any free seats",
+          "There weren't no free seats",
+          "Didn't have any free seats"
+        ]
+      },
+      {
+        "prompt": "the street · no light (✗)",
+        "answer": "There wasn't any light",
+        "example": "There wasn't any light in the street during the storm.",
+        "gapSentence": "_____ in the street during the storm.",
+        "distractors": [
+          "There weren't any light",
+          "There wasn't no light",
+          "Didn't have any light"
+        ]
+      },
+      {
+        "prompt": "the box · old photos",
+        "answer": "There were some old photos",
+        "example": "There were some old photos in the box.",
+        "gapSentence": "_____ in the box.",
+        "distractors": [
+          "There was some old photos",
+          "There are some old photos",
+          "Had some old photos"
+        ]
+      },
+      {
+        "prompt": "the beach · a strong wind",
+        "answer": "There was a strong wind",
+        "example": "There was a strong wind at the beach.",
+        "gapSentence": "_____ at the beach.",
+        "distractors": [
+          "There were a strong wind",
+          "There is a strong wind",
+          "Had a strong wind"
+        ]
+      },
+      {
+        "prompt": "the party · music? (?)",
+        "answer": "Was there any music",
+        "example": "Was there any music at the party?",
+        "gapSentence": "_____ at the party?",
+        "distractors": [
+          "Were there any music",
+          "There was any music",
+          "Had any music"
+        ]
+      },
+      {
+        "prompt": "the museum · many visitors? (?)",
+        "answer": "Were there many visitors",
+        "example": "Were there many visitors at the museum?",
+        "gapSentence": "_____ at the museum?",
+        "distractors": [
+          "Was there many visitors",
+          "There were many visitors",
+          "Had many visitors"
+        ]
+      },
+      {
+        "prompt": "Was there a problem? (✗)",
+        "answer": "No, there wasn't",
+        "example": "Was there a problem with the computer? No, there wasn't.",
+        "gapSentence": "Was there a problem with the computer? _____.",
+        "distractors": [
+          "No, there weren't",
+          "No, it wasn't",
+          "No, there didn't"
+        ]
+      },
+      {
+        "prompt": "Were there any tickets? (✓)",
+        "answer": "Yes, there were",
+        "example": "Were there any tickets left? Yes, there were.",
+        "gapSentence": "Were there any tickets left? _____.",
+        "distractors": [
+          "Yes, there was",
+          "Yes, they were",
+          "Yes, there did"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Must / Mustn't — Rules and Signs",
+    "level": "A2",
+    "grade": "8th grade",
+    "kind": "grammar",
+    "topic": "Must · Mustn't · Rules",
+    "description": "Explain rules and signs at school, in public places and on the road with must and mustn't.",
+    "items": [
+      {
+        "prompt": "library · no talking",
+        "answer": "mustn't talk",
+        "example": "You mustn't talk in the library.",
+        "gapSentence": "You _____ in the library.",
+        "distractors": [
+          "must talk",
+          "mustn't to talk",
+          "don't must talk"
+        ]
+      },
+      {
+        "prompt": "school · wear the uniform",
+        "answer": "must wear your uniform",
+        "example": "You must wear your uniform at school.",
+        "gapSentence": "You _____ at school.",
+        "distractors": [
+          "mustn't wear your uniform",
+          "must to wear your uniform",
+          "must wearing your uniform"
+        ]
+      },
+      {
+        "prompt": "pool · no running",
+        "answer": "mustn't run",
+        "example": "You mustn't run near the swimming pool.",
+        "gapSentence": "You _____ near the swimming pool.",
+        "distractors": [
+          "must run",
+          "mustn't to run",
+          "don't must run"
+        ]
+      },
+      {
+        "prompt": "car · wear a seatbelt",
+        "answer": "must wear a seatbelt",
+        "example": "You must wear a seatbelt in the car.",
+        "gapSentence": "You _____ in the car.",
+        "distractors": [
+          "mustn't wear a seatbelt",
+          "must to wear a seatbelt",
+          "must wears a seatbelt"
+        ]
+      },
+      {
+        "prompt": "test · no phones",
+        "answer": "mustn't use your phone",
+        "example": "You mustn't use your phone during the test.",
+        "gapSentence": "You _____ during the test.",
+        "distractors": [
+          "must use your phone",
+          "mustn't to use your phone",
+          "don't must use your phone"
+        ]
+      },
+      {
+        "prompt": "red light · stop",
+        "answer": "must stop",
+        "example": "Drivers must stop at a red light.",
+        "gapSentence": "Drivers _____ at a red light.",
+        "distractors": [
+          "mustn't stop",
+          "must to stop",
+          "must stops"
+        ]
+      },
+      {
+        "prompt": "museum · no touching",
+        "answer": "mustn't touch the paintings",
+        "example": "Visitors mustn't touch the paintings.",
+        "gapSentence": "Visitors _____.",
+        "distractors": [
+          "must touch the paintings",
+          "mustn't to touch the paintings",
+          "don't must touch the paintings"
+        ]
+      },
+      {
+        "prompt": "bike · wear a helmet",
+        "answer": "must wear a helmet",
+        "example": "Cyclists must wear a helmet.",
+        "gapSentence": "Cyclists _____.",
+        "distractors": [
+          "mustn't wear a helmet",
+          "must to wear a helmet",
+          "must wearing a helmet"
+        ]
+      },
+      {
+        "prompt": "forest · no fires",
+        "answer": "mustn't light a fire",
+        "example": "Campers mustn't light a fire in the forest.",
+        "gapSentence": "Campers _____ in the forest.",
+        "distractors": [
+          "must light a fire",
+          "mustn't to light a fire",
+          "don't must light a fire"
+        ]
+      },
+      {
+        "prompt": "plane · switch off phones",
+        "answer": "must switch off their phones",
+        "example": "Passengers must switch off their phones before take-off.",
+        "gapSentence": "Passengers _____ before take-off.",
+        "distractors": [
+          "mustn't switch off their phones",
+          "must to switch off their phones",
+          "must switches off their phones"
+        ]
+      },
+      {
+        "prompt": "hospital · be quiet",
+        "answer": "must be quiet",
+        "example": "You must be quiet in the hospital.",
+        "gapSentence": "You _____ in the hospital.",
+        "distractors": [
+          "mustn't be quiet",
+          "must to be quiet",
+          "must are quiet"
+        ]
+      },
+      {
+        "prompt": "medicine · not for children",
+        "answer": "mustn't give this medicine to children",
+        "example": "You mustn't give this medicine to children.",
+        "gapSentence": "You _____.",
+        "distractors": [
+          "must give this medicine to children",
+          "mustn't to give this medicine to children",
+          "don't must give this medicine to children"
+        ]
+      },
+      {
+        "prompt": "classroom · raise your hand",
+        "answer": "must raise their hand",
+        "example": "Students must raise their hand to speak.",
+        "gapSentence": "Students _____ to speak.",
+        "distractors": [
+          "mustn't raise their hand",
+          "must to raise their hand",
+          "must raising their hand"
+        ]
+      },
+      {
+        "prompt": "bus · no eating",
+        "answer": "mustn't eat on the bus",
+        "example": "Passengers mustn't eat on the bus.",
+        "gapSentence": "Passengers _____.",
+        "distractors": [
+          "must eat on the bus",
+          "mustn't to eat on the bus",
+          "don't must eat on the bus"
+        ]
+      },
+      {
+        "prompt": "homework · hand it in on Friday",
+        "answer": "must hand in your homework",
+        "example": "You must hand in your homework on Friday.",
+        "gapSentence": "You _____ on Friday.",
+        "distractors": [
+          "mustn't hand in your homework",
+          "must to hand in your homework",
+          "must hands in your homework"
+        ]
+      },
+      {
+        "prompt": "park · no feeding the ducks",
+        "answer": "mustn't feed the ducks",
+        "example": "You mustn't feed the ducks in this park.",
+        "gapSentence": "You _____ in this park.",
+        "distractors": [
+          "must feed the ducks",
+          "mustn't to feed the ducks",
+          "don't must feed the ducks"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Have To / Don't Have To",
+    "level": "A2",
+    "grade": "8th grade",
+    "kind": "grammar",
+    "topic": "Have to · Don't have to · Obligation",
+    "description": "Talk about what is necessary and what is optional with have to, has to, don't have to and doesn't have to.",
+    "items": [
+      {
+        "prompt": "I · wake up at 6 on weekdays",
+        "answer": "have to wake up",
+        "example": "I have to wake up at 6 on weekdays.",
+        "gapSentence": "I _____ at 6 on weekdays.",
+        "distractors": [
+          "has to wake up",
+          "have wake up",
+          "have to woke up"
+        ]
+      },
+      {
+        "prompt": "She · work on Saturdays",
+        "answer": "has to work",
+        "example": "She has to work on Saturdays.",
+        "gapSentence": "She _____ on Saturdays.",
+        "distractors": [
+          "have to work",
+          "has work",
+          "has to works"
+        ]
+      },
+      {
+        "prompt": "We · wear a uniform at school",
+        "answer": "have to wear a uniform",
+        "example": "We have to wear a uniform at school.",
+        "gapSentence": "We _____ at school.",
+        "distractors": [
+          "has to wear a uniform",
+          "have wear a uniform",
+          "have to wearing a uniform"
+        ]
+      },
+      {
+        "prompt": "Sunday · no school (not necessary)",
+        "answer": "don't have to get up early",
+        "example": "On Sundays, I don't have to get up early.",
+        "gapSentence": "On Sundays, I _____.",
+        "distractors": [
+          "mustn't get up early",
+          "doesn't have to get up early",
+          "don't have get up early"
+        ]
+      },
+      {
+        "prompt": "He · not necessary to pay · it's free",
+        "answer": "doesn't have to pay",
+        "example": "He doesn't have to pay because the concert is free.",
+        "gapSentence": "He _____ because the concert is free.",
+        "distractors": [
+          "don't have to pay",
+          "mustn't pay",
+          "doesn't has to pay"
+        ]
+      },
+      {
+        "prompt": "You · not necessary to bring food",
+        "answer": "don't have to bring food",
+        "example": "You don't have to bring food, there's a lot here.",
+        "gapSentence": "You _____, there's a lot here.",
+        "distractors": [
+          "mustn't bring food",
+          "doesn't have to bring food",
+          "haven't to bring food"
+        ]
+      },
+      {
+        "prompt": "My dad · drive to work every day",
+        "answer": "has to drive to work",
+        "example": "My dad has to drive to work every day.",
+        "gapSentence": "My dad _____ every day.",
+        "distractors": [
+          "have to drive to work",
+          "has drive to work",
+          "has to drives to work"
+        ]
+      },
+      {
+        "prompt": "Students · study for the exam",
+        "answer": "have to study",
+        "example": "Students have to study for the final exam.",
+        "gapSentence": "Students _____ for the final exam.",
+        "distractors": [
+          "has to study",
+          "have study",
+          "have to studying"
+        ]
+      },
+      {
+        "prompt": "She · not necessary to cook tonight",
+        "answer": "doesn't have to cook",
+        "example": "She doesn't have to cook tonight, we're ordering pizza.",
+        "gapSentence": "She _____ tonight, we're ordering pizza.",
+        "distractors": [
+          "don't have to cook",
+          "mustn't cook",
+          "doesn't has to cook"
+        ]
+      },
+      {
+        "prompt": "you · work tomorrow? (?)",
+        "answer": "Do you have to work",
+        "example": "Do you have to work tomorrow?",
+        "gapSentence": "_____ tomorrow?",
+        "distractors": [
+          "Have you to work",
+          "Does you have to work",
+          "You have to work"
+        ]
+      },
+      {
+        "prompt": "she · wear glasses? (?)",
+        "answer": "Does she have to wear glasses",
+        "example": "Does she have to wear glasses to read?",
+        "gapSentence": "_____ to read?",
+        "distractors": [
+          "Do she have to wear glasses",
+          "Has she to wear glasses",
+          "She has to wear glasses"
+        ]
+      },
+      {
+        "prompt": "Do you have to cook? (✗)",
+        "answer": "No, I don't",
+        "example": "Do you have to cook today? No, I don't.",
+        "gapSentence": "Do you have to cook today? _____.",
+        "distractors": [
+          "No, I haven't",
+          "No, I mustn't",
+          "No, I doesn't"
+        ]
+      },
+      {
+        "prompt": "Does he have to study? (✓)",
+        "answer": "Yes, he does",
+        "example": "Does he have to study tonight? Yes, he does.",
+        "gapSentence": "Does he have to study tonight? _____.",
+        "distractors": [
+          "Yes, he has",
+          "Yes, he do",
+          "Yes, he must"
+        ]
+      },
+      {
+        "prompt": "Yesterday · I · walk home (past)",
+        "answer": "had to walk home",
+        "example": "Yesterday I had to walk home because there was no bus.",
+        "gapSentence": "Yesterday I _____ because there was no bus.",
+        "distractors": [
+          "have to walk home",
+          "has to walk home",
+          "had to walked home"
+        ]
+      },
+      {
+        "prompt": "We · not necessary to wait (past)",
+        "answer": "didn't have to wait",
+        "example": "We didn't have to wait, the doctor saw us at once.",
+        "gapSentence": "We _____, the doctor saw us at once.",
+        "distractors": [
+          "don't have to wait",
+          "didn't had to wait",
+          "hadn't to wait"
+        ]
+      },
+      {
+        "prompt": "Tickets · buy them online",
+        "answer": "have to buy the tickets",
+        "example": "You have to buy the tickets online.",
+        "gapSentence": "You _____ online.",
+        "distractors": [
+          "has to buy the tickets",
+          "have buy the tickets",
+          "have to bought the tickets"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Could / Couldn't — Past Abilities",
+    "level": "A2",
+    "grade": "7th grade",
+    "kind": "grammar",
+    "topic": "Could · Couldn't · Past ability",
+    "description": "Compare what you could and couldn't do in the past, as a child or yesterday.",
+    "items": [
+      {
+        "prompt": "At 5 · I · ride a bike",
+        "answer": "could ride a bike",
+        "example": "When I was five, I could ride a bike.",
+        "gapSentence": "When I was five, I _____.",
+        "distractors": [
+          "can ride a bike",
+          "could rode a bike",
+          "could to ride a bike"
+        ]
+      },
+      {
+        "prompt": "My grandma · speak three languages · when she was young",
+        "answer": "could speak three languages",
+        "example": "My grandma could speak three languages when she was young.",
+        "gapSentence": "My grandma _____ when she was young.",
+        "distractors": [
+          "can speak three languages",
+          "could spoke three languages",
+          "could to speak three languages"
+        ]
+      },
+      {
+        "prompt": "Yesterday · I · not sleep (✗)",
+        "answer": "couldn't sleep",
+        "example": "I couldn't sleep last night because of the noise.",
+        "gapSentence": "I _____ last night because of the noise.",
+        "distractors": [
+          "can't sleep",
+          "couldn't slept",
+          "didn't could sleep"
+        ]
+      },
+      {
+        "prompt": "The baby · walk · at ten months",
+        "answer": "could walk",
+        "example": "The baby could walk at ten months.",
+        "gapSentence": "The baby _____ at ten months.",
+        "distractors": [
+          "can walk",
+          "could walked",
+          "could to walk"
+        ]
+      },
+      {
+        "prompt": "We · not find the keys (✗)",
+        "answer": "couldn't find the keys",
+        "example": "We couldn't find the keys this morning.",
+        "gapSentence": "We _____ this morning.",
+        "distractors": [
+          "can't find the keys",
+          "couldn't found the keys",
+          "didn't could find the keys"
+        ]
+      },
+      {
+        "prompt": "At school · he · run very fast",
+        "answer": "could run very fast",
+        "example": "At school, he could run very fast.",
+        "gapSentence": "At school, he _____.",
+        "distractors": [
+          "can run very fast",
+          "could ran very fast",
+          "could to run very fast"
+        ]
+      },
+      {
+        "prompt": "She · not swim · as a child (✗)",
+        "answer": "couldn't swim",
+        "example": "She couldn't swim when she was a child.",
+        "gapSentence": "She _____ when she was a child.",
+        "distractors": [
+          "can't swim",
+          "couldn't swam",
+          "didn't could swim"
+        ]
+      },
+      {
+        "prompt": "They · not see the screen (✗)",
+        "answer": "couldn't see the screen",
+        "example": "They couldn't see the screen from the back row.",
+        "gapSentence": "They _____ from the back row.",
+        "distractors": [
+          "can't see the screen",
+          "couldn't saw the screen",
+          "didn't could see the screen"
+        ]
+      },
+      {
+        "prompt": "Last year · I · not play the guitar (✗)",
+        "answer": "couldn't play the guitar",
+        "example": "Last year I couldn't play the guitar, but now I can.",
+        "gapSentence": "Last year I _____, but now I can.",
+        "distractors": [
+          "can't play the guitar",
+          "couldn't played the guitar",
+          "didn't could play the guitar"
+        ]
+      },
+      {
+        "prompt": "My cat · open the door",
+        "answer": "could open the door",
+        "example": "My old cat could open the door by herself.",
+        "gapSentence": "My old cat _____ by herself.",
+        "distractors": [
+          "can open the door",
+          "could opened the door",
+          "could to open the door"
+        ]
+      },
+      {
+        "prompt": "you · read at four? (?)",
+        "answer": "Could you read",
+        "example": "Could you read when you were four?",
+        "gapSentence": "_____ when you were four?",
+        "distractors": [
+          "Can you read",
+          "Did you could read",
+          "You could read"
+        ]
+      },
+      {
+        "prompt": "he · understand the teacher? (?)",
+        "answer": "Could he understand",
+        "example": "Could he understand the teacher?",
+        "gapSentence": "_____ the teacher?",
+        "distractors": [
+          "Can he understand",
+          "Did he could understand",
+          "He could understand"
+        ]
+      },
+      {
+        "prompt": "Could you hear me? (✓)",
+        "answer": "Yes, I could",
+        "example": "Could you hear me? Yes, I could.",
+        "gapSentence": "Could you hear me? _____.",
+        "distractors": [
+          "Yes, I can",
+          "Yes, I did",
+          "Yes, I could hear"
+        ]
+      },
+      {
+        "prompt": "Could she come? (✗)",
+        "answer": "No, she couldn't",
+        "example": "Could she come to the party? No, she couldn't.",
+        "gapSentence": "Could she come to the party? _____.",
+        "distractors": [
+          "No, she can't",
+          "No, she didn't",
+          "No, she couldn't come"
+        ]
+      },
+      {
+        "prompt": "The storm · we · not go out (✗)",
+        "answer": "couldn't go out",
+        "example": "Because of the storm, we couldn't go out.",
+        "gapSentence": "Because of the storm, we _____.",
+        "distractors": [
+          "can't go out",
+          "couldn't went out",
+          "didn't could go out"
+        ]
+      },
+      {
+        "prompt": "Mozart · write music · at five",
+        "answer": "could write music",
+        "example": "Mozart could write music at the age of five.",
+        "gapSentence": "Mozart _____ at the age of five.",
+        "distractors": [
+          "can write music",
+          "could wrote music",
+          "could to write music"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Will / Won't — Predictions & Promises",
+    "level": "A2",
+    "grade": "8th grade",
+    "kind": "grammar",
+    "topic": "Will · Won't · Future predictions and promises",
+    "description": "Make predictions, promises and quick decisions about the future with will and won't.",
+    "items": [
+      {
+        "prompt": "Prediction · rain tomorrow",
+        "answer": "will rain",
+        "example": "I think it will rain tomorrow.",
+        "gapSentence": "I think it _____ tomorrow.",
+        "distractors": [
+          "rains",
+          "will rains",
+          "is rain"
+        ]
+      },
+      {
+        "prompt": "Promise · I · call you later",
+        "answer": "will call you",
+        "example": "Don't worry, I will call you later.",
+        "gapSentence": "Don't worry, I _____ later.",
+        "distractors": [
+          "call you",
+          "will calling you",
+          "will to call you"
+        ]
+      },
+      {
+        "prompt": "Prediction · robots · do housework",
+        "answer": "will do the housework",
+        "example": "In the future, robots will do the housework.",
+        "gapSentence": "In the future, robots _____.",
+        "distractors": [
+          "do the housework",
+          "will doing the housework",
+          "will does the housework"
+        ]
+      },
+      {
+        "prompt": "Prediction · the test · not be difficult (✗)",
+        "answer": "won't be difficult",
+        "example": "Relax, the test won't be difficult.",
+        "gapSentence": "Relax, the test _____.",
+        "distractors": [
+          "will be not difficult",
+          "won't is difficult",
+          "doesn't will be difficult"
+        ]
+      },
+      {
+        "prompt": "Decision · I · have the pizza",
+        "answer": "I'll have the pizza",
+        "example": "I'm hungry. I'll have the pizza, please.",
+        "gapSentence": "I'm hungry. _____, please.",
+        "distractors": [
+          "I have the pizza",
+          "I'll having the pizza",
+          "I'll to have the pizza"
+        ]
+      },
+      {
+        "prompt": "Promise · I · not tell anyone (✗)",
+        "answer": "won't tell anyone",
+        "example": "I promise I won't tell anyone.",
+        "gapSentence": "I promise I _____.",
+        "distractors": [
+          "will not to tell anyone",
+          "don't tell anyone",
+          "won't telling anyone"
+        ]
+      },
+      {
+        "prompt": "Offer · I · help you with the bags",
+        "answer": "I'll help you",
+        "example": "Those bags look heavy. I'll help you.",
+        "gapSentence": "Those bags look heavy. _____.",
+        "distractors": [
+          "I help you",
+          "I'll helping you",
+          "I'll to help you"
+        ]
+      },
+      {
+        "prompt": "Prediction · Brazil · win the game",
+        "answer": "will win the game",
+        "example": "I'm sure Brazil will win the game.",
+        "gapSentence": "I'm sure Brazil _____.",
+        "distractors": [
+          "wins the game",
+          "will wins the game",
+          "will won the game"
+        ]
+      },
+      {
+        "prompt": "Prediction · she · not come (✗)",
+        "answer": "won't come",
+        "example": "She's sick, so she won't come to class.",
+        "gapSentence": "She's sick, so she _____ to class.",
+        "distractors": [
+          "will not comes",
+          "doesn't will come",
+          "won't coming"
+        ]
+      },
+      {
+        "prompt": "Prediction · people · live on Mars",
+        "answer": "will live on Mars",
+        "example": "One day, people will live on Mars.",
+        "gapSentence": "One day, people _____.",
+        "distractors": [
+          "live on Mars",
+          "will living on Mars",
+          "will lives on Mars"
+        ]
+      },
+      {
+        "prompt": "you · help me? (?)",
+        "answer": "Will you help me",
+        "example": "Will you help me with my homework?",
+        "gapSentence": "_____ with my homework?",
+        "distractors": [
+          "Do you will help me",
+          "You will help me",
+          "Will you helping me"
+        ]
+      },
+      {
+        "prompt": "it · be cold? (?)",
+        "answer": "Will it be cold",
+        "example": "Will it be cold in Gramado?",
+        "gapSentence": "_____ in Gramado?",
+        "distractors": [
+          "Is it will be cold",
+          "It will be cold",
+          "Will it is cold"
+        ]
+      },
+      {
+        "prompt": "Will they arrive on time? (✗)",
+        "answer": "No, they won't",
+        "example": "Will they arrive on time? No, they won't.",
+        "gapSentence": "Will they arrive on time? _____.",
+        "distractors": [
+          "No, they don't",
+          "No, they willn't",
+          "No, they aren't"
+        ]
+      },
+      {
+        "prompt": "Will you be there? (✓)",
+        "answer": "Yes, I will",
+        "example": "Will you be at the party? Yes, I will.",
+        "gapSentence": "Will you be at the party? _____.",
+        "distractors": [
+          "Yes, I'll",
+          "Yes, I am",
+          "Yes, I do"
+        ]
+      },
+      {
+        "prompt": "Prediction · prices · go up",
+        "answer": "will go up",
+        "example": "Prices will go up next year.",
+        "gapSentence": "Prices _____ next year.",
+        "distractors": [
+          "go up",
+          "will goes up",
+          "will going up"
+        ]
+      },
+      {
+        "prompt": "Promise · we · not be late (✗)",
+        "answer": "won't be late",
+        "example": "We won't be late, we promise!",
+        "gapSentence": "We _____, we promise!",
+        "distractors": [
+          "will be not late",
+          "don't be late",
+          "won't are late"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Irregular Verbs — Past Simple (Set 2)",
+    "level": "A2",
+    "grade": "7th grade",
+    "kind": "vocabulary",
+    "topic": "Past simple · Irregular verbs · Set 2",
+    "description": "Sixteen more everyday irregular verbs in the past simple: say, tell, know, think, bring and more.",
+    "items": [
+      {
+        "prompt": "say",
+        "answer": "said",
+        "example": "She said hello to everyone.",
+        "gapSentence": "She _____ hello to everyone.",
+        "distractors": [
+          "sayed",
+          "says",
+          "sad"
+        ]
+      },
+      {
+        "prompt": "tell",
+        "answer": "told",
+        "example": "My dad told me a funny story.",
+        "gapSentence": "My dad _____ me a funny story.",
+        "distractors": [
+          "telled",
+          "tolled",
+          "tells"
+        ]
+      },
+      {
+        "prompt": "know",
+        "answer": "knew",
+        "example": "I knew the answer to the last question.",
+        "gapSentence": "I _____ the answer to the last question.",
+        "distractors": [
+          "knowed",
+          "known",
+          "new"
+        ]
+      },
+      {
+        "prompt": "think",
+        "answer": "thought",
+        "example": "We thought the movie was great.",
+        "gapSentence": "We _____ the movie was great.",
+        "distractors": [
+          "thinked",
+          "taught",
+          "thank"
+        ]
+      },
+      {
+        "prompt": "bring",
+        "answer": "brought",
+        "example": "Ana brought a cake to the party.",
+        "gapSentence": "Ana _____ a cake to the party.",
+        "distractors": [
+          "bringed",
+          "brang",
+          "bought"
+        ]
+      },
+      {
+        "prompt": "sleep",
+        "answer": "slept",
+        "example": "I slept for ten hours last night.",
+        "gapSentence": "I _____ for ten hours last night.",
+        "distractors": [
+          "sleeped",
+          "sleept",
+          "slipped"
+        ]
+      },
+      {
+        "prompt": "feel",
+        "answer": "felt",
+        "example": "He felt sick after lunch.",
+        "gapSentence": "He _____ sick after lunch.",
+        "distractors": [
+          "feeled",
+          "fell",
+          "felled"
+        ]
+      },
+      {
+        "prompt": "meet",
+        "answer": "met",
+        "example": "I met my best friend at school.",
+        "gapSentence": "I _____ my best friend at school.",
+        "distractors": [
+          "meeted",
+          "meat",
+          "mett"
+        ]
+      },
+      {
+        "prompt": "lend",
+        "answer": "lent",
+        "example": "My sister lent me her bike.",
+        "gapSentence": "My sister _____ me her bike.",
+        "distractors": [
+          "lended",
+          "lends",
+          "loaned"
+        ]
+      },
+      {
+        "prompt": "run",
+        "answer": "ran",
+        "example": "The children ran to the playground.",
+        "gapSentence": "The children _____ to the playground.",
+        "distractors": [
+          "runned",
+          "run",
+          "runs"
+        ]
+      },
+      {
+        "prompt": "sit",
+        "answer": "sat",
+        "example": "We sat in the front row.",
+        "gapSentence": "We _____ in the front row.",
+        "distractors": [
+          "sitted",
+          "set",
+          "sited"
+        ]
+      },
+      {
+        "prompt": "stand",
+        "answer": "stood",
+        "example": "Everyone stood up when the teacher arrived.",
+        "gapSentence": "Everyone _____ up when the teacher arrived.",
+        "distractors": [
+          "standed",
+          "stand",
+          "stud"
+        ]
+      },
+      {
+        "prompt": "speak",
+        "answer": "spoke",
+        "example": "He spoke English with the tourists.",
+        "gapSentence": "He _____ English with the tourists.",
+        "distractors": [
+          "speaked",
+          "spoken",
+          "spoked"
+        ]
+      },
+      {
+        "prompt": "swim",
+        "answer": "swam",
+        "example": "We swam in the lake last summer.",
+        "gapSentence": "We _____ in the lake last summer.",
+        "distractors": [
+          "swimmed",
+          "swum",
+          "swimed"
+        ]
+      },
+      {
+        "prompt": "sing",
+        "answer": "sang",
+        "example": "She sang a song at the school festival.",
+        "gapSentence": "She _____ a song at the school festival.",
+        "distractors": [
+          "singed",
+          "sung",
+          "sanged"
+        ]
+      },
+      {
+        "prompt": "win",
+        "answer": "won",
+        "example": "Our team won the final game.",
+        "gapSentence": "Our team _____ the final game.",
+        "distractors": [
+          "winned",
+          "wan",
+          "wined"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Irregular Verbs — Past Simple (Set 3)",
+    "level": "A2–B1",
+    "grade": "8th grade",
+    "kind": "vocabulary",
+    "topic": "Past simple · Irregular verbs · Set 3",
+    "description": "Practise break, catch, choose, drive, fly, forget and other irregular verbs in real past-simple sentences.",
+    "items": [
+      {
+        "prompt": "break",
+        "answer": "broke",
+        "example": "I broke my phone screen last week.",
+        "gapSentence": "I _____ my phone screen last week.",
+        "distractors": [
+          "breaked",
+          "broken",
+          "brake"
+        ]
+      },
+      {
+        "prompt": "catch",
+        "answer": "caught",
+        "example": "The goalkeeper caught the ball.",
+        "gapSentence": "The goalkeeper _____ the ball.",
+        "distractors": [
+          "catched",
+          "cought",
+          "caughted"
+        ]
+      },
+      {
+        "prompt": "choose",
+        "answer": "chose",
+        "example": "She chose the blue dress.",
+        "gapSentence": "She _____ the blue dress.",
+        "distractors": [
+          "choosed",
+          "chosen",
+          "choiced"
+        ]
+      },
+      {
+        "prompt": "drive",
+        "answer": "drove",
+        "example": "My mom drove us to the airport.",
+        "gapSentence": "My mom _____ us to the airport.",
+        "distractors": [
+          "drived",
+          "driven",
+          "droved"
+        ]
+      },
+      {
+        "prompt": "fall",
+        "answer": "fell",
+        "example": "He fell off his bike yesterday.",
+        "gapSentence": "He _____ off his bike yesterday.",
+        "distractors": [
+          "falled",
+          "fallen",
+          "felt"
+        ]
+      },
+      {
+        "prompt": "fly",
+        "answer": "flew",
+        "example": "We flew to Salvador for the holidays.",
+        "gapSentence": "We _____ to Salvador for the holidays.",
+        "distractors": [
+          "flied",
+          "flown",
+          "flyed"
+        ]
+      },
+      {
+        "prompt": "forget",
+        "answer": "forgot",
+        "example": "I forgot my homework at home.",
+        "gapSentence": "I _____ my homework at home.",
+        "distractors": [
+          "forgetted",
+          "forgotten",
+          "forgeted"
+        ]
+      },
+      {
+        "prompt": "hear",
+        "answer": "heard",
+        "example": "I heard a strange noise outside.",
+        "gapSentence": "I _____ a strange noise outside.",
+        "distractors": [
+          "heared",
+          "hearded",
+          "herd"
+        ]
+      },
+      {
+        "prompt": "hide",
+        "answer": "hid",
+        "example": "The cat hid under the bed.",
+        "gapSentence": "The cat _____ under the bed.",
+        "distractors": [
+          "hided",
+          "hidden",
+          "hiden"
+        ]
+      },
+      {
+        "prompt": "keep",
+        "answer": "kept",
+        "example": "She kept all her old letters.",
+        "gapSentence": "She _____ all her old letters.",
+        "distractors": [
+          "keeped",
+          "kepted",
+          "kep"
+        ]
+      },
+      {
+        "prompt": "lose",
+        "answer": "lost",
+        "example": "We lost the game by one point.",
+        "gapSentence": "We _____ the game by one point.",
+        "distractors": [
+          "losed",
+          "loosed",
+          "lossed"
+        ]
+      },
+      {
+        "prompt": "pay",
+        "answer": "paid",
+        "example": "He paid for the tickets online.",
+        "gapSentence": "He _____ for the tickets online.",
+        "distractors": [
+          "payed",
+          "pain",
+          "paided"
+        ]
+      },
+      {
+        "prompt": "ride",
+        "answer": "rode",
+        "example": "They rode their bikes to the beach.",
+        "gapSentence": "They _____ their bikes to the beach.",
+        "distractors": [
+          "rided",
+          "ridden",
+          "road"
+        ]
+      },
+      {
+        "prompt": "sell",
+        "answer": "sold",
+        "example": "My uncle sold his old car.",
+        "gapSentence": "My uncle _____ his old car.",
+        "distractors": [
+          "selled",
+          "seld",
+          "sould"
+        ]
+      },
+      {
+        "prompt": "send",
+        "answer": "sent",
+        "example": "I sent you a message this morning.",
+        "gapSentence": "I _____ you a message this morning.",
+        "distractors": [
+          "sended",
+          "sant",
+          "sendt"
+        ]
+      },
+      {
+        "prompt": "teach",
+        "answer": "taught",
+        "example": "Mrs. Costa taught us how to draw.",
+        "gapSentence": "Mrs. Costa _____ us how to draw.",
+        "distractors": [
+          "teached",
+          "thought",
+          "tought"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Irregular Verbs — Past Participles (Set 1)",
+    "description": "The third form of go, have, eat, see, buy, take, make, come, get, write, drink, do, give, find, leave and begin, used in the present perfect. Pairs with Past Simple — Irregular Verbs.",
+    "level": "B1",
+    "grade": "9th grade",
+    "kind": "vocabulary",
+    "topic": "Irregular verbs · Past participle · Present perfect",
+    "items": [
+      {
+        "prompt": "to go",
+        "answer": "gone",
+        "example": "My parents have gone to the market.",
+        "gapSentence": "My parents have _____ to the market.",
+        "distractors": [
+          "went",
+          "goed",
+          "going"
+        ]
+      },
+      {
+        "prompt": "to have",
+        "answer": "had",
+        "example": "We have had a lot of rain this month.",
+        "gapSentence": "We have _____ a lot of rain this month.",
+        "distractors": [
+          "haved",
+          "has",
+          "having"
+        ]
+      },
+      {
+        "prompt": "to eat",
+        "answer": "eaten",
+        "example": "Have you ever eaten Japanese food?",
+        "gapSentence": "Have you ever _____ Japanese food?",
+        "distractors": [
+          "ate",
+          "eated",
+          "eating"
+        ]
+      },
+      {
+        "prompt": "to see",
+        "answer": "seen",
+        "example": "I have never seen snow.",
+        "gapSentence": "I have never _____ snow.",
+        "distractors": [
+          "saw",
+          "seed",
+          "seeing"
+        ]
+      },
+      {
+        "prompt": "to buy",
+        "answer": "bought",
+        "example": "Lucas has bought a new backpack.",
+        "gapSentence": "Lucas has _____ a new backpack.",
+        "distractors": [
+          "buyed",
+          "buy",
+          "buying"
+        ]
+      },
+      {
+        "prompt": "to take",
+        "answer": "taken",
+        "example": "She has taken the dog for a walk.",
+        "gapSentence": "She has _____ the dog for a walk.",
+        "distractors": [
+          "took",
+          "taked",
+          "taking"
+        ]
+      },
+      {
+        "prompt": "to make",
+        "answer": "made",
+        "example": "My sister has made a cake for my birthday.",
+        "gapSentence": "My sister has _____ a cake for my birthday.",
+        "distractors": [
+          "maked",
+          "make",
+          "making"
+        ]
+      },
+      {
+        "prompt": "to come",
+        "answer": "come",
+        "example": "Our cousins have just come back from Italy.",
+        "gapSentence": "Our cousins have just _____ back from Italy.",
+        "distractors": [
+          "came",
+          "comed",
+          "coming"
+        ]
+      },
+      {
+        "prompt": "to get",
+        "answer": "got",
+        "example": "My English has got much better this year.",
+        "gapSentence": "My English has _____ much better this year.",
+        "distractors": [
+          "getted",
+          "get",
+          "getting"
+        ],
+        "acceptedAnswers": [
+          "gotten"
+        ]
+      },
+      {
+        "prompt": "to write",
+        "answer": "written",
+        "example": "Ana has written an email to her teacher.",
+        "gapSentence": "Ana has _____ an email to her teacher.",
+        "distractors": [
+          "wrote",
+          "writed",
+          "writing"
+        ]
+      },
+      {
+        "prompt": "to drink",
+        "answer": "drunk",
+        "example": "Have you drunk enough water today?",
+        "gapSentence": "Have you _____ enough water today?",
+        "distractors": [
+          "drank",
+          "drinked",
+          "drinking"
+        ]
+      },
+      {
+        "prompt": "to do",
+        "answer": "done",
+        "example": "We have already done our homework.",
+        "gapSentence": "We have already _____ our homework.",
+        "distractors": [
+          "did",
+          "doed",
+          "doing"
+        ]
+      },
+      {
+        "prompt": "to give",
+        "answer": "given",
+        "example": "The teacher has given us extra time.",
+        "gapSentence": "The teacher has _____ us extra time.",
+        "distractors": [
+          "gave",
+          "gived",
+          "giving"
+        ]
+      },
+      {
+        "prompt": "to find",
+        "answer": "found",
+        "example": "I have found my keys!",
+        "gapSentence": "I have _____ my keys!",
+        "distractors": [
+          "finded",
+          "find",
+          "finding"
+        ]
+      },
+      {
+        "prompt": "to leave",
+        "answer": "left",
+        "example": "The bus has just left.",
+        "gapSentence": "The bus has just _____.",
+        "distractors": [
+          "leaved",
+          "leave",
+          "leaving"
+        ]
+      },
+      {
+        "prompt": "to begin",
+        "answer": "begun",
+        "example": "The concert has already begun.",
+        "gapSentence": "The concert has already _____.",
+        "distractors": [
+          "began",
+          "beginned",
+          "beginning"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Present Simple — He, She, It",
+    "level": "A1",
+    "grade": "6th grade",
+    "kind": "grammar",
+    "topic": "Present simple · Third person (-s, -es, -ies)",
+    "description": "Describe routines and facts about other people with the -s, -es and -ies endings.",
+    "items": [
+      {
+        "prompt": "She · play volleyball",
+        "answer": "plays volleyball",
+        "example": "She plays volleyball every Tuesday.",
+        "gapSentence": "She _____ every Tuesday.",
+        "distractors": [
+          "play volleyball",
+          "playes volleyball",
+          "is play volleyball"
+        ]
+      },
+      {
+        "prompt": "He · watch TV",
+        "answer": "watches TV",
+        "example": "He watches TV after dinner.",
+        "gapSentence": "He _____ after dinner.",
+        "distractors": [
+          "watchs TV",
+          "watch TV",
+          "is watch TV"
+        ]
+      },
+      {
+        "prompt": "My dad · go to work by bus",
+        "answer": "goes to work",
+        "example": "My dad goes to work by bus.",
+        "gapSentence": "My dad _____ by bus.",
+        "distractors": [
+          "gos to work",
+          "go to work",
+          "is go to work"
+        ]
+      },
+      {
+        "prompt": "Ana · study English",
+        "answer": "studies English",
+        "example": "Ana studies English on Mondays and Wednesdays.",
+        "gapSentence": "Ana _____ on Mondays and Wednesdays.",
+        "distractors": [
+          "studys English",
+          "study English",
+          "is study English"
+        ]
+      },
+      {
+        "prompt": "The shop · open at 9",
+        "answer": "opens at 9",
+        "example": "The shop opens at 9 a.m.",
+        "gapSentence": "The shop _____ a.m.",
+        "distractors": [
+          "open at 9",
+          "openes at 9",
+          "is open at 9"
+        ]
+      },
+      {
+        "prompt": "My brother · have a dog",
+        "answer": "has a dog",
+        "example": "My brother has a dog and two cats.",
+        "gapSentence": "My brother _____ and two cats.",
+        "distractors": [
+          "haves a dog",
+          "have a dog",
+          "is have a dog"
+        ]
+      },
+      {
+        "prompt": "It · rain a lot in April",
+        "answer": "rains a lot",
+        "example": "It rains a lot in April.",
+        "gapSentence": "It _____ in April.",
+        "distractors": [
+          "rain a lot",
+          "raines a lot",
+          "is rain a lot"
+        ]
+      },
+      {
+        "prompt": "She · do her homework after lunch",
+        "answer": "does her homework",
+        "example": "She does her homework after lunch.",
+        "gapSentence": "She _____ after lunch.",
+        "distractors": [
+          "dos her homework",
+          "do her homework",
+          "is do her homework"
+        ]
+      },
+      {
+        "prompt": "The baby · cry at night",
+        "answer": "cries at night",
+        "example": "The baby cries at night.",
+        "gapSentence": "The baby _____.",
+        "distractors": [
+          "crys at night",
+          "cry at night",
+          "is cry at night"
+        ]
+      },
+      {
+        "prompt": "He · fix computers",
+        "answer": "fixes computers",
+        "example": "My uncle fixes computers for a living.",
+        "gapSentence": "My uncle _____ for a living.",
+        "distractors": [
+          "fixs computers",
+          "fix computers",
+          "is fix computers"
+        ]
+      },
+      {
+        "prompt": "She · not like coffee (✗)",
+        "answer": "doesn't like coffee",
+        "example": "She doesn't like coffee, she prefers tea.",
+        "gapSentence": "She _____, she prefers tea.",
+        "distractors": [
+          "don't like coffee",
+          "doesn't likes coffee",
+          "not likes coffee"
+        ]
+      },
+      {
+        "prompt": "He · not live here (✗)",
+        "answer": "doesn't live here",
+        "example": "He doesn't live here anymore.",
+        "gapSentence": "He _____ anymore.",
+        "distractors": [
+          "don't live here",
+          "doesn't lives here",
+          "not lives here"
+        ]
+      },
+      {
+        "prompt": "she · speak Spanish? (?)",
+        "answer": "Does she speak Spanish",
+        "example": "Does she speak Spanish?",
+        "gapSentence": "_____?",
+        "distractors": [
+          "Do she speak Spanish",
+          "Does she speaks Spanish",
+          "She speaks Spanish"
+        ]
+      },
+      {
+        "prompt": "he · work on Saturdays? (?)",
+        "answer": "Does he work on Saturdays",
+        "example": "Does he work on Saturdays?",
+        "gapSentence": "_____?",
+        "distractors": [
+          "Do he work on Saturdays",
+          "Does he works on Saturdays",
+          "Is he work on Saturdays"
+        ]
+      },
+      {
+        "prompt": "Does it bite? (✗)",
+        "answer": "No, it doesn't",
+        "example": "Does your dog bite? No, it doesn't.",
+        "gapSentence": "Does your dog bite? _____.",
+        "distractors": [
+          "No, it don't",
+          "No, it isn't",
+          "No, it not"
+        ]
+      },
+      {
+        "prompt": "Does she play the piano? (✓)",
+        "answer": "Yes, she does",
+        "example": "Does she play the piano? Yes, she does.",
+        "gapSentence": "Does she play the piano? _____.",
+        "distractors": [
+          "Yes, she do",
+          "Yes, she plays",
+          "Yes, she is"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Prepositions of Time — In, On, At",
+    "level": "A1–A2",
+    "grade": "6th grade",
+    "kind": "grammar",
+    "topic": "Prepositions of time · in · on · at",
+    "description": "Choose in, on or at for times, days, dates, months, seasons and years.",
+    "items": [
+      {
+        "prompt": "7 o'clock",
+        "answer": "at 7 o'clock",
+        "example": "I wake up at 7 o'clock.",
+        "gapSentence": "I wake up _____.",
+        "distractors": [
+          "in 7 o'clock",
+          "on 7 o'clock",
+          "to 7 o'clock"
+        ]
+      },
+      {
+        "prompt": "Monday",
+        "answer": "on Monday",
+        "example": "We have English on Monday.",
+        "gapSentence": "We have English _____.",
+        "distractors": [
+          "in Monday",
+          "at Monday",
+          "Monday's"
+        ]
+      },
+      {
+        "prompt": "July",
+        "answer": "in July",
+        "example": "My birthday is in July.",
+        "gapSentence": "My birthday is _____.",
+        "distractors": [
+          "on July",
+          "at July",
+          "to July"
+        ]
+      },
+      {
+        "prompt": "2010",
+        "answer": "in 2010",
+        "example": "My brother was born in 2010.",
+        "gapSentence": "My brother was born _____.",
+        "distractors": [
+          "on 2010",
+          "at 2010",
+          "for 2010"
+        ]
+      },
+      {
+        "prompt": "the morning",
+        "answer": "in the morning",
+        "example": "I study in the morning.",
+        "gapSentence": "I study _____.",
+        "distractors": [
+          "on the morning",
+          "at the morning",
+          "by the morning"
+        ]
+      },
+      {
+        "prompt": "night",
+        "answer": "at night",
+        "example": "Owls hunt at night.",
+        "gapSentence": "Owls hunt _____.",
+        "distractors": [
+          "in night",
+          "on night",
+          "to night"
+        ]
+      },
+      {
+        "prompt": "Christmas Day",
+        "answer": "on Christmas Day",
+        "example": "We open presents on Christmas Day.",
+        "gapSentence": "We open presents _____.",
+        "distractors": [
+          "in Christmas Day",
+          "at Christmas Day",
+          "for Christmas Day"
+        ]
+      },
+      {
+        "prompt": "the evening",
+        "answer": "in the evening",
+        "example": "We watch TV together in the evening.",
+        "gapSentence": "We watch TV together _____.",
+        "distractors": [
+          "on the evening",
+          "at the evening",
+          "by the evening"
+        ]
+      },
+      {
+        "prompt": "summer",
+        "answer": "in summer",
+        "example": "It's very hot in summer.",
+        "gapSentence": "It's very hot _____.",
+        "distractors": [
+          "on summer",
+          "at summer",
+          "by summer"
+        ]
+      },
+      {
+        "prompt": "March 15th",
+        "answer": "on March 15th",
+        "example": "The test is on March 15th.",
+        "gapSentence": "The test is _____.",
+        "distractors": [
+          "in March 15th",
+          "at March 15th",
+          "for March 15th"
+        ]
+      },
+      {
+        "prompt": "lunchtime",
+        "answer": "at lunchtime",
+        "example": "Let's talk at lunchtime.",
+        "gapSentence": "Let's talk _____.",
+        "distractors": [
+          "in lunchtime",
+          "on lunchtime",
+          "for lunchtime"
+        ]
+      },
+      {
+        "prompt": "the afternoon",
+        "answer": "in the afternoon",
+        "example": "She plays football in the afternoon.",
+        "gapSentence": "She plays football _____.",
+        "distractors": [
+          "on the afternoon",
+          "at the afternoon",
+          "by the afternoon"
+        ]
+      },
+      {
+        "prompt": "my birthday",
+        "answer": "on my birthday",
+        "example": "I got a new phone on my birthday.",
+        "gapSentence": "I got a new phone _____.",
+        "distractors": [
+          "in my birthday",
+          "at my birthday",
+          "to my birthday"
+        ]
+      },
+      {
+        "prompt": "the 1990s",
+        "answer": "in the 1990s",
+        "example": "My parents met in the 1990s.",
+        "gapSentence": "My parents met _____.",
+        "distractors": [
+          "on the 1990s",
+          "at the 1990s",
+          "for the 1990s"
+        ]
+      },
+      {
+        "prompt": "midnight",
+        "answer": "at midnight",
+        "example": "The party ended at midnight.",
+        "gapSentence": "The party ended _____.",
+        "distractors": [
+          "in midnight",
+          "on midnight",
+          "to midnight"
+        ]
+      },
+      {
+        "prompt": "Friday night",
+        "answer": "on Friday night",
+        "example": "Are you free on Friday night?",
+        "gapSentence": "Are you free _____?",
+        "distractors": [
+          "in Friday night",
+          "at Friday night",
+          "for Friday night"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Used To — Past Habits",
+    "level": "B1",
+    "grade": "9th grade",
+    "kind": "grammar",
+    "topic": "Used to · Didn't use to · Past habits and states",
+    "description": "Compare your past habits and states with your life now using used to and didn't use to.",
+    "items": [
+      {
+        "prompt": "As a child · I · play with dolls",
+        "answer": "used to play with dolls",
+        "example": "As a child, I used to play with dolls.",
+        "gapSentence": "As a child, I _____.",
+        "distractors": [
+          "use to play with dolls",
+          "used to playing with dolls",
+          "was used to play with dolls"
+        ]
+      },
+      {
+        "prompt": "My dad · have long hair",
+        "answer": "used to have long hair",
+        "example": "My dad used to have long hair.",
+        "gapSentence": "My dad _____.",
+        "distractors": [
+          "use to have long hair",
+          "used to having long hair",
+          "used to had long hair"
+        ]
+      },
+      {
+        "prompt": "We · live in a small town",
+        "answer": "used to live in a small town",
+        "example": "We used to live in a small town.",
+        "gapSentence": "We _____.",
+        "distractors": [
+          "use to live in a small town",
+          "used to living in a small town",
+          "used to lived in a small town"
+        ]
+      },
+      {
+        "prompt": "She · not like vegetables (✗)",
+        "answer": "didn't use to like vegetables",
+        "example": "She didn't use to like vegetables, but now she loves them.",
+        "gapSentence": "She _____, but now she loves them.",
+        "distractors": [
+          "didn't used to like vegetables",
+          "used not like vegetables",
+          "doesn't use to like vegetables"
+        ]
+      },
+      {
+        "prompt": "I · walk to school",
+        "answer": "used to walk to school",
+        "example": "I used to walk to school every day.",
+        "gapSentence": "I _____ every day.",
+        "distractors": [
+          "use to walk to school",
+          "used to walking to school",
+          "used to walked to school"
+        ]
+      },
+      {
+        "prompt": "He · not play video games (✗)",
+        "answer": "didn't use to play video games",
+        "example": "He didn't use to play video games.",
+        "gapSentence": "He _____.",
+        "distractors": [
+          "didn't used to play video games",
+          "used not play video games",
+          "doesn't use to play video games"
+        ]
+      },
+      {
+        "prompt": "This building · be a cinema",
+        "answer": "used to be a cinema",
+        "example": "This building used to be a cinema.",
+        "gapSentence": "This building _____.",
+        "distractors": [
+          "use to be a cinema",
+          "used to being a cinema",
+          "was used to be a cinema"
+        ]
+      },
+      {
+        "prompt": "My grandparents · write letters",
+        "answer": "used to write letters",
+        "example": "My grandparents used to write letters to each other.",
+        "gapSentence": "My grandparents _____ to each other.",
+        "distractors": [
+          "use to write letters",
+          "used to writing letters",
+          "used to wrote letters"
+        ]
+      },
+      {
+        "prompt": "They · not have a car (✗)",
+        "answer": "didn't use to have a car",
+        "example": "They didn't use to have a car.",
+        "gapSentence": "They _____.",
+        "distractors": [
+          "didn't used to have a car",
+          "used not have a car",
+          "don't use to have a car"
+        ]
+      },
+      {
+        "prompt": "you · watch cartoons? (?)",
+        "answer": "Did you use to watch cartoons",
+        "example": "Did you use to watch cartoons on Saturday mornings?",
+        "gapSentence": "_____ on Saturday mornings?",
+        "distractors": [
+          "Did you used to watch cartoons",
+          "Used you to watch cartoons",
+          "Do you use to watch cartoons"
+        ]
+      },
+      {
+        "prompt": "she · wear glasses? (?)",
+        "answer": "Did she use to wear glasses",
+        "example": "Did she use to wear glasses?",
+        "gapSentence": "_____?",
+        "distractors": [
+          "Did she used to wear glasses",
+          "Used she to wear glasses",
+          "Does she use to wear glasses"
+        ]
+      },
+      {
+        "prompt": "Did you use to cry? (✓)",
+        "answer": "Yes, I did",
+        "example": "Did you use to cry a lot as a baby? Yes, I did.",
+        "gapSentence": "Did you use to cry a lot as a baby? _____.",
+        "distractors": [
+          "Yes, I used",
+          "Yes, I used to cry",
+          "Yes, I do"
+        ]
+      },
+      {
+        "prompt": "People · listen to music on cassette tapes",
+        "answer": "used to listen to music",
+        "example": "People used to listen to music on cassette tapes.",
+        "gapSentence": "People _____ on cassette tapes.",
+        "distractors": [
+          "use to listen to music",
+          "used to listening to music",
+          "used to listened to music"
+        ]
+      },
+      {
+        "prompt": "I · be shy",
+        "answer": "used to be shy",
+        "example": "I used to be shy, but now I talk to everyone.",
+        "gapSentence": "I _____, but now I talk to everyone.",
+        "distractors": [
+          "use to be shy",
+          "used to being shy",
+          "was used to be shy"
+        ]
+      },
+      {
+        "prompt": "My city · not have a metro (✗)",
+        "answer": "didn't use to have a metro",
+        "example": "My city didn't use to have a metro.",
+        "gapSentence": "My city _____.",
+        "distractors": [
+          "didn't used to have a metro",
+          "used not have a metro",
+          "doesn't use to have a metro"
+        ]
+      },
+      {
+        "prompt": "She · eat fast food every day",
+        "answer": "used to eat fast food",
+        "example": "She used to eat fast food every day, but she stopped.",
+        "gapSentence": "She _____ every day, but she stopped.",
+        "distractors": [
+          "use to eat fast food",
+          "used to eating fast food",
+          "used to ate fast food"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Irregular Verbs — Past Participles (Set 2)",
+    "description": "The third form of say, tell, know, think, bring, sleep, feel, meet, lend, run, sit, stand, speak, swim, sing and win, used in the present perfect. Pairs with Irregular Verbs — Past Simple (Set 2).",
+    "level": "B1",
+    "grade": "9th grade",
+    "kind": "vocabulary",
+    "topic": "Irregular verbs · Past participle · Present perfect",
+    "items": [
+      {
+        "prompt": "to say",
+        "answer": "said",
+        "example": "He has never said a bad word about anyone.",
+        "gapSentence": "He has never _____ a bad word about anyone.",
+        "distractors": [
+          "sayed",
+          "say",
+          "saying"
+        ]
+      },
+      {
+        "prompt": "to tell",
+        "answer": "told",
+        "example": "My dad has told me that story many times.",
+        "gapSentence": "My dad has _____ me that story many times.",
+        "distractors": [
+          "telled",
+          "tell",
+          "telling"
+        ]
+      },
+      {
+        "prompt": "to know",
+        "answer": "known",
+        "example": "We have known each other since 2019.",
+        "gapSentence": "We have _____ each other since 2019.",
+        "distractors": [
+          "knew",
+          "knowed",
+          "knowing"
+        ]
+      },
+      {
+        "prompt": "to think",
+        "answer": "thought",
+        "example": "Have you thought about your answer?",
+        "gapSentence": "Have you _____ about your answer?",
+        "distractors": [
+          "thinked",
+          "think",
+          "thinking"
+        ]
+      },
+      {
+        "prompt": "to bring",
+        "answer": "brought",
+        "example": "Ana has brought a cake to the party.",
+        "gapSentence": "Ana has _____ a cake to the party.",
+        "distractors": [
+          "bringed",
+          "brang",
+          "bringing"
+        ]
+      },
+      {
+        "prompt": "to sleep",
+        "answer": "slept",
+        "example": "I haven't slept well this week.",
+        "gapSentence": "I haven't _____ well this week.",
+        "distractors": [
+          "sleeped",
+          "sleep",
+          "sleeping"
+        ]
+      },
+      {
+        "prompt": "to feel",
+        "answer": "felt",
+        "example": "He has felt sick since lunch.",
+        "gapSentence": "He has _____ sick since lunch.",
+        "distractors": [
+          "feeled",
+          "feel",
+          "feeling"
+        ]
+      },
+      {
+        "prompt": "to meet",
+        "answer": "met",
+        "example": "Have you met my best friend?",
+        "gapSentence": "Have you _____ my best friend?",
+        "distractors": [
+          "meeted",
+          "meet",
+          "meeting"
+        ]
+      },
+      {
+        "prompt": "to lend",
+        "answer": "lent",
+        "example": "My sister has lent me her bike.",
+        "gapSentence": "My sister has _____ me her bike.",
+        "distractors": [
+          "lended",
+          "lend",
+          "lending"
+        ]
+      },
+      {
+        "prompt": "to run",
+        "answer": "run",
+        "example": "The children have run all the way home.",
+        "gapSentence": "The children have _____ all the way home.",
+        "distractors": [
+          "ran",
+          "runned",
+          "running"
+        ]
+      },
+      {
+        "prompt": "to sit",
+        "answer": "sat",
+        "example": "We have sat in the front row all year.",
+        "gapSentence": "We have _____ in the front row all year.",
+        "distractors": [
+          "sitted",
+          "sit",
+          "sitting"
+        ]
+      },
+      {
+        "prompt": "to stand",
+        "answer": "stood",
+        "example": "They have stood in the queue for an hour.",
+        "gapSentence": "They have _____ in the queue for an hour.",
+        "distractors": [
+          "standed",
+          "stand",
+          "standing"
+        ]
+      },
+      {
+        "prompt": "to speak",
+        "answer": "spoken",
+        "example": "I have spoken to the principal about it.",
+        "gapSentence": "I have _____ to the principal about it.",
+        "distractors": [
+          "spoke",
+          "speaked",
+          "speaking"
+        ]
+      },
+      {
+        "prompt": "to swim",
+        "answer": "swum",
+        "example": "She has swum in three different oceans.",
+        "gapSentence": "She has _____ in three different oceans.",
+        "distractors": [
+          "swam",
+          "swimmed",
+          "swimming"
+        ]
+      },
+      {
+        "prompt": "to sing",
+        "answer": "sung",
+        "example": "She has sung at the school festival twice.",
+        "gapSentence": "She has _____ at the school festival twice.",
+        "distractors": [
+          "sang",
+          "singed",
+          "singing"
+        ]
+      },
+      {
+        "prompt": "to win",
+        "answer": "won",
+        "example": "Our team has won the final!",
+        "gapSentence": "Our team has _____ the final!",
+        "distractors": [
+          "winned",
+          "win",
+          "winning"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Irregular Verbs — Past Participles (Set 3)",
+    "description": "The third form of break, catch, choose, drive, fall, fly, forget, hear, hide, keep, lose, pay, ride, sell, send and teach, used in the present perfect. Pairs with Irregular Verbs — Past Simple (Set 3).",
+    "level": "B1",
+    "grade": "9th grade",
+    "kind": "vocabulary",
+    "topic": "Irregular verbs · Past participle · Present perfect",
+    "items": [
+      {
+        "prompt": "to break",
+        "answer": "broken",
+        "example": "I have broken my phone screen.",
+        "gapSentence": "I have _____ my phone screen.",
+        "distractors": [
+          "broke",
+          "breaked",
+          "breaking"
+        ]
+      },
+      {
+        "prompt": "to catch",
+        "answer": "caught",
+        "example": "The goalkeeper has caught the ball.",
+        "gapSentence": "The goalkeeper has _____ the ball.",
+        "distractors": [
+          "catched",
+          "catch",
+          "catching"
+        ]
+      },
+      {
+        "prompt": "to choose",
+        "answer": "chosen",
+        "example": "She has chosen the blue dress.",
+        "gapSentence": "She has _____ the blue dress.",
+        "distractors": [
+          "chose",
+          "choosed",
+          "choosing"
+        ]
+      },
+      {
+        "prompt": "to drive",
+        "answer": "driven",
+        "example": "My mom has driven us to school today.",
+        "gapSentence": "My mom has _____ us to school today.",
+        "distractors": [
+          "drove",
+          "drived",
+          "driving"
+        ]
+      },
+      {
+        "prompt": "to fall",
+        "answer": "fallen",
+        "example": "Oh no, he has fallen off his bike!",
+        "gapSentence": "Oh no, he has _____ off his bike!",
+        "distractors": [
+          "fell",
+          "falled",
+          "falling"
+        ]
+      },
+      {
+        "prompt": "to fly",
+        "answer": "flown",
+        "example": "We have never flown to Salvador.",
+        "gapSentence": "We have never _____ to Salvador.",
+        "distractors": [
+          "flew",
+          "flied",
+          "flying"
+        ]
+      },
+      {
+        "prompt": "to forget",
+        "answer": "forgotten",
+        "example": "I have forgotten my homework at home.",
+        "gapSentence": "I have _____ my homework at home.",
+        "distractors": [
+          "forgot",
+          "forgetted",
+          "forgetting"
+        ]
+      },
+      {
+        "prompt": "to hear",
+        "answer": "heard",
+        "example": "Have you heard the news?",
+        "gapSentence": "Have you _____ the news?",
+        "distractors": [
+          "heared",
+          "hear",
+          "hearing"
+        ]
+      },
+      {
+        "prompt": "to hide",
+        "answer": "hidden",
+        "example": "The cat has hidden under the bed.",
+        "gapSentence": "The cat has _____ under the bed.",
+        "distractors": [
+          "hid",
+          "hided",
+          "hiding"
+        ]
+      },
+      {
+        "prompt": "to keep",
+        "answer": "kept",
+        "example": "She has kept all her old letters.",
+        "gapSentence": "She has _____ all her old letters.",
+        "distractors": [
+          "keeped",
+          "keep",
+          "keeping"
+        ]
+      },
+      {
+        "prompt": "to lose",
+        "answer": "lost",
+        "example": "We have lost the game!",
+        "gapSentence": "We have _____ the game!",
+        "distractors": [
+          "losed",
+          "lose",
+          "losing"
+        ]
+      },
+      {
+        "prompt": "to pay",
+        "answer": "paid",
+        "example": "He has already paid for the tickets.",
+        "gapSentence": "He has already _____ for the tickets.",
+        "distractors": [
+          "payed",
+          "pay",
+          "paying"
+        ]
+      },
+      {
+        "prompt": "to ride",
+        "answer": "ridden",
+        "example": "Have you ever ridden a horse?",
+        "gapSentence": "Have you ever _____ a horse?",
+        "distractors": [
+          "rode",
+          "rided",
+          "riding"
+        ]
+      },
+      {
+        "prompt": "to sell",
+        "answer": "sold",
+        "example": "My uncle has sold his old car.",
+        "gapSentence": "My uncle has _____ his old car.",
+        "distractors": [
+          "selled",
+          "sell",
+          "selling"
+        ]
+      },
+      {
+        "prompt": "to send",
+        "answer": "sent",
+        "example": "I have sent you a message.",
+        "gapSentence": "I have _____ you a message.",
+        "distractors": [
+          "sended",
+          "send",
+          "sending"
+        ]
+      },
+      {
+        "prompt": "to teach",
+        "answer": "taught",
+        "example": "Mrs. Costa has taught us how to draw.",
+        "gapSentence": "Mrs. Costa has _____ us how to draw.",
+        "distractors": [
+          "teached",
+          "teach",
+          "teaching"
+        ]
+      }
+    ]
+  }
 ]
