@@ -299,6 +299,15 @@ body:has(.frost-page) {
   box-shadow: 0 14px 30px -14px rgba(182, 234, 74, .9);
 }
 
+.fx-btn-danger {
+  background: #d64a2c;
+  color: #fff !important;
+}
+
+.fx-btn-danger:hover {
+  background: #b33b22;
+}
+
 /* Round icon-only button (overflow menus, secondary actions). */
 .fx-icon-btn {
   display: inline-grid;
