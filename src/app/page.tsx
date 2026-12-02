@@ -1,86 +1,161 @@
 import Link from "next/link";
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource/courier-prime/400.css";
+import "@fontsource/courier-prime/700.css";
+import "./landing.css";
 import { AppIcon } from "@/components/AppIcon";
-import { Brand } from "@/components/Brand";
-import { GAME_MODE_CATALOG, GAME_MODE_ORDER } from "@/lib/game-catalog";
+import { GameShelf } from "@/components/landing/GameShelf";
+import { HeroDeck } from "@/components/landing/HeroDeck";
+import { SHELF_GAMES } from "@/lib/landing-games";
+import { LANGUAGES } from "@/lib/languages";
+
+const GREETINGS = ["Hello", "Hola", "Bonjour", "Hallo", "Ciao", "Olá", "Hoi", "Привет", "こんにちは", "你好", "안녕하세요", "مرحبا"];
+
+const STEPS = [
+  {
+    no: "01",
+    title: "Write the language once",
+    body: `Words, sentences, gaps and pictures — in any of ${LANGUAGES.length} languages. The smart builder turns a word list into a ready activity set.`,
+    note: "Vocabulary · Grammar · Images",
+  },
+  {
+    no: "02",
+    title: "Pick a game. Then another.",
+    body: "The content stays put while the game changes. Start with Flashcards, finish with Boss Battle — no retyping.",
+    note: `${SHELF_GAMES.length} games on the shelf`,
+  },
+  {
+    no: "03",
+    title: "Play it the way the room needs",
+    body: "Put it on the projector, open a live room with a six-digit code, or assign it as homework to a class.",
+    note: "Projector · Live · Homework",
+  },
+];
 
 export default function Home() {
+  const year = new Date().getFullYear();
+
   return (
-    <main className="landing-shell">
-      <nav className="landing-nav">
-        <Brand />
-        <div className="landing-public-links">
+    <main className="lp">
+      <a className="lp-skip" href="#games">Skip to games</a>
+
+      <nav className="lp-nav" aria-label="Main">
+        <Link className="lp-brand" href="/" aria-label="ClassPlay home">
+          <span className="lp-brand-mark" aria-hidden="true"><span>C</span><span>P</span></span>
+          <span className="lp-brand-word">ClassPlay</span>
+        </Link>
+        <div className="lp-nav-links">
+          <a href="#games">Games</a>
           <Link href="/community">Community</Link>
           <Link href="/class/join">Join a class</Link>
-          <Link className="button button-ghost" href="/dashboard">Teacher dashboard</Link>
+          <Link className="lp-btn lp-btn-ink lp-btn-sm" href="/dashboard">Teacher<span className="lp-nav-full"> dashboard</span></Link>
         </div>
       </nav>
 
-      <section className="hero">
-        <div className="hero-copy">
-          <span className="eyebrow"><span className="status-dot" /> Built for the classroom</span>
-          <h1>One activity.<br/><span>Many ways to play.</span></h1>
-          <p>Create beautiful English activities once, then reuse the same content across different game modes — from flashcards and memory to quizzes and more.</p>
-          <div className="hero-actions">
-            <Link className="button button-primary button-large" href="/dashboard">Start teaching <AppIcon name="arrow-right" /></Link>
-            <Link className="button button-soft button-large" href="/community"><AppIcon name="globe2" /> Play free activities</Link>
+      <header className="lp-hero">
+        <div className="lp-hero-copy">
+          <p className="lp-kicker">Language games for real classrooms</p>
+          <h1>
+            Write it once.
+            <span className="lp-hero-line2">Play it <span className="lp-count">{SHELF_GAMES.length}</span> ways.</span>
+          </h1>
+          <p className="lp-lede">
+            ClassPlay turns one set of vocabulary and sentences into flashcards, memory, quizzes, arcade games and live rooms — so you plan the language, not the slides.
+          </p>
+          <div className="lp-actions">
+            <Link className="lp-btn lp-btn-blue" href="/dashboard">Start teaching <AppIcon name="arrow-right" /></Link>
+            <Link className="lp-btn lp-btn-paper" href="/join"><AppIcon name="phone" /> I have a room code</Link>
           </div>
-          <div className="hero-note">Community games are free to play · Student accounts keep classes and homework connected</div>
+          <p className="lp-hero-note">Free community games · Students join with a code, no account needed</p>
         </div>
-        <div className="hero-demo" aria-label="ClassPlay activity preview">
-          <div className="demo-window">
-            <div className="demo-topbar"><span/><span/><span/><b>ClassPlay</b></div>
-            <div className="demo-progress"><span /></div>
-            <div className="demo-content">
-              <small>SENTENCE BUILDER</small>
-              <h2>Put the sentence in order</h2>
-              <div className="demo-answer"><span>She</span><span>has breakfast</span><span>before school</span></div>
-              <div className="demo-chips"><span>before school</span><span>She</span><span>has breakfast</span></div>
-              <button>Check answer</button>
-            </div>
-          </div>
+        <HeroDeck />
+      </header>
+
+      <div className="lp-ticker" aria-label={`Works in ${LANGUAGES.length} languages`}>
+        <div className="lp-ticker-track" aria-hidden="true">
+          {[0, 1].map((copy) => (
+            <span className="lp-ticker-group" key={copy}>
+              {GREETINGS.map((word, index) => <span key={`${copy}-${index}`}>{word}</span>)}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <section className="lp-section" id="games" aria-labelledby="games-title">
+        <div className="lp-section-head">
+          <p className="lp-kicker">The game shelf</p>
+          <h2 id="games-title">Every game, from the same activity.</h2>
+          <p>Classics for calm practice, arcade modes for energy, live rooms for the whole class at once. Flip through all {SHELF_GAMES.length}.</p>
+        </div>
+        <GameShelf />
+      </section>
+
+      <section className="lp-section lp-steps" aria-labelledby="steps-title">
+        <div className="lp-section-head">
+          <p className="lp-kicker">How a lesson runs</p>
+          <h2 id="steps-title">Three steps. No new slides.</h2>
+        </div>
+        <ol className="lp-sheet">
+          {STEPS.map((step) => (
+            <li key={step.no}>
+              <span className="lp-sheet-no">{step.no}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+                <span className="lp-sheet-note">{step.note}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="lp-live" aria-labelledby="live-title">
+        <div className="lp-live-copy">
+          <p className="lp-kicker">Live rooms</p>
+          <h2 id="live-title">Phones out. Code on the board.</h2>
+          <p>Open a room and students join with six digits and a nickname — no sign-up. Answers arrive in real time, teams are optional and you decide when the next question drops.</p>
+          <Link className="lp-btn lp-btn-yellow" href="/dashboard">Open a live room <AppIcon name="broadcast" /></Link>
+        </div>
+        <div className="lp-live-board" aria-hidden="true">
+          <span className="lp-live-label">Join at classplay · room</span>
+          <span className="lp-code">
+            {"482913".split("").map((digit, index) => <span key={index}>{digit}</span>)}
+          </span>
+          <span className="lp-live-players">
+            <span>Ana</span><span>Kenji</span><span>Lucas</span><span>Sofía</span><span>+21</span>
+          </span>
         </div>
       </section>
 
-      <section className="feature-section">
-        <div className="section-heading"><span className="eyebrow">Activity engine</span><h2>Teach the same language in different ways.</h2></div>
-        <div className="feature-grid">
-          {GAME_MODE_ORDER.map((game) => {
-            const info = GAME_MODE_CATALOG[game];
-            return <article className="feature-card" key={game}><span className="feature-icon"><AppIcon name={info.icon} /></span><h3>{info.name}</h3><p>{info.landingDescription}</p></article>;
-          })}
-          <article className="feature-card"><span className="feature-icon"><AppIcon name="fire" /></span><h3>Dynamite</h3><p>Pass the fuse around the room in a fast-paced Live elimination game. Answer correctly before it blows — last player standing wins.</p></article>
-        </div>
-      </section>
-
-      <footer className="landing-footer">
-        <div className="landing-footer-main">
-          <section className="landing-footer-intro" aria-labelledby="footer-brand-title">
-            <Link className="brand landing-footer-brand" href="/" aria-label="ClassPlay home">
-              <span className="brand-mark">C</span>
-              <span id="footer-brand-title">ClassPlay</span>
+      <footer className="lp-footer">
+        <div className="lp-footer-main">
+          <section className="lp-footer-intro">
+            <Link className="lp-brand" href="/" aria-label="ClassPlay home">
+              <span className="lp-brand-mark" aria-hidden="true"><span>C</span><span>P</span></span>
+              <span className="lp-brand-word">ClassPlay</span>
             </Link>
-            <p>Playful English practice, built for teachers and made to keep students involved.</p>
-            <a className="landing-footer-project" href="https://langspot.app" target="_blank" rel="noreferrer">A LangSpot project <AppIcon name="arrow-up-right" /></a>
+            <p>Playful language practice, built for teachers and made to keep students involved.</p>
+            <a className="lp-footer-project" href="https://langspot.app" target="_blank" rel="noreferrer">A LangSpot project <AppIcon name="arrow-up-right" /></a>
           </section>
 
-          <nav className="landing-footer-column" aria-label="Footer navigation">
+          <nav className="lp-footer-col" aria-label="Footer">
             <h2>Explore</h2>
+            <a href="#games">All games</a>
             <Link href="/community">Community activities</Link>
             <Link href="/class/join">Join a class</Link>
             <Link href="/dashboard">Teacher dashboard</Link>
           </nav>
 
-          <section className="landing-footer-column landing-footer-contact" aria-labelledby="footer-contact-title">
-            <h2 id="footer-contact-title">Contact</h2>
+          <section className="lp-footer-col" aria-labelledby="footer-contact">
+            <h2 id="footer-contact">Contact</h2>
             <p>Questions, ideas or classroom feedback? Talk to us.</p>
-            <a href="mailto:maylton.fernandes@gmail.com"><AppIcon name="envelope" /><span>maylton.fernandes@gmail.com</span></a>
-            <a href="https://www.instagram.com/teacher.maylton/" target="_blank" rel="noreferrer"><AppIcon name="instagram" /><span>@teacher.maylton</span></a>
+            <a href="mailto:maylton.fernandes@gmail.com"><AppIcon name="envelope" /> maylton.fernandes@gmail.com</a>
+            <a href="https://www.instagram.com/teacher.maylton/" target="_blank" rel="noreferrer"><AppIcon name="instagram" /> @teacher.maylton</a>
           </section>
         </div>
-
-        <div className="landing-footer-bottom">
-          <span>© {new Date().getFullYear()} ClassPlay</span>
-          <span>One activity. Many ways to play.</span>
+        <div className="lp-footer-bottom">
+          <span>© {year} ClassPlay</span>
+          <span>Printed in many languages.</span>
         </div>
       </footer>
     </main>
