@@ -6,12 +6,12 @@ import type { GameType, LiveGameMode } from "./types";
  * Landing-page "game shelf".
  *
  * Names, icons and descriptions come from the existing catalogs; this file only
- * adds what the landing needs on top: which shelf a game sits on, the riso ink
- * its card is printed in and the short skill / venue tags.
+ * adds what the landing needs on top: which shelf a game sits on, the brand tone
+ * its card is tinted with and the short skill / venue tags.
  */
 
 export type ShelfFamily = "classic" | "arcade" | "live";
-export type ShelfInk = "blue" | "pink" | "yellow" | "green" | "orange" | "teal";
+export type ShelfInk = "violet" | "sky" | "mint" | "sun" | "coral" | "lime";
 export type ShelfVenue = "Projector" | "Practice" | "Live room";
 
 export type ShelfGame = {
@@ -31,23 +31,23 @@ const LIVE_ONLY_ORDER = ["dynamite", "wildcard-grid"] as const satisfies readonl
 const LIVE_MODES = new Set<string>(Object.keys(LIVE_MODE_CATALOG));
 
 const SHELF_DETAILS: Record<string, { ink: ShelfInk; skill: string }> = {
-  flashcards: { ink: "yellow", skill: "Vocabulary" },
-  memory: { ink: "pink", skill: "Vocabulary" },
-  matching: { ink: "blue", skill: "Meaning" },
-  "sentence-builder": { ink: "orange", skill: "Word order" },
-  "gap-fill": { ink: "green", skill: "Grammar" },
-  quiz: { ink: "teal", skill: "Review" },
-  "space-blaster": { ink: "blue", skill: "Grammar" },
-  "word-maze": { ink: "green", skill: "Grammar" },
-  "boss-battle": { ink: "orange", skill: "Speed review" },
-  "bubble-burst": { ink: "pink", skill: "Reading" },
-  "phrase-forge": { ink: "orange", skill: "Word order" },
-  "tower-stack": { ink: "yellow", skill: "Review" },
-  "word-hunt": { ink: "teal", skill: "Spelling" },
-  "typing-rush": { ink: "blue", skill: "Spelling" },
-  "echo-chain": { ink: "pink", skill: "Listening" },
-  dynamite: { ink: "orange", skill: "Speaking" },
-  "wildcard-grid": { ink: "yellow", skill: "Team play" },
+  flashcards: { ink: "sun", skill: "Vocabulary" },
+  memory: { ink: "lime", skill: "Vocabulary" },
+  matching: { ink: "violet", skill: "Meaning" },
+  "sentence-builder": { ink: "coral", skill: "Word order" },
+  "gap-fill": { ink: "mint", skill: "Grammar" },
+  quiz: { ink: "sky", skill: "Review" },
+  "space-blaster": { ink: "violet", skill: "Grammar" },
+  "word-maze": { ink: "mint", skill: "Grammar" },
+  "boss-battle": { ink: "coral", skill: "Speed review" },
+  "bubble-burst": { ink: "lime", skill: "Reading" },
+  "phrase-forge": { ink: "coral", skill: "Word order" },
+  "tower-stack": { ink: "sun", skill: "Review" },
+  "word-hunt": { ink: "sky", skill: "Spelling" },
+  "typing-rush": { ink: "violet", skill: "Spelling" },
+  "echo-chain": { ink: "lime", skill: "Listening" },
+  dynamite: { ink: "coral", skill: "Speaking" },
+  "wildcard-grid": { ink: "sun", skill: "Team play" },
 };
 
 function venuesFor(id: string, liveOnly = false): ShelfVenue[] {

@@ -1,13 +1,13 @@
 import Link from "next/link";
 import "@fontsource-variable/archivo/wdth.css";
-import "@fontsource/courier-prime/400.css";
-import "@fontsource/courier-prime/700.css";
 import "./landing.css";
 import { AppIcon } from "@/components/AppIcon";
 import { GameShelf } from "@/components/landing/GameShelf";
 import { HeroDeck } from "@/components/landing/HeroDeck";
 import { SHELF_GAMES } from "@/lib/landing-games";
 import { LANGUAGES } from "@/lib/languages";
+
+const BACKDROP_WORDS = ["hello", "olá", "hola", "bonjour", "ciao", "hallo", "привет", "こんにちは"];
 
 const GREETINGS = ["Hello", "Hola", "Bonjour", "Hallo", "Ciao", "Olá", "Hoi", "Привет", "こんにちは", "你好", "안녕하세요", "مرحبا"];
 
@@ -37,11 +37,14 @@ export default function Home() {
 
   return (
     <main className="lp">
+      <div className="lp-backdrop" aria-hidden="true">
+        {BACKDROP_WORDS.map((word) => <span key={word}>{word}</span>)}
+      </div>
       <a className="lp-skip" href="#games">Skip to games</a>
 
       <nav className="lp-nav" aria-label="Main">
         <Link className="lp-brand" href="/" aria-label="ClassPlay home">
-          <span className="lp-brand-mark" aria-hidden="true"><span>C</span><span>P</span></span>
+          <span className="lp-brand-mark" aria-hidden="true">C</span>
           <span className="lp-brand-word">ClassPlay</span>
         </Link>
         <div className="lp-nav-links">
@@ -131,7 +134,7 @@ export default function Home() {
         <div className="lp-footer-main">
           <section className="lp-footer-intro">
             <Link className="lp-brand" href="/" aria-label="ClassPlay home">
-              <span className="lp-brand-mark" aria-hidden="true"><span>C</span><span>P</span></span>
+              <span className="lp-brand-mark" aria-hidden="true">C</span>
               <span className="lp-brand-word">ClassPlay</span>
             </Link>
             <p>Playful language practice, built for teachers and made to keep students involved.</p>

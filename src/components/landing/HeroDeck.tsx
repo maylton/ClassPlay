@@ -15,7 +15,7 @@ const FACES: Face[] = [
   {
     id: "flashcards",
     label: "Flashcards",
-    ink: "yellow",
+    ink: "sun",
     render: () => (
       <span className="hd-flash">
         <span className="hd-flash-word">have breakfast</span>
@@ -27,7 +27,7 @@ const FACES: Face[] = [
   {
     id: "gap-fill",
     label: "Gap Fill",
-    ink: "green",
+    ink: "mint",
     render: () => (
       <span className="hd-gap">
         <span className="hd-gap-sentence">She <span className="hd-gap-blank">has</span> breakfast at seven.</span>
@@ -38,7 +38,7 @@ const FACES: Face[] = [
   {
     id: "sentence-builder",
     label: "Sentence Builder",
-    ink: "orange",
+    ink: "coral",
     render: () => (
       <span className="hd-builder">
         <span className="hd-line"><span>She</span><span>has breakfast</span><span className="is-ghost">·····</span></span>
@@ -49,7 +49,7 @@ const FACES: Face[] = [
   {
     id: "memory",
     label: "Memory",
-    ink: "pink",
+    ink: "sky",
     render: () => (
       <span className="hd-memory">
         <span className="is-open">breakfast</span><span /><span /><span className="is-open is-pair">café da manhã</span><span /><span />

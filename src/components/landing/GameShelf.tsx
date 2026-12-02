@@ -128,8 +128,7 @@ export function GameShelf() {
               <span className="lp-card-no">No. {pad(SHELF_GAMES.indexOf(game) + 1)}</span>
               <span className={`lp-stamp lp-stamp-${game.family}`}>{FAMILY_LABEL[game.family]}</span>
               <span className="lp-card-glyph" aria-hidden="true">
-                <i className={`bi bi-${game.icon} lp-glyph-under`} />
-                <i className={`bi bi-${game.icon} lp-glyph-over`} />
+                <i className={`bi bi-${game.icon}`} />
               </span>
             </div>
             <div className="lp-card-body">
