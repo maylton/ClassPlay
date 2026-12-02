@@ -590,3 +590,18 @@
     transition: none;
   }
 }
+
+/* Picture clue: a photo pinned to the index card (only when the item has one). */
+.hunt-clue-image {
+  align-self: flex-start;
+  width: auto;
+  max-width: min(100%, 220px);
+  max-height: 150px;
+  margin: .2rem 0 .7rem;
+  padding: 6px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(28, 26, 41, .12), 0 10px 22px -12px rgba(28, 26, 41, .45);
+  object-fit: contain;
+  transform: rotate(2deg);
+}

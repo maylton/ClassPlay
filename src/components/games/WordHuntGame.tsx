@@ -17,6 +17,7 @@ import {
   type WordHuntDifficulty,
 } from "@/lib/word-hunt-engine";
 import type { GameProps } from "./GameTypes";
+import { ActivityImage } from "@/components/media/ActivityImage";
 import { CompletionCard } from "./CompletionCard";
 
 type HuntFeedback = "found" | "wrong" | "hint" | null;
@@ -55,6 +56,8 @@ export function WordHuntGame({ activity, onComplete }: GameProps) {
   const [finished, setFinished] = useState(false);
 
   const target = board?.targets[targetIndex];
+  // Decks with pictures show the item's image as an extra clue; text-only decks keep just the hint.
+  const targetImage = target ? activity.items.find((item) => item.id === target.itemId)?.imageUrl : undefined;
   const timerKey = `${boardKey}-${difficulty ?? "choose"}-${target?.itemId ?? "empty"}`;
   const { stop } = useQuestionTimer(timerKey);
   const selectedKeys = useMemo(() => new Set(selection.map(cellKey)), [selection]);
@@ -226,6 +229,7 @@ export function WordHuntGame({ activity, onComplete }: GameProps) {
             <span className={`hunt-level-badge level-${difficulty}`}>{difficultyConfig.label}</span>
           </div>
           <h2>{target.prompt}</h2>
+          {targetImage && <ActivityImage refValue={targetImage} alt="Picture clue" className="hunt-clue-image" />}
           {target.hint && <p className="hunt-source-hint">Hint: {target.hint}</p>}
           <div className="hunt-answer-shape" aria-label={`${target.path.length} letters`}>
             {Array.from({ length: target.path.length }, (_, index) => <i key={index} />)}
