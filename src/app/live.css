@@ -323,3 +323,183 @@
   display: block;
   color: var(--cp-violet);
 }
+
+/* ==========================================================================
+   Dynamite and Wildcard Grid — the night stage
+   Same frosted system with the lights down: the word backdrop glows dimly
+   behind dark glass. Each mode keeps its own objects (the dynamite and fuse,
+   the numbered tiles); only stage, panels and colours change.
+   ========================================================================== */
+html:has(:is(.dynamite-host-screen, .dynamite-final-screen, .wildcard-host, .dynamite-student-screen, .dynamite-student-final)) {
+  background: #121022 !important;
+}
+
+.frost-page:has(:is(.dynamite-host-screen, .dynamite-final-screen, .wildcard-host, .dynamite-student-screen, .dynamite-student-final)) .frost-backdrop::after {
+  background: rgba(18, 16, 34, .72);
+  backdrop-filter: blur(18px);
+}
+
+.frost-page :is(.dynamite-host-screen, .dynamite-final-screen, .wildcard-host, .dynamite-student-screen, .dynamite-student-final) {
+  background: transparent !important;
+  color: #fff;
+  font-family: var(--fx-font);
+}
+
+.frost-page .wildcard-host::before,
+.frost-page .wildcard-host::after {
+  display: none;
+}
+
+/* Header: the floating bar in dark glass. */
+.frost-page :is(.dynamite-header, .wildcard-host-header) {
+  position: sticky;
+  top: 12px;
+  z-index: 40;
+  width: min(1400px, 100% - 2 * var(--fx-gutter));
+  min-height: 60px;
+  margin: 12px auto 1.2rem;
+  padding: .45rem .9rem;
+  border: 1px solid rgba(255, 255, 255, .14) !important;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .07) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .08) inset, 0 18px 40px -24px rgba(0, 0, 0, .8);
+  backdrop-filter: blur(24px) saturate(150%) !important;
+}
+
+.frost-page .wildcard-host {
+  padding-top: 0;
+}
+
+.frost-page :is(.dynamite-header, .wildcard-host-header) .play-brand b {
+  border-radius: 12px;
+  background: var(--cp-violet) !important;
+  box-shadow: none !important;
+  font-family: var(--fx-font);
+}
+
+.frost-page .dynamite-header .host-round-meta span,
+.frost-page .wildcard-header-source {
+  border: 0;
+  background: rgba(255, 255, 255, .1);
+  color: #fff !important;
+}
+
+/* Dark glass panels; the turn queue stays a light sheet. */
+.frost-page .dynamite-host-screen .dynamite-main-stage,
+.frost-page .wildcard-turn-heading {
+  border: 1px solid rgba(255, 255, 255, .12) !important;
+  border-radius: 30px !important;
+  background: rgba(255, 255, 255, .06) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 30px 60px -36px rgba(0, 0, 0, .9) !important;
+  backdrop-filter: blur(24px) saturate(150%);
+}
+
+.frost-page .dynamite-host-screen :is(h1, h2) {
+  font-stretch: 108%;
+  letter-spacing: -.04em;
+}
+
+/* Wildcard tiles in the brand tones (violet, sky, coral, sun, mint, lime). */
+.frost-page .wildcard-board button {
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 22px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 14px 28px -14px rgba(0, 0, 0, .7);
+  font-family: var(--fx-font);
+  font-stretch: 110%;
+}
+
+.frost-page .wildcard-board button::after {
+  display: none;
+}
+
+.frost-page .wildcard-board button:nth-child(6n+1) { --tile-a: #7b6cf0; --tile-b: #5a4ad4; }
+.frost-page .wildcard-board button:nth-child(6n+2) { --tile-a: #4fa8f7; --tile-b: #2f86d8; }
+.frost-page .wildcard-board button:nth-child(6n+3) { --tile-a: #ff7656; --tile-b: #e2563a; }
+.frost-page .wildcard-board button:nth-child(6n+4) { --tile-a: #ffc53d; --tile-b: #eba51f; color: var(--cp-ink); }
+.frost-page .wildcard-board button:nth-child(6n+5) { --tile-a: #34bf93; --tile-b: #1f9f76; }
+.frost-page .wildcard-board button:nth-child(6n+6) { --tile-a: #a5e035; --tile-b: #86c21c; color: var(--cp-ink); }
+
+.frost-page .wildcard-board button.resolved,
+.frost-page .wildcard-board button:disabled {
+  border-color: rgba(255, 255, 255, .1);
+  background: rgba(255, 255, 255, .06);
+  color: rgba(255, 255, 255, .45);
+  box-shadow: none;
+}
+
+/* Light cards that sit on the night stage (question, reveal, results, scores). */
+.frost-page :is(.wildcard-question-stage, .wildcard-result-stage, .wildcard-reveal-stage, .wildcard-final-stage, .wildcard-team-score) {
+  border: 1px solid rgba(255, 255, 255, .7) !important;
+  background: rgba(255, 255, 255, .94) !important;
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, .9) !important;
+  color: var(--cp-ink);
+}
+
+.frost-page :is(.wildcard-question-stage, .wildcard-result-stage, .wildcard-reveal-stage, .wildcard-final-stage)::before {
+  display: none;
+}
+
+.frost-page .wildcard-team-score {
+  border-top: 4px solid var(--team-color) !important;
+  border-radius: 20px !important;
+}
+
+.frost-page .wildcard-team-score.active {
+  box-shadow: 0 0 0 3px var(--team-color), 0 24px 60px -30px rgba(0, 0, 0, .9) !important;
+}
+
+.frost-page :is(.wildcard-wrong, .wildcard-correct) {
+  border-radius: 999px;
+  font-family: var(--fx-font);
+}
+
+.frost-page .wildcard-correct { background: #dcf7ec; color: #0f5c44; }
+.frost-page .wildcard-wrong { background: #ffe6df; color: #8f2e1e; }
+
+/* Dynamite phone: fit the screen (a wide turn strip was stretching the grid). */
+.frost-page .dynamite-student-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.frost-page .dynamite-student-layout > * {
+  min-width: 0;
+}
+
+.frost-page .dynamite-student-screen .student-live-header {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08) !important;
+  backdrop-filter: blur(20px);
+}
+
+.frost-page :is(.dynamite-answer-card, .dynamite-waiting-card, .dynamite-phone-boom) {
+  border-radius: 28px;
+  background: rgba(255, 255, 255, .95);
+  font-family: var(--fx-font);
+}
+
+/* Wildcard phone: light, with the brand canvas instead of radial glows. */
+.frost-page .wildcard-student-screen {
+  background: transparent !important;
+}
+
+.frost-page .wildcard-student-card {
+  border: 1px solid var(--glass-line);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, .86);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+}
+
+.frost-page .dynamite-queue-panel {
+  border: 1px solid rgba(255, 255, 255, .7) !important;
+  border-radius: 30px !important;
+  background: rgba(255, 255, 255, .94) !important;
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, .9) !important;
+  color: var(--cp-ink);
+}
+
+.frost-page .dynamite-host-question {
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .1);
+}
