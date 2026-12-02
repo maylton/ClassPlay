@@ -12,6 +12,8 @@ export function playArcadeTone(enabled: boolean, tone: ArcadeTone) {
   if (!enabled) return;
   const ctx = context();
   if (!ctx) return;
+  // Browsers start an AudioContext suspended until a user gesture; resume it.
+  if (ctx.state === "suspended") void ctx.resume();
 
   const oscillator = ctx.createOscillator();
   const gain = ctx.createGain();

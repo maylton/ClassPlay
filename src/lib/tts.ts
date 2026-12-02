@@ -21,6 +21,10 @@ export type EnglishSequenceOptions = {
 const ENHANCED_VOICE = /(natural|enhanced|premium|neural|google|microsoft.*(aria|jenny|guy|ryan|sonia)|samantha|daniel|alex)/i;
 const LOW_QUALITY_VOICE = /(compact|espeak|festival)/i;
 let speechRunId = 0;
+let lastCancelAt = 0;
+// Chrome garbage-collects an utterance that nothing references and then never
+// fires its end event; keep each one alive until it finishes.
+const liveUtterances = new Set<SpeechSynthesisUtterance>();
 
 function synthesis() {
   if (typeof window === "undefined" || !("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return null;
@@ -65,23 +69,35 @@ function profileForVoice(voice: SpeechSynthesisVoice | null): EnglishVoiceProfil
   };
 }
 
+/** Used when the browser can speak but has not listed a voice for the language. */
+const BROWSER_DEFAULT_VOICE: EnglishVoiceProfile = { name: "Browser default", lang: DEFAULT_LANGUAGE, quality: "standard" };
+
+/**
+ * Waits for the voice list. Browsers load it asynchronously, Chrome may fire
+ * "voiceschanged" with a partial list and Safari never fires it, so the list
+ * is polled until a matching voice appears or the timeout passes. A browser
+ * that supports speech is still usable without a listed match: the lang tag
+ * lets it pick a voice. Only a browser without speech synthesis returns null.
+ */
 export async function prepareEnglishVoice(timeoutMs = 1200, lang: string = DEFAULT_LANGUAGE): Promise<EnglishVoiceProfile | null> {
   const synth = synthesis();
   if (!synth) return null;
-  const ready = bestVoice(synth.getVoices(), lang);
-  if (ready) return profileForVoice(ready);
+  const match = () => profileForVoice(bestVoice(synth.getVoices(), lang));
+  const ready = match();
+  if (ready) return ready;
 
   return new Promise((resolve) => {
-    let settled = false;
-    const finish = () => {
-      if (settled) return;
-      settled = true;
-      window.clearTimeout(timeout);
-      synth.removeEventListener("voiceschanged", finish);
-      resolve(profileForVoice(bestVoice(synth.getVoices(), lang)));
+    const started = Date.now();
+    const check = () => {
+      const found = match();
+      if (found || Date.now() - started >= timeoutMs) {
+        window.clearInterval(poll);
+        synth.removeEventListener("voiceschanged", check);
+        resolve(found ?? { ...BROWSER_DEFAULT_VOICE, lang });
+      }
     };
-    const timeout = window.setTimeout(finish, timeoutMs);
-    synth.addEventListener("voiceschanged", finish, { once: true });
+    const poll = window.setInterval(check, 150);
+    synth.addEventListener("voiceschanged", check);
   });
 }
 
@@ -96,9 +112,35 @@ function makeUtterance(text: string, voice: SpeechSynthesisVoice | null, rate: n
   return utterance;
 }
 
+/**
+ * Speaks one utterance, working around browser quirks: Chrome drops a speak()
+ * issued right after cancel(), and can be left paused (for example after the
+ * tab was in the background).
+ */
+function speakNow(synth: SpeechSynthesis, utterance: SpeechSynthesisUtterance) {
+  liveUtterances.add(utterance);
+  const release = () => liveUtterances.delete(utterance);
+  utterance.addEventListener("end", release);
+  utterance.addEventListener("error", release);
+  const start = () => {
+    if (synth.paused) synth.resume();
+    synth.speak(utterance);
+  };
+  if (Date.now() - lastCancelAt < 80) window.setTimeout(start, 80);
+  else start();
+}
+
+function cancelSynthesis(synth: SpeechSynthesis) {
+  if (synth.speaking || synth.pending) {
+    synth.cancel();
+    lastCancelAt = Date.now();
+  }
+}
+
 export function cancelEnglishSpeech() {
   speechRunId += 1;
-  synthesis()?.cancel();
+  const synth = synthesis();
+  if (synth) cancelSynthesis(synth);
 }
 
 export function speakEnglish(text: string, lang: string = DEFAULT_LANGUAGE) {
@@ -106,7 +148,7 @@ export function speakEnglish(text: string, lang: string = DEFAULT_LANGUAGE) {
   const clean = text.trim();
   if (!synth || !clean) return false;
   cancelEnglishSpeech();
-  synth.speak(makeUtterance(clean, bestVoice(synth.getVoices(), lang), 0.9, lang));
+  speakNow(synth, makeUtterance(clean, bestVoice(synth.getVoices(), lang), 0.9, lang));
   return true;
 }
 
@@ -122,14 +164,14 @@ function speakSegment(text: string, voice: SpeechSynthesisVoice | null, rate: nu
       window.clearTimeout(timeout);
       resolve(success && runId === speechRunId);
     };
-    utterance.onend = () => finish(true);
-    utterance.onerror = () => finish(false);
+    utterance.addEventListener("end", () => finish(true));
+    utterance.addEventListener("error", () => finish(false));
     const words = text.split(/\s+/).filter(Boolean).length;
     const timeout = window.setTimeout(() => {
-      synth.cancel();
+      cancelSynthesis(synth);
       finish(false);
     }, Math.max(4500, words * 1100));
-    synth.speak(utterance);
+    speakNow(synth, utterance);
   });
 }
 
@@ -143,7 +185,7 @@ export async function speakEnglishSequence(texts: readonly string[], options: En
   const voice = bestVoice(synth.getVoices(), lang);
   const runId = speechRunId + 1;
   speechRunId = runId;
-  synth.cancel();
+  cancelSynthesis(synth);
 
   for (let index = 0; index < segments.length; index += 1) {
     if (runId !== speechRunId) return false;
