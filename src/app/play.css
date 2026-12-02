@@ -845,3 +845,14 @@ html:has(.frost-night) {
 .frost-play:not(.frost-night) .play-canvas :is(h1, h2, h3, h4, p, small, strong, b, span, button, label, input, kbd, em) {
   font-family: var(--fx-font);
 }
+
+/* Four-stat HUDs (Echo Chain, Typing Rush, Tower Stack…) stay on one row. */
+.frost-play .arcade-hud:has(> div:nth-child(4)) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 560px) {
+  .frost-play .arcade-hud:has(> div:nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
