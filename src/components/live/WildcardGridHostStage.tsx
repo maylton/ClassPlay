@@ -3,6 +3,7 @@ import { AppIcon } from "@/components/AppIcon";
 import { ActivityImage } from "@/components/media/ActivityImage";
 import { wildcardGridAnsweringTeamId, wildcardGridPassTargets } from "@/lib/live/live-engine";
 import type { GameSession, WildcardGridQuestionSource, WildcardGridState } from "@/lib/types";
+import { TeamScoreStrip } from "./TeamScoreStrip";
 
 function teamById(state: WildcardGridState, teamId: string) {
   return state.teams.find((team) => team.id === teamId);
@@ -20,25 +21,6 @@ function sourceIcon(source: WildcardGridQuestionSource | "prompt-answer") {
   if (source === "quiz") return "question-circle";
   if (source === "prompt-answer") return "shuffle";
   return "stars";
-}
-
-function ScoreStrip({ state }: { state: WildcardGridState }) {
-  return (
-    <div className="wildcard-score-strip">
-      {state.teamOrder.map((teamId) => {
-        const team = teamById(state, teamId);
-        const active = teamId === state.activeTeamId && state.phase !== "finished";
-        const score = state.teamScores[teamId] ?? 0;
-        return (
-          <div className={`wildcard-team-score ${active ? "active" : ""}`} style={{ "--team-color": team?.color ?? "#6c7b73" } as React.CSSProperties} key={teamId}>
-            <span>{team?.name ?? "Team"}</span>
-            <strong key={score}>{score}</strong>
-            <div>{state.teamShields[teamId] && <i title="Shield ready"><AppIcon name="shield-check" /></i>}{state.teamDoubleNext[teamId] && <i title="Next correct answer is doubled"><AppIcon name="x-diamond" /></i>}</div>
-          </div>
-        );
-      })}
-    </div>
-  );
 }
 
 export function WildcardGridHostStage({
@@ -94,7 +76,7 @@ export function WildcardGridHostStage({
         <button className="text-danger" disabled={busy} onClick={onFinish}>End session</button>
       </header>
 
-      <ScoreStrip state={state} />
+      <TeamScoreStrip teams={state.teams} order={state.teamOrder} scores={state.teamScores} activeId={state.phase === "finished" ? null : state.activeTeamId} badges={(teamId) => <>{state.teamShields[teamId] && <i title="Shield ready"><AppIcon name="shield-check" /></i>}{state.teamDoubleNext[teamId] && <i title="Next correct answer is doubled"><AppIcon name="x-diamond" /></i>}</>} />
       {error && <div className="alert-error live-alert">{error}</div>}
 
       {state.phase === "board" && (

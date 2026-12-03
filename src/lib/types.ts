@@ -18,7 +18,7 @@ export type GameType =
   | "shadowing"
   | "echo-chain";
 
-export type LiveGameMode = "gap-fill" | "quiz" | "space-blaster" | "dynamite" | "wildcard-grid";
+export type LiveGameMode = "gap-fill" | "quiz" | "space-blaster" | "dynamite" | "wildcard-grid" | "conversation-wheel";
 export type DynamiteTimerSeconds = 10 | 15 | 20;
 export type WildcardGridSize = 12 | 16 | 20;
 export type WildcardGridIntensity = "balanced" | "chaos";
@@ -159,6 +159,33 @@ export interface WildcardGridState {
   winnerTeamId?: string | null;
 }
 
+export type ConversationCardKind = "use" | "explain" | "ask";
+
+export interface ConversationCard {
+  itemId: string;
+  kind: ConversationCardKind;
+  /** The word or expression to talk about. */
+  text: string;
+  /** A model answer the teacher can reveal: the item's example sentence or its meaning. */
+  model?: string;
+}
+
+export interface ConversationWheelState {
+  phase: "spin" | "card" | "finished";
+  teams: WildcardGridTeamRef[];
+  teamOrder: string[];
+  teamScores: Record<string, number>;
+  turnsTaken: Record<string, number>;
+  activeTeamId: string | null;
+  card: ConversationCard | null;
+  usedItemIds: string[];
+  round: number;
+  totalRounds: number;
+  /** Changes on every spin so the wheel animates even when the same team comes up again. */
+  spinId: number;
+  lastAward: number | null;
+}
+
 export interface ClassroomSettings {
   reducedMotion: boolean;
   largeText: boolean;
@@ -175,6 +202,8 @@ export interface ClassroomSettings {
   wildcardGridIntensity?: WildcardGridIntensity;
   wildcardGridSource?: WildcardGridQuestionSource;
   wildcardGridState?: WildcardGridState | null;
+  conversationWheelRounds?: number;
+  conversationWheelState?: ConversationWheelState | null;
 }
 
 export type SessionMode = "individual" | "team";

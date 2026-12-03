@@ -428,7 +428,7 @@ html:has(:is(.dynamite-host-screen, .dynamite-final-screen, .wildcard-host, .dyn
 }
 
 /* Light cards that sit on the night stage (question, reveal, results, scores). */
-.frost-page :is(.wildcard-question-stage, .wildcard-result-stage, .wildcard-reveal-stage, .wildcard-final-stage, .wildcard-team-score) {
+.frost-page :is(.wildcard-question-stage, .wildcard-result-stage, .wildcard-reveal-stage, .wildcard-final-stage, .team-score) {
   border: 1px solid rgba(255, 255, 255, .7) !important;
   background: rgba(255, 255, 255, .94) !important;
   box-shadow: 0 24px 60px -30px rgba(0, 0, 0, .9) !important;
@@ -439,12 +439,12 @@ html:has(:is(.dynamite-host-screen, .dynamite-final-screen, .wildcard-host, .dyn
   display: none;
 }
 
-.frost-page .wildcard-team-score {
+.frost-page .team-score {
   border-top: 4px solid var(--team-color) !important;
   border-radius: 20px !important;
 }
 
-.frost-page .wildcard-team-score.active {
+.frost-page .team-score.active {
   box-shadow: 0 0 0 3px var(--team-color), 0 24px 60px -30px rgba(0, 0, 0, .9) !important;
 }
 

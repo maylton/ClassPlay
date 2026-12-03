@@ -2,10 +2,11 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import ts from "typescript";
 
-// Runs the real Wildcard Grid rules. The engine's two imports are replaced with
+// Runs the real Wildcard Grid rules. The engine's imports are replaced with
 // the minimum the Wildcard functions need (an order-keeping shuffle).
 const source = (await readFile(new URL("../src/lib/live/live-engine.ts", import.meta.url), "utf8"))
   .replace(/^import \{ getPlayableItemsForMode \}.*\n/m, "const getPlayableItemsForMode = () => [];\n")
+  .replace(/^import \{ conversationCardSources \}.*\n/m, "const conversationCardSources = () => [];\n")
   .replace(/^import \{ gapOptions, quizOptions, sentenceGapAnswer, shuffle \}.*\n/m,
     "const gapOptions = () => []; const quizOptions = () => []; const sentenceGapAnswer = () => \"\"; const shuffle = (items) => [...items];\n");
 const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;

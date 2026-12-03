@@ -32,6 +32,11 @@ export const LIVE_MODE_CATALOG = {
     description: "Teams pick numbered tiles, answer out loud and uncover hidden twists.",
     icon: "grid-3x3-gap-fill",
   },
+  "conversation-wheel": {
+    label: "Conversation Wheel",
+    description: "Spin to pick a team, then talk: use a word, explain it or ask a question with it.",
+    icon: "chat-dots",
+  },
 } satisfies Record<LiveGameMode, LiveModePresentation>;
 
 export const LIVE_MODE_ORDER = Object.keys(LIVE_MODE_CATALOG) as LiveGameMode[];

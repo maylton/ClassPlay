@@ -14,6 +14,7 @@ import { compatibleVariants, enableCompatibleMode } from "@/lib/activity-intelli
 import { getDerivedArcadeReadiness } from "@/lib/derived-arcade";
 import { GAME_MODE_CATALOG, isArcadeMode, playsOnNightStage } from "@/lib/game-catalog";
 import { gameTone } from "@/lib/landing-games";
+import { CONVERSATION_WHEEL_MIN_ITEMS, conversationCardSources } from "@/lib/live/conversation-wheel";
 import type { ActivitySet, GameType } from "@/lib/types";
 import "@/app/play.css";
 import { AppIcon } from "./AppIcon";
@@ -58,6 +59,7 @@ export function GameHub({ activityId, practice = false }: { activityId: string; 
   const liveQuestionPools = practice ? { quiz: 0, gap: 0 } : derivedArcade;
   const liveReady = liveQuestionPools.quiz >= 2 || liveQuestionPools.gap >= 2;
   const wildcardReady = liveQuestionPools.quiz >= 12 || liveQuestionPools.gap >= 12;
+  const wheelReady = !practice && Boolean(activity) && conversationCardSources(activity?.items ?? []).length >= CONVERSATION_WHEEL_MIN_ITEMS;
 
   if (error && !activity) {
     return <main className="not-found"><span><AppIcon name="exclamation-triangle" /></span><h1>Could not open activity</h1><p>{error}</p><Link className="button button-primary" href={practice ? "/" : "/dashboard"}>{practice ? "ClassPlay home" : "Back to library"}</Link></main>;
@@ -171,7 +173,7 @@ export function GameHub({ activityId, practice = false }: { activityId: string; 
     if (!availableArcadeGames.includes(game)) availableArcadeGames.push(game);
   }
   const derivedModeCount = derivedArcade.modes.filter((game) => !activity.enabledGames.includes(game)).length;
-  const teacherModeCount = activity.enabledGames.length + derivedModeCount + (liveReady ? 1 : 0) + (wildcardReady ? 1 : 0);
+  const teacherModeCount = activity.enabledGames.length + derivedModeCount + (liveReady ? 1 : 0) + (wildcardReady ? 1 : 0) + (wheelReady ? 1 : 0);
   const practiceModeCount = activity.enabledGames.length + derivedModeCount;
   const shared = activity.visibility === "unlisted";
 
@@ -191,7 +193,7 @@ export function GameHub({ activityId, practice = false }: { activityId: string; 
     );
   }
 
-  function liveCard(href: string, id: "dynamite" | "wildcard-grid", name: string, icon: string, blurb: string) {
+  function liveCard(href: string, id: "dynamite" | "wildcard-grid" | "conversation-wheel", name: string, icon: string, blurb: string) {
     return (
       <Link key={id} href={href} className={`hub-mode glass fx-tone-${gameTone(id)}`}>
         <span className="fx-tile"><AppIcon name={icon} /></span>
@@ -296,12 +298,13 @@ export function GameHub({ activityId, practice = false }: { activityId: string; 
 
       {modeSections}
 
-      {liveReady && (
+      {(liveReady || wheelReady) && (
         <section className="hub-group" aria-labelledby="hub-live">
           <h2 id="hub-live">Live only</h2>
           <div className="hub-grid">
-            {liveCard(`/host/new?activity=${encodeURIComponent(activity.id)}&mode=dynamite`, "dynamite", "Dynamite", "fire", "Pass it before it blows!")}
+            {liveReady && liveCard(`/host/new?activity=${encodeURIComponent(activity.id)}&mode=dynamite`, "dynamite", "Dynamite", "fire", "Pass it before it blows!")}
             {wildcardReady && liveCard(`/host/new?activity=${encodeURIComponent(activity.id)}&mode=wildcard-grid`, "wildcard-grid", "Wildcard Grid", "grid-3x3-gap-fill", "Pick a tile. Answer. Expect a twist.")}
+            {wheelReady && liveCard(`/host/new?activity=${encodeURIComponent(activity.id)}&mode=conversation-wheel`, "conversation-wheel", "Conversation Wheel", "chat-dots", "Spin. Talk. Score the turn.")}
           </div>
         </section>
       )}

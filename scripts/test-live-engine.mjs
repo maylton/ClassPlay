@@ -72,7 +72,8 @@ assert.match(liveEngine, /eliminateDynamitePlayer/, "Dynamite must have determin
 assert.match(liveEngine, /previousQuestion[\s\S]*questionOrder\[0\] === previousQuestion/, "A recycled Dynamite question pool must avoid an immediate repeat when possible.");
 assert.match(liveSetup, /\(\[10, 15, 20\] as DynamiteTimerSeconds\[\]\)/, "Dynamite must offer 10, 15 and 20 second fuse options.");
 assert.match(liveSetup, /gameMode === "dynamite"\) setMode\("individual"\)/, "Selecting Dynamite must reset the room style to individual.");
-assert.match(liveSetup, /mode: isDynamite \? "individual" : isWildcardGrid \? "team" : mode/, "Special Live modes must enforce their intended room styles.");
+assert.match(liveSetup, /mode: isDynamite \? "individual" : projectorFirst \? "team" : mode/, "Special Live modes must enforce their intended room styles.");
+assert.match(liveSetup, /const projectorFirst = isWildcardGrid \|\| isConversationWheel;/, "Wildcard Grid and Conversation Wheel are team-only projector games.");
 assert.match(liveHost, /players\.length < 2/, "Dynamite must require at least two joined students.");
 assert.match(dynamiteHost, /state\.order/, "The host must render the persisted Dynamite turn order.");
 assert.match(liveHost, /dynamite-explosion/, "The host must broadcast an elimination moment to student devices.");
@@ -106,7 +107,9 @@ for (const source of ["smart", "gap-fill", "quiz", "prompt-answer"]) {
 assert.match(liveSetup, /wildcardGridSource,\s*wildcardGridState: null/, "The chosen Wildcard Grid source must be persisted into the live room settings.");
 assert.match(wildcardController, /liveModeQuestionCount\(activity, "wildcard-grid", questionSource\)/, "Wildcard Grid board size must be built from the teacher-selected source pool.");
 assert.match(wildcardController, /buildLiveQuestion\(activity, tile\.questionIndex, "wildcard-grid", questionSource\)/, "Every Wildcard Grid tile must use the selected question source.");
-assert.match(hostNewPage, /"wildcard-grid"/, "Wildcard Grid deep links must be accepted by the Live setup route.");
+assert.match(hostNewPage, /LIVE_GAME_MODES\.includes\(params\.mode/, "Live setup deep links must accept every live mode.");
+assert.match(liveEngine, /LIVE_GAME_MODES[^\n]*"wildcard-grid"[^\n]*"conversation-wheel"/, "Wildcard Grid and Conversation Wheel deep links must be accepted by the Live setup route.");
+assert.match(gameHub, /mode=conversation-wheel/, "Teacher Game Hub must surface the Conversation Wheel Live card when the deck is ready.");
 assert.match(gameHub, /mode=wildcard-grid/, "Teacher Game Hub must surface the Wildcard Grid Live card when the deck is ready.");
 assert.match(wildcardHost, /Correct[\s\S]*Not quite|Not quite[\s\S]*Correct/, "Wildcard Grid must remain teacher-scored for oral classroom answers.");
 assert.match(wildcardHost, /wildcard-question-source/, "The projected question should show which source is currently being used.");
@@ -123,7 +126,7 @@ assert.match(wildcardResultsSql, /player_id, team_id, score[\s\S]*null,[\s\S]*t\
 assert.match(wildcardResultsSql, /set search_path = ''/i, "Wildcard Grid result finalization must keep the SECURITY DEFINER search path locked.");
 assert.match(wildcardStyles, /@keyframes wildcardTileIn/, "Wildcard Grid board tiles must have a game-show entrance animation.");
 assert.match(wildcardStyles, /@keyframes wildcardCardReveal/, "Wildcard reveals must have a dedicated reveal animation.");
-assert.match(wildcardStyles, /wildcard-team-score\.active[\s\S]*wildcardActiveTeam/, "The active team must receive animated visual emphasis.");
+assert.match(wildcardStyles, /\.team-score\.active[\s\S]*wildcardActiveTeam/, "The active team must receive animated visual emphasis.");
 assert.match(wildcardStyles, /prefers-reduced-motion: reduce/, "Wildcard Grid game-show motion must keep a reduced-motion fallback.");
 
 const sql = fs.readFileSync(new URL("../supabase/migrations/0001_connected_classroom.sql", import.meta.url), "utf8");

@@ -15,6 +15,7 @@ import { speakEnglish } from "@/lib/tts";
 import type { ClassroomSettings, JoinRoomResult, LiveAnswerResult, LiveQuestion, ResumeRoomResult, SessionState } from "@/lib/types";
 import { StudentDynamiteStage } from "./StudentDynamiteStage";
 import { StudentLiveSpaceBlaster } from "./StudentLiveSpaceBlaster";
+import { StudentConversationWheelStage } from "./StudentConversationWheelStage";
 import { StudentWildcardGridStage } from "./StudentWildcardGridStage";
 
 const CREDENTIAL_KEY = "classplay.live.player.v2";
@@ -25,7 +26,7 @@ type WinnerRef = { id: string; name: string };
 const CREDENTIAL_EVENT = "classplay:player-credentials";
 // Host events are only hints: any participant can broadcast on the room
 // channel, so the phone always re-reads the authoritative state instead.
-const HOST_HINT_EVENTS = ["question", "wildcard-grid", "dynamite-explosion", "reveal", "final", "settings", "state"] as const;
+const HOST_HINT_EVENTS = ["question", "wildcard-grid", "conversation-wheel", "dynamite-explosion", "reveal", "final", "settings", "state"] as const;
 const SNAPSHOT_MIN_INTERVAL_MS = 300;
 
 function subscribeCredentials(callback: () => void) {
@@ -239,6 +240,7 @@ function StudentLiveRoom({ credentials, initialJoin, onLeave }: { credentials: C
 
   if (state === "final_results" || state === "closed") {
     if (settings?.liveGameMode === "wildcard-grid" && settings.wildcardGridState) return <StudentWildcardGridStage nickname={credentials.nickname} playerTeamId={teamId} state={settings.wildcardGridState} connection={connection} error={error} />;
+    if (settings?.liveGameMode === "conversation-wheel" && settings.conversationWheelState) return <StudentConversationWheelStage nickname={credentials.nickname} playerTeamId={teamId} state={settings.conversationWheelState} connection={connection} error={error} />;
     if (settings?.liveGameMode === "dynamite" && dynamiteWinner) {
       const me = dynamiteWinner.id === credentials.playerId;
       return <main className="student-live-screen dynamite-student-final"><section className="student-result-card dynamite-winner-card"><span><AppIcon name="trophy" /></span><small>LAST ONE STANDING</small><h1>{me ? "You survived!" : `${dynamiteWinner.name} wins!`}</h1><p>{me ? "You were the final player holding on." : "The Dynamite has a winner."}</p><button className="button button-primary button-large" onClick={onLeave}>Done</button></section></main>;
@@ -265,10 +267,14 @@ function StudentLiveRoom({ credentials, initialJoin, onLeave }: { credentials: C
     return <StudentWildcardGridStage nickname={credentials.nickname} playerTeamId={teamId} state={settings.wildcardGridState} connection={connection} error={error} />;
   }
 
+  if (settings?.liveGameMode === "conversation-wheel" && settings.conversationWheelState) {
+    return <StudentConversationWheelStage nickname={credentials.nickname} playerTeamId={teamId} state={settings.conversationWheelState} connection={connection} error={error} />;
+  }
+
   if (state === "lobby" || !question) {
     const waitingMode = settings?.liveGameMode ? LIVE_MODE_CATALOG[settings.liveGameMode].label : "the live game";
-    const waitingIcon = settings?.liveGameMode === "dynamite" ? "fire" : settings?.liveGameMode === "wildcard-grid" ? "grid-3x3-gap-fill" : "hourglass-split";
-    return <main className="student-live-screen"><header className="student-live-header"><div className="student-brand"><b>C</b><span>ClassPlay</span></div><span className="connection-pill">● {connection}</span></header><section className="student-wait-card"><div className="waiting-orbit"><AppIcon name={waitingIcon} /></div><span className="eyebrow">YOU’RE IN</span><h1>Hi, {credentials.nickname}!</h1><p>Waiting for your teacher to start <strong>{waitingMode}</strong> with {credentials.activityTitle}.</p>{settings?.liveGameMode === "dynamite" && <div className="dynamite-phone-rule"><b>{settings.dynamiteTimerSeconds ?? 10}s fuse</b><span>Answer correctly before the Dynamite reaches zero. Last player alive wins.</span></div>}{settings?.liveGameMode === "wildcard-grid" && <div className="dynamite-phone-rule"><b>{settings.wildcardGridSize ?? 12} mystery tiles</b><span>Choose numbers with your team, discuss the question and answer out loud. Hidden Wildcards can change the score.</span></div>}{teamName && <div className="student-team-chip" style={{ borderColor: teamColor ?? undefined }}>You’re on {teamName}</div>}<div className="room-mini-code">Room {credentials.roomCode}</div>{error && <div className="student-error">{error}</div>}<button className="student-leave" onClick={onLeave}>{error ? "Rejoin with another name/code" : "Leave room"}</button></section></main>;
+    const waitingIcon = settings?.liveGameMode === "dynamite" ? "fire" : settings?.liveGameMode === "wildcard-grid" ? "grid-3x3-gap-fill" : settings?.liveGameMode === "conversation-wheel" ? "chat-dots" : "hourglass-split";
+    return <main className="student-live-screen"><header className="student-live-header"><div className="student-brand"><b>C</b><span>ClassPlay</span></div><span className="connection-pill">● {connection}</span></header><section className="student-wait-card"><div className="waiting-orbit"><AppIcon name={waitingIcon} /></div><span className="eyebrow">YOU’RE IN</span><h1>Hi, {credentials.nickname}!</h1><p>Waiting for your teacher to start <strong>{waitingMode}</strong> with {credentials.activityTitle}.</p>{settings?.liveGameMode === "dynamite" && <div className="dynamite-phone-rule"><b>{settings.dynamiteTimerSeconds ?? 10}s fuse</b><span>Answer correctly before the Dynamite reaches zero. Last player alive wins.</span></div>}{settings?.liveGameMode === "wildcard-grid" && <div className="dynamite-phone-rule"><b>{settings.wildcardGridSize ?? 12} mystery tiles</b><span>Choose numbers with your team, discuss the question and answer out loud. Hidden Wildcards can change the score.</span></div>}{settings?.liveGameMode === "conversation-wheel" && <div className="dynamite-phone-rule"><b>{settings.conversationWheelRounds ?? 12} speaking turns</b><span>The wheel picks a team, the team gets a card, and you answer out loud together.</span></div>}{teamName && <div className="student-team-chip" style={{ borderColor: teamColor ?? undefined }}>You’re on {teamName}</div>}<div className="room-mini-code">Room {credentials.roomCode}</div>{error && <div className="student-error">{error}</div>}<button className="student-leave" onClick={onLeave}>{error ? "Rejoin with another name/code" : "Leave room"}</button></section></main>;
   }
 
   if (question.gameMode === "dynamite" && settings?.dynamiteState) {

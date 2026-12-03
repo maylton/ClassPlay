@@ -7,6 +7,7 @@ import { AppIcon } from "@/components/AppIcon";
 import { useClassroomSettings } from "@/hooks/useClassroomSettings";
 import { analyzeGameModes } from "@/lib/activity-intelligence";
 import { LIVE_MODE_CATALOG, LIVE_MODE_ORDER } from "@/lib/live/live-catalog";
+import { CONVERSATION_WHEEL_MIN_ITEMS, CONVERSATION_WHEEL_ROUNDS, conversationCardSources } from "@/lib/live/conversation-wheel";
 import { liveModeQuestionCount } from "@/lib/live/live-engine";
 import { loadActivity, ensureCloudActivity } from "@/lib/repositories/activity-repository";
 import { createLiveSession } from "@/lib/live/room-service";
@@ -48,6 +49,7 @@ export function LiveSessionSetup({ activityId, initialGameMode = "quiz" }: { act
   const [wildcardGridSize, setWildcardGridSize] = useState<WildcardGridSize>(12);
   const [wildcardGridIntensity, setWildcardGridIntensity] = useState<WildcardGridIntensity>("balanced");
   const [wildcardGridSource, setWildcardGridSource] = useState<WildcardGridQuestionSource>("smart");
+  const [conversationWheelRounds, setConversationWheelRounds] = useState<number>(12);
   const [teamCount, setTeamCount] = useState(4);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -75,6 +77,15 @@ export function LiveSessionSetup({ activityId, initialGameMode = "quiz" }: { act
             available: playableItems >= 12,
             playableItems,
             reason: playableItems >= 12 ? "Ready for team board play." : "Wildcard Grid needs at least 12 questions in one supported source.",
+          }] as const;
+        }
+        if (gameMode === "conversation-wheel") {
+          const playableItems = conversationCardSources(activity.items).length;
+          const available = playableItems >= CONVERSATION_WHEEL_MIN_ITEMS;
+          return [gameMode, {
+            available,
+            playableItems,
+            reason: available ? "Ready for speaking turns." : `Conversation Wheel needs at least ${CONVERSATION_WHEEL_MIN_ITEMS} words or expressions.`,
           }] as const;
         }
         const entry = analysis.find((candidate) => candidate.mode === gameMode);
@@ -114,6 +125,8 @@ export function LiveSessionSetup({ activityId, initialGameMode = "quiz" }: { act
   const hasLiveMode = LIVE_MODE_ORDER.some((gameMode) => liveCompatibility.get(gameMode)?.available);
   const isDynamite = selectedLiveGameMode === "dynamite";
   const isWildcardGrid = selectedLiveGameMode === "wildcard-grid";
+  const isConversationWheel = selectedLiveGameMode === "conversation-wheel";
+  const projectorFirst = isWildcardGrid || isConversationWheel;
   const wildcardQuestionCount = wildcardSourceCounts.get(wildcardGridSource) ?? 0;
   const selectedWildcardSize = wildcardQuestionCount >= wildcardGridSize
     ? wildcardGridSize
@@ -148,10 +161,21 @@ export function LiveSessionSetup({ activityId, initialGameMode = "quiz" }: { act
               wildcardGridSource,
               wildcardGridState: null,
             }
-          : { ...settings, liveGameMode: selectedLiveGameMode, dynamiteState: null, wildcardGridState: null };
+          : isConversationWheel
+            ? {
+                ...settings,
+                liveGameMode: selectedLiveGameMode,
+                timerEnabled: false,
+                leaderboardEnabled: false,
+                dynamiteState: null,
+                wildcardGridState: null,
+                conversationWheelRounds,
+                conversationWheelState: null,
+              }
+            : { ...settings, liveGameMode: selectedLiveGameMode, dynamiteState: null, wildcardGridState: null };
       const session = await createLiveSession(cloudActivity, {
-        mode: isDynamite ? "individual" : isWildcardGrid ? "team" : mode,
-        teamCount: isWildcardGrid ? Math.min(4, Math.max(2, teamCount)) : teamCount,
+        mode: isDynamite ? "individual" : projectorFirst ? "team" : mode,
+        teamCount: isWildcardGrid ? Math.min(4, Math.max(2, teamCount)) : isConversationWheel ? Math.min(6, Math.max(2, teamCount)) : teamCount,
         settings: liveSettings,
       });
       router.push(`/host/${session.id}`);
@@ -163,10 +187,10 @@ export function LiveSessionSetup({ activityId, initialGameMode = "quiz" }: { act
 
   return (
     <main className="live-setup-main">
-      <section className="live-setup-heading"><span className="eyebrow">Connected Classroom</span><h1>Turn this activity into a live class.</h1><p>{isWildcardGrid ? "Wildcard Grid works entirely from the projector. Student phones are optional companions for team and score updates." : "Students join from any phone or computer using a short code. No student account needed."}</p></section>
+      <section className="live-setup-heading"><span className="eyebrow">Connected Classroom</span><h1>Turn this activity into a live class.</h1><p>{isConversationWheel ? "Conversation Wheel works entirely from the projector: teams talk out loud and you score each turn." : isWildcardGrid ? "Wildcard Grid works entirely from the projector. Student phones are optional companions for team and score updates." : "Students join from any phone or computer using a short code. No student account needed."}</p></section>
       {error && <div className="alert-error">{error}</div>}
       <section className="live-setup-grid">
-        <article className="live-activity-preview"><span>{activity.level} · {activity.grade}</span><h2>{activity.title}</h2><p>{activity.description}</p><div><b>{isWildcardGrid ? wildcardQuestionCount : selectedCompatibility?.playableItems ?? activity.items.length}</b><small>{isDynamite || isWildcardGrid ? "question pool" : "live questions"}</small></div></article>
+        <article className="live-activity-preview"><span>{activity.level} · {activity.grade}</span><h2>{activity.title}</h2><p>{activity.description}</p><div><b>{isWildcardGrid ? wildcardQuestionCount : selectedCompatibility?.playableItems ?? activity.items.length}</b><small>{isConversationWheel ? "speaking cards" : isDynamite || isWildcardGrid ? "question pool" : "live questions"}</small></div></article>
         <article className="live-options-card">
           <div className="panel-heading"><span>1</span><div><h2>Choose the live game</h2><p>Only modes that fit this deck can be selected.</p></div></div>
           <div className="mode-segmented live-mode-grid">
@@ -185,6 +209,10 @@ export function LiveSessionSetup({ activityId, initialGameMode = "quiz" }: { act
                     if (gameMode === "wildcard-grid") {
                       setMode("team");
                       setTeamCount((count) => Math.min(4, Math.max(2, count)));
+                    }
+                    if (gameMode === "conversation-wheel") {
+                      setMode("team");
+                      setTeamCount((count) => Math.min(6, Math.max(2, count)));
                     }
                   }}
                   disabled={!available}
@@ -240,6 +268,19 @@ export function LiveSessionSetup({ activityId, initialGameMode = "quiz" }: { act
               <label className="field team-count-field"><span>Number of teams</span><select value={teamCount} onChange={(event) => setTeamCount(Number(event.target.value))}>{[2,3,4].map((count) => <option key={count} value={count}>{count} teams</option>)}</select></label>
               <div className="dynamite-setup-note wildcard-setup-note"><AppIcon name="display" /><div><b>Projector-first — phones optional</b><span>Teams discuss and answer out loud. You control every tile, answer and Wildcard here; connected phones only mirror team, turn and score status.</span></div></div>
             </>
+          ) : isConversationWheel ? (
+            <>
+              <div className="panel-heading" style={{ marginTop: "1.6rem" }}><span>2</span><div><h2>How many turns?</h2><p>Each spin gives one team a speaking card. Teams take turns evenly.</p></div></div>
+              <div className="dynamite-timer-picker">
+                {CONVERSATION_WHEEL_ROUNDS.map((rounds) => (
+                  <button key={rounds} className={conversationWheelRounds === rounds ? "active" : ""} onClick={() => setConversationWheelRounds(rounds)}>
+                    <b>{rounds}</b><small>{rounds === 8 ? "Warm-up" : rounds === 12 ? "Lesson" : "Long"} turns</small>
+                  </button>
+                ))}
+              </div>
+              <label className="field team-count-field"><span>Number of teams</span><select value={teamCount} onChange={(event) => setTeamCount(Number(event.target.value))}>{[2,3,4,5,6].map((count) => <option key={count} value={count}>{count} teams</option>)}</select></label>
+              <div className="dynamite-setup-note wildcard-setup-note"><AppIcon name="display" /><div><b>Projector-first — phones optional</b><span>Cards ask teams to use a word in a sentence, explain it without saying it, or ask the class a question with it. You score each turn; phones show the card to the team that talks.</span></div></div>
+            </>
           ) : (
             <>
               <div className="panel-heading" style={{ marginTop: "1.6rem" }}><span>2</span><div><h2>Choose the room style</h2><p>You can change leaderboard and timer settings during the game.</p></div></div>
@@ -252,8 +293,8 @@ export function LiveSessionSetup({ activityId, initialGameMode = "quiz" }: { act
           )}
 
           <div className="live-setting-summary">
-            <span><AppIcon name="clock" /> {isDynamite ? `${dynamiteTimerSeconds}s fuse` : isWildcardGrid ? "Teacher-paced" : settings.timerEnabled ? `${settings.timerSeconds}s timer` : "No timer"}</span>
-            <span><AppIcon name={isDynamite ? "person-check" : isWildcardGrid ? "grid-3x3-gap-fill" : settings.leaderboardEnabled ? "trophy" : "eye-slash"} /> {isDynamite ? "Last survivor wins" : isWildcardGrid ? `${selectedWildcardSize} tiles · ${teamCount} teams` : settings.leaderboardEnabled ? "Leaderboard on" : "Leaderboard off"}</span>
+            <span><AppIcon name="clock" /> {isDynamite ? `${dynamiteTimerSeconds}s fuse` : projectorFirst ? "Teacher-paced" : settings.timerEnabled ? `${settings.timerSeconds}s timer` : "No timer"}</span>
+            <span><AppIcon name={isDynamite ? "person-check" : isWildcardGrid ? "grid-3x3-gap-fill" : isConversationWheel ? "chat-dots" : settings.leaderboardEnabled ? "trophy" : "eye-slash"} /> {isDynamite ? "Last survivor wins" : isWildcardGrid ? `${selectedWildcardSize} tiles · ${teamCount} teams` : isConversationWheel ? `${conversationWheelRounds} turns · ${teamCount} teams` : settings.leaderboardEnabled ? "Leaderboard on" : "Leaderboard off"}</span>
             <span><AppIcon name={isWildcardGrid ? "question-circle" : settings.readAloud ? "volume-up" : "volume-mute"} /> {isWildcardGrid ? wildcardSourceLabel(wildcardGridSource) : settings.readAloud ? "Read aloud" : "Manual audio"}</span>
             {isWildcardGrid && <span><AppIcon name={wildcardGridIntensity === "chaos" ? "lightning-charge" : "shield-check"} /> {wildcardGridIntensity === "chaos" ? "Chaos" : "Balanced"} Wildcards</span>}
           </div>

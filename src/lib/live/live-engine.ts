@@ -1,4 +1,5 @@
 import { getPlayableItemsForMode } from "@/lib/activity-intelligence";
+import { conversationCardSources } from "@/lib/live/conversation-wheel";
 import { gapOptions, quizOptions, sentenceGapAnswer, shuffle } from "@/lib/game-engine";
 import type {
   ActivitySet,
@@ -15,7 +16,7 @@ import type {
   WildcardGridTeamRef,
 } from "@/lib/types";
 
-export const LIVE_GAME_MODES: readonly LiveGameMode[] = ["gap-fill", "quiz", "space-blaster", "dynamite", "wildcard-grid"];
+export const LIVE_GAME_MODES: readonly LiveGameMode[] = ["gap-fill", "quiz", "space-blaster", "dynamite", "wildcard-grid", "conversation-wheel"];
 
 export type HostLiveQuestion = LiveQuestion & { correctAnswer: string };
 type ResolvedWildcardGridSource = Exclude<WildcardGridQuestionSource, "smart">;
@@ -80,6 +81,10 @@ export function liveModeItems(
 ) {
   if (gameMode === "dynamite") return getPlayableItemsForMode(activity.items, dynamiteSourceMode(activity));
   if (gameMode === "wildcard-grid") return wildcardGridItems(activity, wildcardSource);
+  if (gameMode === "conversation-wheel") {
+    const ids = new Set(conversationCardSources(activity.items).map((source) => source.itemId));
+    return activity.items.filter((item) => ids.has(item.id));
+  }
   return getPlayableItemsForMode(activity.items, gameMode);
 }
 
@@ -97,6 +102,7 @@ export function buildLiveQuestion(
   gameMode: LiveGameMode = "quiz",
   wildcardSource: WildcardGridQuestionSource = "smart",
 ): HostLiveQuestion {
+  if (gameMode === "conversation-wheel") throw new Error("The conversation wheel uses cards, not questions.");
   let sourceMode: "quiz" | "gap-fill" | "space-blaster" | "prompt-answer";
   let items;
   if (gameMode === "dynamite") {

@@ -26,7 +26,7 @@ export type ShelfGame = {
 };
 
 const CLASSIC_ORDER: GameType[] = ["flashcards", "memory", "matching", "sentence-builder", "gap-fill", "quiz"];
-const LIVE_ONLY_ORDER = ["dynamite", "wildcard-grid"] as const satisfies readonly LiveGameMode[];
+const LIVE_ONLY_ORDER = ["dynamite", "wildcard-grid", "conversation-wheel"] as const satisfies readonly LiveGameMode[];
 
 const LIVE_MODES = new Set<string>(Object.keys(LIVE_MODE_CATALOG));
 
@@ -50,6 +50,7 @@ const SHELF_DETAILS: Record<string, { ink: ShelfInk; skill: string }> = {
   shadowing: { ink: "mint", skill: "Speaking" },
   dynamite: { ink: "coral", skill: "Speaking" },
   "wildcard-grid": { ink: "sun", skill: "Team play" },
+  "conversation-wheel": { ink: "coral", skill: "Speaking" },
 };
 
 function venuesFor(id: string, liveOnly = false): ShelfVenue[] {

@@ -3,9 +3,8 @@ import { FrostBackdrop } from "@/components/frost/FrostBackdrop";
 import { AppHeader } from "@/components/AppHeader";
 import { LiveSessionSetup } from "@/components/live/LiveSessionSetup";
 import { requireTeacher } from "@/lib/supabase/auth";
+import { LIVE_GAME_MODES } from "@/lib/live/live-engine";
 import type { LiveGameMode } from "@/lib/types";
-
-const LIVE_GAME_MODES: readonly LiveGameMode[] = ["gap-fill", "quiz", "space-blaster", "dynamite", "wildcard-grid"];
 
 export default async function NewHostPage({ searchParams }: { searchParams: Promise<{ activity?: string; mode?: string }> }) {
   const params = await searchParams;

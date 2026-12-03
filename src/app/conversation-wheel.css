@@ -1,0 +1,238 @@
+/* Conversation Wheel — the night stage of the projector team games. A team
+   wheel on the left spins to the team that talks; a light card on the right
+   holds the speaking task and the teacher's three scoring buttons. */
+
+.wheel-stage {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.1fr);
+  align-items: center;
+  gap: clamp(1.2rem, 4vw, 3.5rem);
+}
+
+.wheel-dial {
+  position: relative;
+  width: min(100%, 520px);
+  aspect-ratio: 1;
+  justify-self: center;
+  padding: 14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .08);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .12) inset, 0 40px 80px -40px rgba(0, 0, 0, .9);
+}
+
+.wheel-dial svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.wheel-disc {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  transition: transform 3.2s cubic-bezier(.16, .84, .22, 1);
+}
+
+.wheel-disc path {
+  stroke: rgba(255, 255, 255, .9);
+  stroke-width: .6;
+}
+
+.wheel-disc text {
+  fill: #fff;
+  font: 800 4.6px var(--fx-font, sans-serif);
+  text-anchor: middle;
+  dominant-baseline: middle;
+  paint-order: stroke;
+  stroke: rgba(0, 0, 0, .25);
+  stroke-width: .5;
+}
+
+.wheel-hub {
+  fill: #fff;
+  stroke: var(--active-team-color);
+  stroke-width: 2.4;
+}
+
+/* The pointer at the top marks the team that talks. */
+.wheel-pointer {
+  position: absolute;
+  z-index: 2;
+  top: -4px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-left: 18px solid transparent;
+  border-right: 18px solid transparent;
+  border-top: 34px solid #fff;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45));
+}
+
+.wheel-panel {
+  min-height: 420px;
+  display: grid;
+  align-items: center;
+}
+
+.wheel-spin-call {
+  display: grid;
+  justify-items: start;
+  gap: .8rem;
+}
+
+.wheel-spin-call h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-stretch: 108%;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+
+.wheel-spin-call p {
+  margin: 0;
+  max-width: 34ch;
+  color: rgba(255, 255, 255, .74);
+  font-size: 1.05rem;
+}
+
+.wheel-spin-call .wildcard-final-ranking {
+  margin: .4rem 0 .8rem;
+  color: var(--cp-ink, #1c1a29);
+}
+
+.wheel-last-award {
+  padding: .35rem .8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .1);
+  font-weight: 800;
+}
+
+.wheel-card {
+  display: grid;
+  justify-items: start;
+  gap: .7rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-top: 8px solid var(--active-team-color);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, .95);
+  box-shadow: 0 30px 70px -34px rgba(0, 0, 0, .95);
+  color: var(--cp-ink, #1c1a29);
+  animation: wheelCardIn .45s var(--fx-ease, ease) both;
+}
+
+.wheel-card-team {
+  font-size: .85rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.wheel-card-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .4rem .85rem;
+  border-radius: 999px;
+  background: rgba(106, 90, 224, .12);
+  color: var(--cp-violet-deep, #4b3cc4);
+  font-weight: 800;
+}
+
+.wheel-card.kind-explain .wheel-card-kind { background: rgba(255, 197, 61, .22); color: #7a5300; }
+.wheel-card.kind-ask .wheel-card-kind { background: rgba(79, 168, 247, .16); color: #1d5f9e; }
+
+.wheel-card > p {
+  margin: 0;
+  color: var(--cp-ink-soft, #57546a);
+  font-size: 1.05rem;
+}
+
+.wheel-card h1 {
+  margin: 0 0 .3rem;
+  font-size: clamp(2.4rem, 5.6vw, 4.6rem);
+  font-stretch: 108%;
+  letter-spacing: -.04em;
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+}
+
+.wheel-card .wheel-card-model {
+  padding: .7rem 1rem;
+  border-radius: 16px;
+  background: rgba(28, 26, 41, .05);
+  color: var(--cp-ink, #1c1a29);
+  font-style: italic;
+}
+
+.wheel-model-toggle,
+.wheel-redraw {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .3rem 0;
+  border: 0;
+  background: none;
+  color: var(--cp-violet-deep, #4b3cc4);
+  font: 700 .95rem var(--fx-font, inherit);
+  cursor: pointer;
+}
+
+.wheel-redraw {
+  color: var(--cp-ink-soft, #57546a);
+  font-size: .88rem;
+}
+
+.wheel-awards {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .6rem;
+  margin-top: .4rem;
+}
+
+.wheel-award {
+  display: grid;
+  justify-items: center;
+  gap: .15rem;
+  padding: .85rem .6rem;
+  border: 0;
+  border-radius: 20px;
+  color: #fff;
+  font: 800 1.05rem var(--fx-font, inherit);
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .3) inset, 0 12px 22px -14px rgba(0, 0, 0, .6);
+  transition: transform .2s var(--fx-ease, ease);
+}
+
+.wheel-award .bi { font-size: 1.4rem; }
+.wheel-award small { font-size: .8rem; opacity: .85; }
+.wheel-award:hover:not(:disabled) { transform: translateY(-2px); }
+.wheel-award:disabled { opacity: .5; cursor: default; }
+.wheel-award.not-yet { background: #8d8aa3; }
+.wheel-award.good { background: #2f9fd8; }
+.wheel-award.excellent { background: #1f9f76; }
+
+/* Phone: the card the talking team plans with. */
+.wheel-phone-target {
+  font-size: clamp(2rem, 9vw, 2.8rem);
+  overflow-wrap: anywhere;
+}
+
+@keyframes wheelCardIn {
+  from { opacity: 0; transform: translateY(14px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 900px) {
+  .wheel-stage { grid-template-columns: 1fr; }
+  .wheel-dial { width: min(100%, 380px); }
+  .wheel-panel { min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel-disc { transition: none; }
+  .wheel-card { animation: none; }
+}

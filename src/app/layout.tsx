@@ -27,6 +27,7 @@ import "./word-maze.css";
 import "./dynamite.css";
 import "./dynamite-fuse.css";
 import "./wildcard-grid.css";
+import "./conversation-wheel.css";
 import "./leaderboard.css";
 import "./classes.css";
 import "./student-auth.css";
