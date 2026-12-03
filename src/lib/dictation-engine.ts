@@ -9,6 +9,9 @@ export const DICTATION_MAX_ROUNDS = 8;
 export const DICTATION_REPLAYS = 2;
 /** Share of words right for a round to count as correct. */
 export const DICTATION_PASS = .85;
+/** Speech recognition mishears more than a keyboard mistypes, so Shadowing passes a little lower. */
+export const SHADOWING_PASS = .8;
+export const SHADOWING_TRIES = 3;
 
 export type DictationRound = {
   itemId: string;

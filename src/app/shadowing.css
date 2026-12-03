@@ -1,0 +1,156 @@
+/* Shadowing — listen, repeat aloud, see what the microphone understood.
+   Shares the notepad card and the word check with Dictation. */
+
+.shadowing-stage {
+  width: min(860px, 100%);
+  margin: 0 auto;
+  color: var(--cp-ink, #1c1a29);
+  font-family: var(--fx-font, inherit);
+}
+
+.shadowing-card {
+  display: grid;
+  gap: 1.3rem;
+  margin-top: 1rem;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid var(--glass-line, #fff);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, .86);
+  box-shadow: var(--glass-shadow, none);
+  backdrop-filter: var(--glass-blur, none);
+}
+
+.shadowing-sentence {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.shadowing-sentence p {
+  margin: 0;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+
+.shadowing-sentence p.concealed {
+  color: var(--cp-ink-soft, #57546a);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.shadowing-listen {
+  flex: none;
+  width: 3.2rem;
+  height: 3.2rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(106, 90, 224, .12);
+  color: var(--cp-violet-deep, #4b3cc4);
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+
+.shadowing-mic-row {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.shadowing-mic-row strong {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.shadowing-mic-row span {
+  color: var(--cp-ink-soft, #57546a);
+  font-size: .95rem;
+}
+
+.shadowing-mic {
+  position: relative;
+  flex: none;
+  width: 4.6rem;
+  height: 4.6rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cp-mint, #4fd1a8);
+  color: #0f3d2e;
+  font-size: 1.9rem;
+  box-shadow: 0 14px 26px -12px rgba(15, 92, 68, .7);
+  cursor: pointer;
+}
+
+.shadowing-mic:disabled {
+  background: rgba(28, 26, 41, .12);
+  color: var(--cp-ink-soft, #57546a);
+  box-shadow: none;
+  cursor: default;
+}
+
+/* A pulsing ring while the microphone is open. */
+.shadowing-mic.recording {
+  background: var(--cp-coral, #ff8466);
+  color: #fff;
+}
+
+.shadowing-mic.recording::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 132, 102, .55);
+  animation: shadowing-pulse 1.1s ease-out infinite;
+}
+
+@keyframes shadowing-pulse {
+  from { transform: scale(.9); opacity: 1; }
+  to { transform: scale(1.25); opacity: 0; }
+}
+
+.shadowing-self {
+  display: grid;
+  gap: .8rem;
+}
+
+.shadowing-self p {
+  margin: 0;
+  color: var(--cp-ink-soft, #57546a);
+}
+
+.shadowing-self div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+.shadowing-problem {
+  margin: 0;
+  padding: .7rem 1rem;
+  border-radius: 14px;
+  background: #fff3dc;
+  color: #7a4b00;
+  font-weight: 600;
+}
+
+.shadowing-next {
+  justify-self: end;
+}
+
+.shadowing-stage .word-check-legend {
+  justify-content: center;
+  margin: 1rem 0 0;
+  opacity: .8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shadowing-mic.recording::after {
+    animation: none;
+  }
+}

@@ -18,6 +18,7 @@ import { languageLabel } from "@/lib/languages";
 import { speakEnglish } from "@/lib/tts";
 import type { GameProps } from "./GameTypes";
 import { CompletionCard } from "./CompletionCard";
+import { WordCheck, WordCheckLegend } from "./WordCheck";
 
 export function DictationGame({ activity, onComplete }: GameProps) {
   const { settings } = useClassroomSettings();
@@ -126,13 +127,7 @@ export function DictationGame({ activity, onComplete }: GameProps) {
 
         {result && (
           <div className={`dictation-result ${passed ? "passed" : "missed"}`} aria-live="polite">
-            <div className="dictation-words">
-              {result.words.map((word, index) => (
-                <span key={index} className={`dictation-word ${word.status}`} title={word.status === "wrong" ? `You wrote “${word.typed}”` : word.status === "missing" ? "Missing" : word.status === "extra" ? "Not in the sentence" : undefined}>
-                  {word.status === "wrong" && <s>{word.typed}</s>}{word.text}
-                </span>
-              ))}
-            </div>
+            <WordCheck words={result.words} />
             <div className="dictation-result-footer">
               <strong>{result.perfect ? "Perfect line!" : `${Math.round(result.accuracy * 100)}% of the words`}</strong>
               <span>+{points} pts</span>
@@ -141,7 +136,7 @@ export function DictationGame({ activity, onComplete }: GameProps) {
           </div>
         )}
       </section>
-      <p className="dictation-legend"><span className="dictation-word correct">right</span><span className="dictation-word wrong"><s>typed</s>expected</span><span className="dictation-word missing">missing</span><span className="dictation-word extra">extra</span></p>
+      <WordCheckLegend />
     </div>
   );
 }

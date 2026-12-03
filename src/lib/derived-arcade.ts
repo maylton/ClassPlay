@@ -28,6 +28,7 @@ export function getDerivedArcadeReadiness(activity: Pick<ActivitySet, "items">):
     "typing-rush": questionReady,
     "echo-chain": echoReady,
     dictation: dictationReady,
+    shadowing: dictationReady,
   };
   return {
     quiz,

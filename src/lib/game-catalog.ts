@@ -28,6 +28,7 @@ export const GAME_MODE_CATALOG = {
   "word-hunt": { icon: "search", name: "Word Hunt", shortName: "Hunt", colorClass: "green", pickerDescription: "Scan the grid and trace the hidden answer", editorDescription: "Arcade mode generated from Quiz or Gap Fill content", landingDescription: "Follow each clue, scan the letter grid and uncover hidden English words before your combo fades." },
   "typing-rush": { icon: "keyboard", name: "Typing Rush", shortName: "Typing", colorClass: "blue", pickerDescription: "Type the answer before the meter runs out", editorDescription: "Arcade mode generated from Quiz or Gap Fill content", landingDescription: "Produce the answer yourself, race the timer and build a fast accurate typing streak." },
   dictation: { icon: "ear", name: "Dictation", shortName: "Dictation", colorClass: "blue", pickerDescription: "Listen and write exactly what you hear", editorDescription: "Listening mode generated from existing words and example sentences", landingDescription: "Hear a sentence, write it down and see word by word what you caught and what you missed." },
+  shadowing: { icon: "mic", name: "Shadowing", shortName: "Speaking", colorClass: "green", pickerDescription: "Listen, repeat aloud and see what you said", editorDescription: "Speaking mode generated from existing words and example sentences", landingDescription: "Hear a sentence, say it back and see word by word what the microphone understood." },
   "echo-chain": { icon: "headphones", name: "Echo Chain", shortName: "Listening", colorClass: "echo", pickerDescription: "Listen, remember and rebuild the audio chain", editorDescription: "Listening mode generated from existing language pairs and examples", landingDescription: "Hear language from the activity, hold it in memory and tap the matching tiles back in order." },
 } satisfies Record<GameType, GameModePresentation>;
 
@@ -53,6 +54,7 @@ export const DERIVED_ARCADE_MODE_ORDER = [
   "typing-rush",
   "echo-chain",
   "dictation",
+  "shadowing",
 ] as const satisfies readonly GameType[];
 
 /** All local/practice Arcade experiences, including authorable Arcade modes. */

@@ -69,9 +69,35 @@ const rounds = engine.buildDictationRounds(items);
 assert.deepEqual(rounds.map((round) => round.itemId), ["a", "b", "c"], "sentences only, duplicates dropped");
 assert.ok(engine.buildDictationRounds(Array.from({ length: 20 }, (_, i) => item(`x${i}`, "p", "a", `Sentence number ${i} here.`))).length <= engine.DICTATION_MAX_ROUNDS);
 
+// Speech recognition wrapper: transcript, denied microphone, silence, unsupported browser.
+const speechUrl = await compile("../src/lib/speech-recognition.ts", [['"use client";', ""]]);
+function fakeRecognition(behaviour) {
+  globalThis.window = { webkitSpeechRecognition: class {
+    start() {
+      setTimeout(() => {
+        if (behaviour.error) this.onerror?.({ error: behaviour.error });
+        if (behaviour.text) this.onresult?.({ resultIndex: 0, results: [Object.assign([{ transcript: behaviour.text }], { isFinal: true })] });
+        this.onend?.();
+      }, 1);
+    }
+    stop() {} abort() {}
+  } };
+}
+const speech = await import(speechUrl);
+fakeRecognition({ text: "she said hello" });
+assert.deepEqual(await speech.listenOnce("en-US").result, { ok: true, transcript: "she said hello" });
+fakeRecognition({ error: "not-allowed" });
+assert.deepEqual(await speech.listenOnce("en-US").result, { ok: false, reason: "denied" });
+fakeRecognition({});
+assert.deepEqual(await speech.listenOnce("en-US").result, { ok: false, reason: "no-speech" });
+globalThis.window = {};
+assert.equal(speech.isSpeechRecognitionSupported(), false);
+assert.deepEqual(await speech.listenOnce("en-US").result, { ok: false, reason: "unsupported" });
+
 const registry = await readFile(new URL("../src/components/games/game-registry.ts", import.meta.url), "utf8");
 const readiness = await readFile(new URL("../src/lib/derived-arcade.ts", import.meta.url), "utf8");
 assert.match(registry, /dictation: DictationGame/);
+assert.match(registry, /shadowing: ShadowingGame/);
 assert.match(readiness, /dictation: dictationReady/);
 
-console.log("Dictation engine and registration tests passed.");
+console.log("Dictation, Shadowing and speech recognition tests passed.");

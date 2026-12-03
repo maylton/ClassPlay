@@ -1,0 +1,55 @@
+/* Word-by-word check shared by Dictation and Shadowing (components/games/WordCheck). */
+
+.word-check,
+.word-check-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.word-check-word {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .35rem;
+  padding: .3rem .6rem;
+  border-radius: 10px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.word-check-word.correct {
+  background: #dcf7ec;
+  color: #0f5c44;
+}
+
+.word-check-word.wrong {
+  background: #ffe4dc;
+  color: #a3311a;
+}
+
+.word-check-word.wrong s {
+  color: rgba(163, 49, 26, .6);
+  font-weight: 500;
+}
+
+.word-check-word.missing {
+  background: transparent;
+  border: 2px dashed #ff8466;
+  color: #a3311a;
+}
+
+.word-check-word.extra {
+  background: rgba(28, 26, 41, .06);
+  color: var(--cp-ink-soft, #57546a);
+  text-decoration: line-through;
+}
+
+.word-check-legend {
+  justify-content: center;
+  margin: 1rem 0 0;
+  opacity: .8;
+}
+
+.word-check-legend .word-check-word {
+  font-size: .78rem;
+}

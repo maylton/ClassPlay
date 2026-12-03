@@ -12,6 +12,7 @@ import { MemoryGame } from "./MemoryGame";
 import { PhraseForgeGame } from "./PhraseForgeGame";
 import { QuizGame } from "./QuizGame";
 import { SentenceBuilderGame } from "./SentenceBuilderGame";
+import { ShadowingGame } from "./ShadowingGame";
 import { SpaceBlasterGame } from "./SpaceBlasterGame";
 import { TowerStackGame } from "./TowerStackGame";
 import { TypingRushGame } from "./TypingRushGame";
@@ -39,4 +40,5 @@ export const GAME_COMPONENTS: Record<GameType, ComponentType<GameProps>> = {
   "typing-rush": TypingRushGame,
   "echo-chain": EchoChainGame,
   dictation: DictationGame,
+  shadowing: ShadowingGame,
 };

@@ -15,6 +15,7 @@ export type GameType =
   | "word-hunt"
   | "typing-rush"
   | "dictation"
+  | "shadowing"
   | "echo-chain";
 
 export type LiveGameMode = "gap-fill" | "quiz" | "space-blaster" | "dynamite" | "wildcard-grid";
