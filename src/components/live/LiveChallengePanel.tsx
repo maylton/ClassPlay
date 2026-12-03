@@ -2,12 +2,13 @@ import type { CSSProperties } from "react";
 import { AppIcon } from "@/components/AppIcon";
 import { LIVE_CHALLENGE_COPY, TUG_LIMIT, tugOfWarLeader } from "@/lib/live/class-challenges";
 import type { ClassGoalState, ClassroomSettings, TugOfWarState } from "@/lib/types";
+import { TugOfWarScene } from "./TugOfWarScene";
 
 function TugOfWarRope({ state, compact, finished, myTeamId }: { state: TugOfWarState; compact: boolean; finished: boolean; myTeamId?: string | null }) {
   const [left, right] = state.teams;
-  // The knot travels between the two flags: 0% is the left flag, 100% the right.
-  const knot = 50 + (state.rope / TUG_LIMIT) * 50;
   const leader = tugOfWarLeader(state);
+  const leaderSide = leader === left.id ? -1 : leader === right.id ? 1 : 0;
+  const winnerSide = state.winnerTeamId === left.id ? -1 : state.winnerTeamId === right.id ? 1 : null;
   const leaderTeam = state.teams.find((team) => team.id === leader);
   const status = state.winnerTeamId
     ? `${leaderTeam?.name ?? "A team"} pulled it over the line!`
@@ -15,18 +16,22 @@ function TugOfWarRope({ state, compact, finished, myTeamId }: { state: TugOfWarS
       ? leaderTeam ? `${leaderTeam.name} wins the pull!` : "It's a draw!"
       : state.rope === 0 ? "Dead even. Every answer counts." : `${leaderTeam?.name ?? "A team"} is pulling ahead`;
   return (
-    <div className={`challenge-tug ${compact ? "compact" : ""}`} style={{ "--left-color": left.color, "--right-color": right.color, "--knot": `${knot}%`, "--knot-color": leaderTeam?.color ?? "#1c1a29" } as CSSProperties}>
+    <div className={`challenge-tug ${compact ? "compact" : ""}`} style={{ "--left-color": left.color, "--right-color": right.color } as CSSProperties}>
       <div className="challenge-tug-teams">
         <span className={myTeamId === left.id ? "mine" : ""}><i />{left.name}</span>
         <span className={myTeamId === right.id ? "mine" : ""}>{right.name}<i /></span>
       </div>
-      <div className="challenge-tug-track" role="img" aria-label={status}>
-        <span className="challenge-tug-flag left" />
-        <span className="challenge-tug-centre" />
-        <span className="challenge-tug-rope" />
-        <span className="challenge-tug-knot" />
-        <span className="challenge-tug-flag right" />
-      </div>
+      <TugOfWarScene
+        pull={state.rope / TUG_LIMIT}
+        lastMove={state.lastMove}
+        itemId={state.itemId}
+        leftColor={left.color}
+        rightColor={right.color}
+        winnerSide={winnerSide}
+        finished={finished}
+        leaderSide={leaderSide}
+        label={status}
+      />
       <p className="challenge-status">{status}{!finished && !state.winnerTeamId && state.lastMove !== 0 && <small> · last pull {state.lastMove < 0 ? "←" : "→"}</small>}</p>
     </div>
   );

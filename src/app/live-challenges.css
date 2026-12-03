@@ -1,4 +1,4 @@
-/* Tug of War and Class Goal — a rope between two team flags, or one shared
+/* Tug of War and Class Goal — two teams pulling a rope over a pond, or one shared
    meter, beside the standard quiz round and on the phones. */
 
 .live-challenge-picker {
@@ -77,69 +77,22 @@
   background: var(--right-color);
 }
 
-.challenge-tug-track {
-  position: relative;
-  height: 64px;
-  border-radius: 999px;
-  background: linear-gradient(90deg,
-    color-mix(in srgb, var(--left-color) 18%, transparent),
-    rgba(255, 255, 255, .3) 50%,
-    color-mix(in srgb, var(--right-color) 18%, transparent));
+/* The scene: sky tinted by both teams; the canvas draws ground, pond, pullers and rope. */
+.challenge-tug-scene {
+  display: block;
+  width: 100%;
+  aspect-ratio: 400 / 150;
+  border-radius: 18px;
+  background:
+    linear-gradient(90deg,
+      color-mix(in srgb, var(--left-color) 16%, transparent),
+      transparent 38% 62%,
+      color-mix(in srgb, var(--right-color) 16%, transparent)),
+    linear-gradient(180deg, #d6efff, #f2faff 75%);
 }
 
-.compact .challenge-tug-track {
-  height: 44px;
-}
-
-.challenge-tug-rope {
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  top: 50%;
-  height: 8px;
-  border-radius: 999px;
-  background: repeating-linear-gradient(135deg, #b88a4a 0 6px, #94672e 6px 12px);
-  transform: translateY(-50%);
-}
-
-.challenge-tug-centre {
-  position: absolute;
-  left: 50%;
-  top: 8px;
-  bottom: 8px;
-  width: 2px;
-  background: rgba(28, 26, 41, .25);
-}
-
-.challenge-tug-flag {
-  position: absolute;
-  top: 6px;
-  bottom: 6px;
-  width: 10px;
-  border-radius: 6px;
-}
-
-.challenge-tug-flag.left { left: 6%; background: var(--left-color); }
-.challenge-tug-flag.right { right: 6%; background: var(--right-color); }
-
-/* The knot moves between the flags (6% to 94%). */
-.challenge-tug-knot {
-  position: absolute;
-  top: 50%;
-  left: calc(6% + var(--knot) * .88);
-  width: 30px;
-  height: 30px;
-  border: 4px solid #fff;
-  border-radius: 50%;
-  background: var(--knot-color);
-  box-shadow: 0 6px 14px -4px rgba(0, 0, 0, .5);
-  transform: translate(-50%, -50%);
-  transition: left .9s cubic-bezier(.2, .9, .3, 1.2);
-}
-
-.compact .challenge-tug-knot {
-  width: 22px;
-  height: 22px;
+.compact .challenge-tug-scene {
+  border-radius: 14px;
 }
 
 /* Class meter -------------------------------------------------------------- */
@@ -194,6 +147,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .challenge-tug-knot,
   .challenge-goal-track span { transition: none; }
 }

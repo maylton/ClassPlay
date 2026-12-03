@@ -69,4 +69,11 @@ assert.match(host, /tugOfWarState\?\.winnerTeamId\) return endSession\(\)/, "rea
 assert.match(setup, /challenge === "tug-of-war" \? 2/, "Tug of War rooms must have exactly two teams");
 assert.match(setup, /challenge === "class-goal" \? "individual"/, "Class Goal rooms are individual, everyone on one side");
 assert.match(student, /<LiveChallengePanel settings=\{settings\} compact myTeamId=\{teamId\} \/>/, "phones must show the rope or the class meter");
+const panel = await readFile(new URL("../src/components/live/LiveChallengePanel.tsx", import.meta.url), "utf8");
+const scene = await readFile(new URL("../src/components/live/tug-scene.ts", import.meta.url), "utf8");
+const sceneHost = await readFile(new URL("../src/components/live/TugOfWarScene.tsx", import.meta.url), "utf8");
+assert.match(panel, /<TugOfWarScene[\s\S]*pull=\{state\.rope \/ TUG_LIMIT\}[\s\S]*label=\{status\}/, "the pullers must follow the saved rope and carry the status for screen readers");
+assert.match(sceneHost, /createTugScene\(canvas, reducedMotion\)/, "the scene must know when motion is reduced");
+assert.match(scene, /if \(!still\) \{\s*last = now\(\);\s*frame = requestAnimationFrame\(tick\);/, "with reduced motion the scene draws still frames, no animation loop");
+assert.match(scene, /drawFlag\(ctx, CENTRE - TRAVEL[\s\S]*drawRope\(ctx, points, CENTRE \+ shown \* TRAVEL/, "the bandana must reach a team's flag exactly when the rope does");
 console.log("Tug of War and Class Goal wiring passed.");
