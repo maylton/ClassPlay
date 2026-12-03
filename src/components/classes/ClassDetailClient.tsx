@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { AppIcon } from "@/components/AppIcon";
-import { GAME_MODE_CATALOG, GAME_MODE_ORDER } from "@/lib/game-catalog";
+import { homeworkModes } from "@/lib/derived-arcade";
+import { GAME_MODE_CATALOG, isArcadeMode } from "@/lib/game-catalog";
 import {
   createAssignment,
   deleteAssignment,
@@ -146,7 +147,7 @@ export function ClassDetailClient({ classroomId }: { classroomId: string }) {
               <div className="assignment-form-grid">
                 <label className="wide"><span>Activity</span><select name="activity" required value={selectedActivityId || selectedActivity?.id || ""} onChange={(event) => setSelectedActivityId(event.target.value)}>{detail.activities.map((activity) => <option value={activity.id} key={activity.id}>{activity.title}</option>)}</select></label>
                 <label className="wide"><span>Assignment title</span><input name="title" placeholder={selectedActivity?.title ?? "Practice assignment"} /></label>
-                <label><span>Game mode</span><select name="gameType"><option value="">Student chooses</option>{GAME_MODE_ORDER.filter((game) => selectedActivity?.enabledGames.includes(game)).map((game) => <option key={game} value={game}>{GAME_MODE_CATALOG[game].name}</option>)}</select></label>
+                <label><span>Game mode</span><select name="gameType"><option value="">Student chooses</option>{([["Classics", false], ["Arcade", true]] as const).map(([group, arcade]) => { const games = (selectedActivity ? homeworkModes(selectedActivity) : []).filter((game) => isArcadeMode(game) === arcade); return games.length ? <optgroup key={group} label={group}>{games.map((game) => <option key={game} value={game}>{GAME_MODE_CATALOG[game].name}</option>)}</optgroup> : null; })}</select></label>
                 <label><span>Due date</span><input name="dueAt" type="datetime-local" /></label>
                 <label><span>Attempts</span><input name="attempts" type="number" min="1" max="20" placeholder="Unlimited" /></label>
                 <label className="wide"><span>Instructions</span><textarea name="instructions" maxLength={1000} placeholder="Complete the activity before our next class." /></label>

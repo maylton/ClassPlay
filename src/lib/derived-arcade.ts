@@ -1,7 +1,7 @@
 import { getPlayableItemsForMode } from "./activity-intelligence";
 import { buildDictationRounds, DICTATION_MIN_ITEMS } from "./dictation-engine";
 import { buildEchoChainItems, ECHO_CHAIN_MIN_ITEMS } from "./echo-chain-engine";
-import { DERIVED_ARCADE_MODE_ORDER } from "./game-catalog";
+import { DERIVED_ARCADE_MODE_ORDER, GAME_MODE_ORDER } from "./game-catalog";
 import type { ActivitySet, GameType } from "./types";
 
 export type DerivedArcadeReadiness = {
@@ -36,4 +36,9 @@ export function getDerivedArcadeReadiness(activity: Pick<ActivitySet, "items">):
     sentenceBuilder,
     modes: DERIVED_ARCADE_MODE_ORDER.filter((mode) => readiness[mode]),
   };
+}
+
+/** Modes a deck can be played in as homework: its enabled classics, then the Arcade modes it fits. */
+export function homeworkModes(activity: Pick<ActivitySet, "items" | "enabledGames">): GameType[] {
+  return [...GAME_MODE_ORDER.filter((game) => activity.enabledGames.includes(game)), ...getDerivedArcadeReadiness(activity).modes];
 }

@@ -9,6 +9,7 @@ import { FrostBackdrop } from "@/components/frost/FrostBackdrop";
 import { FxBrand } from "@/components/frost/FxBrand";
 import { GameStage } from "@/components/games/GameStage";
 import { SettingsPanel } from "@/components/settings/SettingsPanel";
+import { homeworkModes } from "@/lib/derived-arcade";
 import { GAME_MODE_CATALOG, isArcadeMode, playsOnNightStage } from "@/lib/game-catalog";
 import { gameTone } from "@/lib/landing-games";
 import { submitSecureAssignmentAttempt } from "@/lib/repositories/assignment-attempt-repository";
@@ -62,7 +63,7 @@ export function AssignmentPlayerClient({ assignmentId }: { assignmentId: string 
   if (loading) return <main className="frost-page fx-student student-class-screen"><FrostBackdrop /><div className="student-class-empty fx-student-loading">Opening assignment…</div></main>;
   if (!detail) return <main className="frost-page fx-student student-class-screen"><FrostBackdrop /><section className="student-class-join-card"><span className="student-class-join-icon"><AppIcon name="exclamation-triangle" /></span><h1>Assignment unavailable</h1><p>{error}</p><Link className="button button-primary" href="/student">My classes</Link></section></main>;
 
-  const availableModes = detail.assignment.gameType ? [detail.assignment.gameType] : detail.activity.enabledGames;
+  const availableModes = detail.assignment.gameType ? [detail.assignment.gameType] : homeworkModes(detail.activity);
   const limitReached = detail.assignment.attemptsLimit != null && attemptsUsed >= detail.assignment.attemptsLimit && !completion;
 
   if (!mode) {
