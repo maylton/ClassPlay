@@ -1,4 +1,5 @@
 import { getPlayableItemsForMode } from "./activity-intelligence";
+import { buildDictationRounds, DICTATION_MIN_ITEMS } from "./dictation-engine";
 import { buildEchoChainItems, ECHO_CHAIN_MIN_ITEMS } from "./echo-chain-engine";
 import { DERIVED_ARCADE_MODE_ORDER } from "./game-catalog";
 import type { ActivitySet, GameType } from "./types";
@@ -17,6 +18,7 @@ export function getDerivedArcadeReadiness(activity: Pick<ActivitySet, "items">):
   const questionReady = quiz >= 3 || gap >= 3;
   const phraseReady = sentenceBuilder >= 2;
   const echoReady = buildEchoChainItems(activity.items).length >= ECHO_CHAIN_MIN_ITEMS;
+  const dictationReady = buildDictationRounds(activity.items).length >= DICTATION_MIN_ITEMS;
   const readiness: Record<(typeof DERIVED_ARCADE_MODE_ORDER)[number], boolean> = {
     "boss-battle": questionReady,
     "bubble-burst": questionReady,
@@ -25,6 +27,7 @@ export function getDerivedArcadeReadiness(activity: Pick<ActivitySet, "items">):
     "word-hunt": questionReady,
     "typing-rush": questionReady,
     "echo-chain": echoReady,
+    dictation: dictationReady,
   };
   return {
     quiz,

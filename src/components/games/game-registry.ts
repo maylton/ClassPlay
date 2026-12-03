@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import type { GameType } from "@/lib/types";
 import { BossBattleGame } from "./BossBattleGame";
 import { BubbleBurstGame } from "./BubbleBurstGame";
+import { DictationGame } from "./DictationGame";
 import { EchoChainGame } from "./EchoChainGame";
 import { FlashcardsGame } from "./FlashcardsGame";
 import { GapFillGame } from "./GapFillGame";
@@ -37,4 +38,5 @@ export const GAME_COMPONENTS: Record<GameType, ComponentType<GameProps>> = {
   "word-hunt": WordHuntGame,
   "typing-rush": TypingRushGame,
   "echo-chain": EchoChainGame,
+  dictation: DictationGame,
 };

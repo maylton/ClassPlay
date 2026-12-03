@@ -1,0 +1,220 @@
+/* Dictation — a ruled notepad on the light stage. One big listen button, the
+   answer written on the lines, then every word marked: right, wrong (with what
+   was typed struck through), missing or extra. */
+
+.dictation-stage {
+  width: min(860px, 100%);
+  margin: 0 auto;
+  color: var(--cp-ink, #1c1a29);
+  font-family: var(--fx-font, inherit);
+}
+
+.dictation-pad {
+  display: grid;
+  gap: 1.2rem;
+  margin-top: 1rem;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid var(--glass-line, #fff);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, .86);
+  box-shadow: var(--glass-shadow, none);
+  backdrop-filter: var(--glass-blur, none);
+}
+
+.dictation-listen {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.dictation-listen strong {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+
+.dictation-listen span {
+  color: var(--cp-ink-soft, #57546a);
+  font-size: .9rem;
+}
+
+.dictation-play {
+  flex: none;
+  width: 4.2rem;
+  height: 4.2rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cp-violet, #6a5ae0);
+  color: #fff;
+  font-size: 1.7rem;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .3) inset, 0 14px 26px -12px rgba(75, 60, 196, .8);
+  cursor: pointer;
+  transition: transform .25s var(--fx-ease, ease);
+}
+
+.dictation-play:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+.dictation-play:disabled {
+  background: rgba(28, 26, 41, .12);
+  color: var(--cp-ink-soft, #57546a);
+  box-shadow: none;
+  cursor: default;
+}
+
+.dictation-image {
+  flex: none;
+  width: 4.2rem;
+  height: 4.2rem;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+.dictation-form {
+  display: grid;
+  gap: .6rem;
+}
+
+.dictation-form label {
+  color: var(--cp-ink-soft, #57546a);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* Ruled lines under the writing. */
+.dictation-form textarea {
+  width: 100%;
+  min-height: 6.4rem;
+  padding: .55rem .9rem;
+  border: 0;
+  border-radius: 16px;
+  background:
+    repeating-linear-gradient(transparent 0 2.15rem, rgba(106, 90, 224, .22) 2.15rem 2.2rem),
+    rgba(255, 255, 255, .9);
+  background-position: 0 .55rem;
+  box-shadow: inset 0 0 0 1px rgba(28, 26, 41, .08);
+  color: var(--cp-ink, #1c1a29);
+  font: 600 clamp(1.15rem, 2.4vw, 1.45rem) / 2.2rem var(--fx-font, inherit);
+  resize: vertical;
+}
+
+.dictation-form textarea:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--cp-violet, #6a5ae0);
+}
+
+.dictation-form .button {
+  justify-self: end;
+}
+
+.dictation-result {
+  display: grid;
+  gap: 1rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 22px;
+  background: rgba(79, 209, 168, .1);
+  box-shadow: inset 0 0 0 1px rgba(79, 209, 168, .35);
+}
+
+.dictation-result.missed {
+  background: rgba(255, 132, 102, .08);
+  box-shadow: inset 0 0 0 1px rgba(255, 132, 102, .3);
+}
+
+.dictation-words,
+.dictation-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.dictation-word {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .35rem;
+  padding: .3rem .6rem;
+  border-radius: 10px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.dictation-word.correct {
+  background: #dcf7ec;
+  color: #0f5c44;
+}
+
+.dictation-word.wrong {
+  background: #ffe4dc;
+  color: #a3311a;
+}
+
+.dictation-word.wrong s {
+  color: rgba(163, 49, 26, .6);
+  font-weight: 500;
+}
+
+.dictation-word.missing {
+  background: transparent;
+  border: 2px dashed #ff8466;
+  color: #a3311a;
+}
+
+.dictation-word.extra {
+  background: rgba(28, 26, 41, .06);
+  color: var(--cp-ink-soft, #57546a);
+  text-decoration: line-through;
+}
+
+.dictation-result-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem 1rem;
+}
+
+.dictation-result-footer strong {
+  font-size: 1.05rem;
+}
+
+.dictation-result-footer span {
+  color: var(--cp-violet-deep, #4b3cc4);
+  font-weight: 800;
+}
+
+.dictation-result-footer .button {
+  margin-left: auto;
+}
+
+.dictation-legend {
+  justify-content: center;
+  margin: 1rem 0 0;
+  opacity: .8;
+}
+
+.dictation-legend .dictation-word {
+  font-size: .78rem;
+}
+
+@media (max-width: 620px) {
+  .dictation-play,
+  .dictation-image {
+    width: 3.4rem;
+    height: 3.4rem;
+  }
+
+  .dictation-result-footer .button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dictation-play {
+    transition: none;
+  }
+}

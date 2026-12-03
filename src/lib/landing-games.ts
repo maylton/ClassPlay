@@ -46,6 +46,7 @@ const SHELF_DETAILS: Record<string, { ink: ShelfInk; skill: string }> = {
   "word-hunt": { ink: "sky", skill: "Spelling" },
   "typing-rush": { ink: "violet", skill: "Spelling" },
   "echo-chain": { ink: "lime", skill: "Listening" },
+  dictation: { ink: "sky", skill: "Listening" },
   dynamite: { ink: "coral", skill: "Speaking" },
   "wildcard-grid": { ink: "sun", skill: "Team play" },
 };

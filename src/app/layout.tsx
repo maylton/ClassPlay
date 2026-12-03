@@ -19,6 +19,7 @@ import "./tower-stack.css";
 import "./tower-stack-polish.css";
 import "./word-hunt.css";
 import "./typing-rush.css";
+import "./dictation.css";
 import "./echo-chain.css";
 import "./word-maze.css";
 import "./dynamite.css";

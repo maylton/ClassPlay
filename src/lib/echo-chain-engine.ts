@@ -79,7 +79,8 @@ function sentenceFromParts(parts?: string[]) {
   return (parts ?? []).map(clean).filter(Boolean).join(" ").replace(/\s+([,.!?])/g, "$1");
 }
 
-function bestSpokenText(item: ActivityItem) {
+/** The text to read aloud for an item: its full sentence when it has one, else its words. */
+export function bestSpokenText(item: ActivityItem) {
   const candidates = [
     clean(item.example),
     sentenceFromParts(item.sentenceParts),

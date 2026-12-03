@@ -14,6 +14,7 @@ export type GameType =
   | "tower-stack"
   | "word-hunt"
   | "typing-rush"
+  | "dictation"
   | "echo-chain";
 
 export type LiveGameMode = "gap-fill" | "quiz" | "space-blaster" | "dynamite" | "wildcard-grid";

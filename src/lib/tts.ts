@@ -172,7 +172,7 @@ const RETRYABLE_ERRORS = new Set(["interrupted", "canceled", "synthesis-failed",
  * tried once more with the browser's default voice for the language, as
  * Chrome's online voices sometimes fail silently.
  */
-export function speakEnglish(text: string, lang: string = DEFAULT_LANGUAGE) {
+export function speakEnglish(text: string, lang: string = DEFAULT_LANGUAGE, rate = .9) {
   const synth = synthesis();
   const clean = text.trim();
   if (!synth || !clean) return false;
@@ -180,7 +180,7 @@ export function speakEnglish(text: string, lang: string = DEFAULT_LANGUAGE) {
   unlockSpeech();
   const runId = speechRunId;
   const speak = (voice: SpeechSynthesisVoice | null, retried: boolean) => {
-    const utterance = makeUtterance(clean, voice, 0.9, lang);
+    const utterance = makeUtterance(clean, voice, rate, lang);
     utterance.addEventListener("error", (event) => {
       lastSpeechError = event.error;
       if (retried || runId !== speechRunId || event.error === "not-allowed" || !RETRYABLE_ERRORS.has(event.error)) return;
