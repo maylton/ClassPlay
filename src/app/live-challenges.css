@@ -1,0 +1,199 @@
+/* Tug of War and Class Goal — a rope between two team flags, or one shared
+   meter, beside the standard quiz round and on the phones. */
+
+.live-challenge-picker {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.live-challenge-panel {
+  display: grid;
+  gap: .9rem;
+  color: var(--cp-ink, #1c1a29);
+}
+
+.live-challenge-panel > .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.live-challenge-panel.compact {
+  margin-top: 1rem;
+  padding: .9rem 1rem;
+  border-radius: 20px;
+  background: rgba(106, 90, 224, .07);
+}
+
+.final-live-card .live-challenge-panel,
+.student-result-card .live-challenge-panel {
+  width: min(620px, 100%);
+  margin: 1.4rem auto;
+  text-align: left;
+}
+
+.challenge-status {
+  margin: 0;
+  color: var(--cp-ink, #1c1a29);
+  font-weight: 800;
+}
+
+.challenge-status small {
+  white-space: nowrap;
+  color: var(--cp-ink-soft, #57546a);
+  font-weight: 600;
+}
+
+/* Rope ------------------------------------------------------------------ */
+.challenge-tug-teams {
+  display: flex;
+  justify-content: space-between;
+  gap: .6rem;
+  font-weight: 800;
+}
+
+.challenge-tug-teams span {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.challenge-tug-teams span.mine {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+.challenge-tug-teams i {
+  flex: none;
+  width: .8rem;
+  height: .8rem;
+  border-radius: 50%;
+  background: var(--left-color);
+}
+
+.challenge-tug-teams span:last-child i {
+  background: var(--right-color);
+}
+
+.challenge-tug-track {
+  position: relative;
+  height: 64px;
+  border-radius: 999px;
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--left-color) 18%, transparent),
+    rgba(255, 255, 255, .3) 50%,
+    color-mix(in srgb, var(--right-color) 18%, transparent));
+}
+
+.compact .challenge-tug-track {
+  height: 44px;
+}
+
+.challenge-tug-rope {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 50%;
+  height: 8px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(135deg, #b88a4a 0 6px, #94672e 6px 12px);
+  transform: translateY(-50%);
+}
+
+.challenge-tug-centre {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: rgba(28, 26, 41, .25);
+}
+
+.challenge-tug-flag {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  width: 10px;
+  border-radius: 6px;
+}
+
+.challenge-tug-flag.left { left: 6%; background: var(--left-color); }
+.challenge-tug-flag.right { right: 6%; background: var(--right-color); }
+
+/* The knot moves between the flags (6% to 94%). */
+.challenge-tug-knot {
+  position: absolute;
+  top: 50%;
+  left: calc(6% + var(--knot) * .88);
+  width: 30px;
+  height: 30px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--knot-color);
+  box-shadow: 0 6px 14px -4px rgba(0, 0, 0, .5);
+  transform: translate(-50%, -50%);
+  transition: left .9s cubic-bezier(.2, .9, .3, 1.2);
+}
+
+.compact .challenge-tug-knot {
+  width: 22px;
+  height: 22px;
+}
+
+/* Class meter -------------------------------------------------------------- */
+.challenge-goal-numbers {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+}
+
+.challenge-goal-numbers strong {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-stretch: 108%;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+
+.compact .challenge-goal-numbers strong {
+  font-size: 1.8rem;
+}
+
+.challenge-goal-numbers span {
+  color: var(--cp-ink-soft, #57546a);
+  font-weight: 700;
+}
+
+.challenge-goal-track {
+  height: 22px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(28, 26, 41, .08);
+}
+
+.challenge-goal-track span {
+  display: block;
+  width: var(--goal);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #6a5ae0, #34bf93);
+  transition: width .9s var(--fx-ease, ease);
+}
+
+.challenge-goal.reached .challenge-goal-track span {
+  background: linear-gradient(90deg, #34bf93, #a5e035);
+}
+
+.challenge-goal.reached .challenge-status {
+  color: #0f7a57;
+}
+
+@media (max-width: 700px) {
+  .live-challenge-picker { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .challenge-tug-knot,
+  .challenge-goal-track span { transition: none; }
+}

@@ -36,7 +36,8 @@
   color: var(--cp-ink) !important;
 }
 
-.frost-page .host-room:not(.dynamite-host-screen) .live-host-header :is(.play-brand span, > div > span) {
+.frost-page .host-room:not(.dynamite-host-screen) .live-host-header .play-brand span,
+.frost-page .host-room:not(.dynamite-host-screen) .live-host-header > div > span {
   color: var(--cp-ink) !important;
 }
 

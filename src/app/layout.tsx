@@ -28,6 +28,7 @@ import "./dynamite.css";
 import "./dynamite-fuse.css";
 import "./wildcard-grid.css";
 import "./conversation-wheel.css";
+import "./live-challenges.css";
 import "./leaderboard.css";
 import "./classes.css";
 import "./student-auth.css";

@@ -72,7 +72,8 @@ assert.match(liveEngine, /eliminateDynamitePlayer/, "Dynamite must have determin
 assert.match(liveEngine, /previousQuestion[\s\S]*questionOrder\[0\] === previousQuestion/, "A recycled Dynamite question pool must avoid an immediate repeat when possible.");
 assert.match(liveSetup, /\(\[10, 15, 20\] as DynamiteTimerSeconds\[\]\)/, "Dynamite must offer 10, 15 and 20 second fuse options.");
 assert.match(liveSetup, /gameMode === "dynamite"\) setMode\("individual"\)/, "Selecting Dynamite must reset the room style to individual.");
-assert.match(liveSetup, /mode: isDynamite \? "individual" : projectorFirst \? "team" : mode/, "Special Live modes must enforce their intended room styles.");
+assert.match(liveSetup, /const roomMode: SessionMode = isDynamite \|\| challenge === "class-goal" \? "individual" : projectorFirst \|\| challenge === "tug-of-war" \? "team" : mode;/, "Special Live modes must enforce their intended room styles.");
+assert.match(liveSetup, /mode: roomMode,/, "The room is created with the enforced room style.");
 assert.match(liveSetup, /const projectorFirst = isWildcardGrid \|\| isConversationWheel;/, "Wildcard Grid and Conversation Wheel are team-only projector games.");
 assert.match(liveHost, /players\.length < 2/, "Dynamite must require at least two joined students.");
 assert.match(dynamiteHost, /state\.order/, "The host must render the persisted Dynamite turn order.");

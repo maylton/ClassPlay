@@ -7,6 +7,7 @@ import { AppIcon } from "@/components/AppIcon";
 import { useClassroomSettings } from "@/hooks/useClassroomSettings";
 import { analyzeGameModes } from "@/lib/activity-intelligence";
 import { LIVE_MODE_CATALOG, LIVE_MODE_ORDER } from "@/lib/live/live-catalog";
+import { CLASS_GOAL_LEVELS, LIVE_CHALLENGE_COPY, LIVE_CHALLENGES } from "@/lib/live/class-challenges";
 import { CONVERSATION_WHEEL_MIN_ITEMS, CONVERSATION_WHEEL_ROUNDS, conversationCardSources } from "@/lib/live/conversation-wheel";
 import { liveModeQuestionCount } from "@/lib/live/live-engine";
 import { loadActivity, ensureCloudActivity } from "@/lib/repositories/activity-repository";
@@ -14,7 +15,9 @@ import { createLiveSession } from "@/lib/live/room-service";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import type {
   ActivitySet,
+  ClassGoalLevel,
   DynamiteTimerSeconds,
+  LiveChallenge,
   LiveGameMode,
   SessionMode,
   WildcardGridIntensity,
@@ -51,6 +54,8 @@ export function LiveSessionSetup({ activityId, initialGameMode = "quiz" }: { act
   const [wildcardGridSource, setWildcardGridSource] = useState<WildcardGridQuestionSource>("smart");
   const [conversationWheelRounds, setConversationWheelRounds] = useState<number>(12);
   const [teamCount, setTeamCount] = useState(4);
+  const [liveChallenge, setLiveChallenge] = useState<LiveChallenge | null>(null);
+  const [classGoalLevel, setClassGoalLevel] = useState<ClassGoalLevel>("medium");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -127,6 +132,9 @@ export function LiveSessionSetup({ activityId, initialGameMode = "quiz" }: { act
   const isWildcardGrid = selectedLiveGameMode === "wildcard-grid";
   const isConversationWheel = selectedLiveGameMode === "conversation-wheel";
   const projectorFirst = isWildcardGrid || isConversationWheel;
+  const challenge = isDynamite || projectorFirst ? null : liveChallenge;
+  const roomMode: SessionMode = isDynamite || challenge === "class-goal" ? "individual" : projectorFirst || challenge === "tug-of-war" ? "team" : mode;
+  const roomTeamCount = challenge === "tug-of-war" ? 2 : isWildcardGrid ? Math.min(4, Math.max(2, teamCount)) : isConversationWheel ? Math.min(6, Math.max(2, teamCount)) : teamCount;
   const wildcardQuestionCount = wildcardSourceCounts.get(wildcardGridSource) ?? 0;
   const selectedWildcardSize = wildcardQuestionCount >= wildcardGridSize
     ? wildcardGridSize
@@ -172,10 +180,22 @@ export function LiveSessionSetup({ activityId, initialGameMode = "quiz" }: { act
                 conversationWheelRounds,
                 conversationWheelState: null,
               }
-            : { ...settings, liveGameMode: selectedLiveGameMode, dynamiteState: null, wildcardGridState: null };
+            : challenge
+              ? {
+                  ...settings,
+                  liveGameMode: selectedLiveGameMode,
+                  leaderboardEnabled: false,
+                  dynamiteState: null,
+                  wildcardGridState: null,
+                  liveChallenge: challenge,
+                  classGoalLevel,
+                  tugOfWarState: null,
+                  classGoalState: null,
+                }
+              : { ...settings, liveGameMode: selectedLiveGameMode, dynamiteState: null, wildcardGridState: null, liveChallenge: null };
       const session = await createLiveSession(cloudActivity, {
-        mode: isDynamite ? "individual" : projectorFirst ? "team" : mode,
-        teamCount: isWildcardGrid ? Math.min(4, Math.max(2, teamCount)) : isConversationWheel ? Math.min(6, Math.max(2, teamCount)) : teamCount,
+        mode: roomMode,
+        teamCount: roomTeamCount,
         settings: liveSettings,
       });
       router.push(`/host/${session.id}`);
@@ -283,18 +303,39 @@ export function LiveSessionSetup({ activityId, initialGameMode = "quiz" }: { act
             </>
           ) : (
             <>
-              <div className="panel-heading" style={{ marginTop: "1.6rem" }}><span>2</span><div><h2>Choose the room style</h2><p>You can change leaderboard and timer settings during the game.</p></div></div>
+              <div className="panel-heading" style={{ marginTop: "1.6rem" }}><span>2</span><div><h2>Add a challenge</h2><p>Optional. It changes how the class wins, not the questions.</p></div></div>
+              <div className="mode-segmented live-challenge-picker">
+                <button className={!challenge ? "active" : ""} onClick={() => setLiveChallenge(null)}><b><AppIcon name="list-ol" /> Classic</b><small>Points and an optional leaderboard</small></button>
+                {LIVE_CHALLENGES.map((option) => (
+                  <button key={option} className={challenge === option ? "active" : ""} onClick={() => setLiveChallenge(option)}><b><AppIcon name={LIVE_CHALLENGE_COPY[option].icon} /> {LIVE_CHALLENGE_COPY[option].label}</b><small>{LIVE_CHALLENGE_COPY[option].description}</small></button>
+                ))}
+              </div>
+              {challenge === "class-goal" && (
+                <div className="dynamite-timer-picker">
+                  {(Object.keys(CLASS_GOAL_LEVELS) as ClassGoalLevel[]).map((level) => (
+                    <button key={level} className={classGoalLevel === level ? "active" : ""} onClick={() => setClassGoalLevel(level)}>
+                      <b>{CLASS_GOAL_LEVELS[level].label}</b><small>{Math.round(CLASS_GOAL_LEVELS[level].share * 100)}% right answers</small>
+                    </button>
+                  ))}
+                </div>
+              )}
+              {challenge === "tug-of-war" && <div className="dynamite-setup-note"><AppIcon name="people" /><div><b>Two teams, balanced automatically</b><span>The rope counts right answers per member, so a bigger team does not pull harder. You can rename the teams in the lobby.</span></div></div>}
+              {challenge === "class-goal" && <div className="dynamite-setup-note"><AppIcon name="flag" /><div><b>Everyone on the same side</b><span>The target is set from how many students are in the room when you start. The leaderboard stays off.</span></div></div>}
+
+              {!challenge && <>
+              <div className="panel-heading" style={{ marginTop: "1.6rem" }}><span>3</span><div><h2>Choose the room style</h2><p>You can change leaderboard and timer settings during the game.</p></div></div>
               <div className="mode-segmented">
                 <button className={mode === "individual" ? "active" : ""} onClick={() => setMode("individual")}><b><AppIcon name="person" /> Individual</b><small>Each student earns their own score</small></button>
                 <button className={mode === "team" ? "active" : ""} onClick={() => setMode("team")}><b><AppIcon name="people" /> Teams</b><small>Students are balanced automatically</small></button>
               </div>
               {mode === "team" && <label className="field team-count-field"><span>Number of teams</span><select value={teamCount} onChange={(event) => setTeamCount(Number(event.target.value))}>{[2,3,4,5,6,7,8].map((count) => <option key={count} value={count}>{count} teams</option>)}</select></label>}
+              </>}
             </>
           )}
 
           <div className="live-setting-summary">
             <span><AppIcon name="clock" /> {isDynamite ? `${dynamiteTimerSeconds}s fuse` : projectorFirst ? "Teacher-paced" : settings.timerEnabled ? `${settings.timerSeconds}s timer` : "No timer"}</span>
-            <span><AppIcon name={isDynamite ? "person-check" : isWildcardGrid ? "grid-3x3-gap-fill" : isConversationWheel ? "chat-dots" : settings.leaderboardEnabled ? "trophy" : "eye-slash"} /> {isDynamite ? "Last survivor wins" : isWildcardGrid ? `${selectedWildcardSize} tiles · ${teamCount} teams` : isConversationWheel ? `${conversationWheelRounds} turns · ${teamCount} teams` : settings.leaderboardEnabled ? "Leaderboard on" : "Leaderboard off"}</span>
+            <span><AppIcon name={isDynamite ? "person-check" : isWildcardGrid ? "grid-3x3-gap-fill" : isConversationWheel ? "chat-dots" : challenge ? LIVE_CHALLENGE_COPY[challenge].icon : settings.leaderboardEnabled ? "trophy" : "eye-slash"} /> {isDynamite ? "Last survivor wins" : isWildcardGrid ? `${selectedWildcardSize} tiles · ${teamCount} teams` : isConversationWheel ? `${conversationWheelRounds} turns · ${teamCount} teams` : challenge === "tug-of-war" ? "Tug of War · 2 teams" : challenge === "class-goal" ? `Class Goal · ${CLASS_GOAL_LEVELS[classGoalLevel].label}` : settings.leaderboardEnabled ? "Leaderboard on" : "Leaderboard off"}</span>
             <span><AppIcon name={isWildcardGrid ? "question-circle" : settings.readAloud ? "volume-up" : "volume-mute"} /> {isWildcardGrid ? wildcardSourceLabel(wildcardGridSource) : settings.readAloud ? "Read aloud" : "Manual audio"}</span>
             {isWildcardGrid && <span><AppIcon name={wildcardGridIntensity === "chaos" ? "lightning-charge" : "shield-check"} /> {wildcardGridIntensity === "chaos" ? "Chaos" : "Balanced"} Wildcards</span>}
           </div>

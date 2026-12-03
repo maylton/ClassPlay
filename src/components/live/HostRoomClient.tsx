@@ -6,6 +6,7 @@ import type { RealtimeChannel } from "@supabase/supabase-js";
 import { AppIcon } from "@/components/AppIcon";
 import { useLiveCountdown } from "@/hooks/useLiveCountdown";
 import { useConversationWheelHost } from "@/hooks/useConversationWheelHost";
+import { advanceClassGoal, createClassGoal, createTugOfWar, pullTugOfWar } from "@/lib/live/class-challenges";
 import { conversationRanking } from "@/lib/live/conversation-wheel";
 import { useWildcardGridHost } from "@/hooks/useWildcardGridHost";
 import {
@@ -132,6 +133,13 @@ export function HostRoomClient({ sessionId }: { sessionId: string }) {
   const wildcardGrid = useWildcardGridHost({ activity, session, teams, refresh, send, setError });
   const conversationWheel = useConversationWheelHost({ activity, session, teams, refresh, send, setError });
 
+  /** Fresh rope or class meter for a new game; other rounds keep the settings as they are. */
+  function startChallenge(settings: ClassroomSettings): ClassroomSettings {
+    if (settings.liveChallenge === "tug-of-war") return { ...settings, tugOfWarState: createTugOfWar(teams) };
+    if (settings.liveChallenge === "class-goal") return { ...settings, classGoalState: createClassGoal(players.length, liveQuestionTotal, settings.classGoalLevel) };
+    return settings;
+  }
+
   async function publishQuestion(index: number) {
     if (!activity || !session) return;
     setBusy(true);
@@ -140,13 +148,15 @@ export function HostRoomClient({ sessionId }: { sessionId: string }) {
       const hostQuestion = buildLiveQuestion(activity, index, liveGameMode);
       if (hostQuestion.imageUrl) hostQuestion.imageUrl = (await resolveActivityImageUrl(hostQuestion.imageUrl)) ?? hostQuestion.imageUrl;
       hostQuestion.startedAt = new Date().toISOString();
+      const settings = index === 0 ? startChallenge(session.settings) : session.settings;
       await updateHostSession(session.id, {
         state: "playing",
         current_item_index: index,
         current_question: hostQuestion,
         round_started_at: hostQuestion.startedAt,
+        ...(settings !== session.settings ? { settings } : {}),
       });
-      await send("question", { question: publicLiveQuestion(hostQuestion), state: "playing", settings: session.settings });
+      await send("question", { question: publicLiveQuestion(hostQuestion), state: "playing", settings });
       await refresh();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Could not start question.");
@@ -209,13 +219,27 @@ export function HostRoomClient({ sessionId }: { sessionId: string }) {
     }
   }
 
+  /** Moves the rope or the class meter from the server-scored answers, read fresh at the reveal. */
+  const challengeAfterReveal = useCallback(async (current: GameSession, itemId: string): Promise<ClassroomSettings | null> => {
+    const { liveChallenge } = current.settings;
+    if (!liveChallenge) return null;
+    const snapshot = await getHostRoom(current.id);
+    if (liveChallenge === "tug-of-war") {
+      const state = current.settings.tugOfWarState ?? createTugOfWar(snapshot.teams);
+      return { ...current.settings, tugOfWarState: pullTugOfWar(state, snapshot.players, itemId) };
+    }
+    const state = current.settings.classGoalState ?? createClassGoal(snapshot.players.length, liveQuestionTotal, current.settings.classGoalLevel);
+    return { ...current.settings, classGoalState: advanceClassGoal(state, snapshot.players, itemId) };
+  }, [liveQuestionTotal]);
+
   const reveal = useCallback(async () => {
     if (!session?.currentQuestion || session.state !== "playing" || revealInFlightRef.current || isDynamite || isWildcardGrid || isConversationWheel) return;
     revealInFlightRef.current = true;
     setBusy(true);
     try {
-      await updateHostSession(session.id, { state: "round_results" });
-      await send("reveal", { itemId: session.currentQuestion.itemId, correctAnswer: currentCorrect ?? "", state: "round_results" });
+      const settings = await challengeAfterReveal(session, session.currentQuestion.itemId);
+      await updateHostSession(session.id, { state: "round_results", ...(settings ? { settings } : {}) });
+      await send("reveal", { itemId: session.currentQuestion.itemId, correctAnswer: currentCorrect ?? "", state: "round_results", ...(settings ? { settings } : {}) });
       await refresh();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Could not reveal this answer.");
@@ -223,7 +247,7 @@ export function HostRoomClient({ sessionId }: { sessionId: string }) {
       revealInFlightRef.current = false;
       setBusy(false);
     }
-  }, [currentCorrect, isConversationWheel, isDynamite, isWildcardGrid, refresh, send, session]);
+  }, [challengeAfterReveal, currentCorrect, isConversationWheel, isDynamite, isWildcardGrid, refresh, send, session]);
 
   useEffect(() => {
     if (isDynamite || isWildcardGrid || isConversationWheel || session?.state !== "playing" || !session.currentQuestion || players.length === 0) return;
@@ -331,7 +355,7 @@ export function HostRoomClient({ sessionId }: { sessionId: string }) {
   async function nextQuestion() {
     if (!session || !activity) return;
     const next = session.currentItemIndex + 1;
-    if (next >= liveQuestionTotal) return endSession();
+    if (next >= liveQuestionTotal || session.settings.tugOfWarState?.winnerTeamId) return endSession();
     await publishQuestion(next);
   }
 

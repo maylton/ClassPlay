@@ -186,6 +186,27 @@ export interface ConversationWheelState {
   lastAward: number | null;
 }
 
+/** A cooperative or two-team layer over the standard quiz and gap-fill rounds. */
+export type LiveChallenge = "tug-of-war" | "class-goal";
+export type ClassGoalLevel = "easy" | "medium" | "hard";
+
+/** The rope after the last reveal: -100 is the first team's flag, +100 the second's. */
+export interface TugOfWarState {
+  teams: [WildcardGridTeamRef, WildcardGridTeamRef];
+  rope: number;
+  lastMove: number;
+  winnerTeamId: string | null;
+  itemId: string | null;
+}
+
+export interface ClassGoalState {
+  target: number;
+  progress: number;
+  lastGain: number;
+  reached: boolean;
+  itemId: string | null;
+}
+
 export interface ClassroomSettings {
   reducedMotion: boolean;
   largeText: boolean;
@@ -204,6 +225,10 @@ export interface ClassroomSettings {
   wildcardGridState?: WildcardGridState | null;
   conversationWheelRounds?: number;
   conversationWheelState?: ConversationWheelState | null;
+  liveChallenge?: LiveChallenge | null;
+  classGoalLevel?: ClassGoalLevel;
+  tugOfWarState?: TugOfWarState | null;
+  classGoalState?: ClassGoalState | null;
 }
 
 export type SessionMode = "individual" | "team";

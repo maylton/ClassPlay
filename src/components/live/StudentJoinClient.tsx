@@ -15,6 +15,7 @@ import { speakEnglish } from "@/lib/tts";
 import type { ClassroomSettings, JoinRoomResult, LiveAnswerResult, LiveQuestion, ResumeRoomResult, SessionState } from "@/lib/types";
 import { StudentDynamiteStage } from "./StudentDynamiteStage";
 import { StudentLiveSpaceBlaster } from "./StudentLiveSpaceBlaster";
+import { LiveChallengePanel } from "./LiveChallengePanel";
 import { StudentConversationWheelStage } from "./StudentConversationWheelStage";
 import { StudentWildcardGridStage } from "./StudentWildcardGridStage";
 
@@ -248,7 +249,8 @@ function StudentLiveRoom({ credentials, initialJoin, onLeave }: { credentials: C
     return (
       <main className="student-live-screen">
         <section className="student-result-card">
-          <span><AppIcon name="trophy" /></span><small>GAME COMPLETE</small><h1>Great job, {credentials.nickname}!</h1><strong>{score}</strong><p>points</p>
+          <span><AppIcon name="trophy" /></span><small>GAME COMPLETE</small><h1>{settings?.classGoalState?.reached ? "Class goal reached!" : `Great job, ${credentials.nickname}!`}</h1><strong>{score}</strong><p>points</p>
+          {settings && <LiveChallengePanel settings={settings} compact finished myTeamId={teamId} />}
           {teamName && <div className="student-team-chip" style={{ borderColor: teamColor ?? undefined }}>Team {teamName}</div>}
           {settings?.leaderboardEnabled && finalLeaderboard.length > 0 && (
             <section className="student-temporary-leaderboard">
@@ -296,6 +298,7 @@ function StudentLiveRoom({ credentials, initialJoin, onLeave }: { credentials: C
         {answerResult && state === "playing" && <div className={`student-feedback ${answerResult.correct ? "correct" : "wrong"}`}>{answerResult.correct ? <><AppIcon name="check-lg" /> Nice! +{answerResult.points}</> : "Not this one — wait for the reveal."}</div>}
         {state === "round_results" && <div className="student-feedback correct">Correct answer: <strong>{correctAnswer}</strong><small>Waiting for the next question…</small></div>}
         {remaining === 0 && !selected && <div className="student-feedback wrong">Time’s up. Wait for the answer.</div>}
+        {settings && <LiveChallengePanel settings={settings} compact myTeamId={teamId} />}
         {error && <div className="student-error">{error}</div>}
       </section>
     </main>
